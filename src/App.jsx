@@ -1,0 +1,133 @@
+import { useState } from 'react';
+import {
+  ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, AudioLines,
+  Check, ChevronDown, Disc3, Globe2, Headphones, Instagram, LockKeyhole,
+  Menu, Music2, Radio, Send, ShieldCheck, Sparkles, X
+} from 'lucide-react';
+
+const initialForm = { artist: '', email: '', country: '', links: '', about: '', genre: '' };
+
+function Brand({ onClick }) {
+  return <button className="brand" onClick={onClick} aria-label="SONORA DIGITAL — главная">
+    <span className="brand-mark"><AudioLines size={20} strokeWidth={2.1}/></span>
+    <span className="brand-word">SONORA<span>DIGITAL</span></span>
+  </button>;
+}
+
+function App() {
+  const [page, setPage] = useState('home');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [form, setForm] = useState(initialForm);
+  const [sent, setSent] = useState(false);
+  const [loginMode, setLoginMode] = useState('artist');
+  const [showPassword, setShowPassword] = useState(false);
+
+  const go = (next) => {
+    setPage(next);
+    setMenuOpen(false);
+    setSent(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const update = (key, value) => setForm((old) => ({ ...old, [key]: value }));
+  const submit = (e) => { e.preventDefault(); setSent(true); };
+
+  return <div className="app-shell">
+    <div className="announcement"><span className="announcement-dot"/> ПРИЁМ ЗАЯВОК ОТКРОЕТСЯ 04.12.2026 <span className="announcement-line"/></div>
+    <header className="header">
+      <div className="header-inner">
+        <Brand onClick={() => go('home')} />
+        <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
+          <button onClick={() => go('home')} className={page === 'home' ? 'nav-link active' : 'nav-link'}>Главная</button>
+          <a href="#about" onClick={(e) => { e.preventDefault(); go('home'); setTimeout(() => document.getElementById('about')?.scrollIntoView({behavior:'smooth'}), 50); }} className="nav-link">О лейбле</a>
+          <button onClick={() => go('apply')} className={page === 'apply' ? 'nav-link active' : 'nav-link'}>Артистам</button>
+          <button onClick={() => go('contact')} className="nav-link">Контакты</button>
+        </nav>
+        <div className="header-actions">
+          <button className="login-link" onClick={() => go('login')}>Войти <ArrowUpRight size={15}/></button>
+          <button className="header-cta" onClick={() => go('apply')}>Подать заявку <ArrowUpRight size={16}/></button>
+        </div>
+        <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Открыть меню">{menuOpen ? <X/> : <Menu/>}</button>
+      </div>
+    </header>
+
+    {page === 'home' && <main>
+      <section className="hero">
+        <div className="hero-copy">
+          <div className="eyebrow"><span className="eyebrow-line"/> INDEPENDENT MUSIC LABEL · EST. 2026</div>
+          <h1>ТВОЙ ЗВУК.<br/><em>ТВОЯ</em> ИСТОРИЯ.</h1>
+          <p className="hero-text">Мы объединяем артистов, которые создают музыку со своим характером. Помогаем ей звучать громче — без компромиссов.</p>
+          <div className="hero-buttons">
+            <button className="button button-dark" onClick={() => go('apply')}>Стать частью SONORA <ArrowUpRight size={17}/></button>
+            <a className="text-link" href="#about" onClick={(e) => {e.preventDefault();document.getElementById('about')?.scrollIntoView({behavior:'smooth'});}}>Узнать о лейбле <ArrowDownRight size={17}/></a>
+          </div>
+          <div className="hero-note"><span className="note-icon"><Disc3 size={18}/></span><span>Открыты к новым именам<br/><b>и свежему звучанию</b></span></div>
+        </div>
+        <div className="hero-art">
+          <div className="art-grain"/>
+          <div className="art-top"><span>SD / 001</span><span>SONORA RECORDS</span></div>
+          <div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/>
+          <div className="art-disc"><div className="disc-center"><AudioLines size={38}/><small>SONORA<br/>DIGITAL</small></div></div>
+          <div className="art-vertical">SOUND IS A LANGUAGE</div>
+          <div className="art-bottom"><span>INDEPENDENT<br/>BY NATURE</span><span>2026 — ∞</span></div>
+        </div>
+        <div className="hero-index"><span>01</span><span className="index-rule"/><span>03</span></div>
+      </section>
+
+      <section className="ticker"><div className="ticker-track"><span>INDEPENDENT SOUND</span><i>✳</i><span>CREATIVE FREEDOM</span><i>✳</i><span>GLOBAL REACH</span><i>✳</i><span>INDEPENDENT SOUND</span><i>✳</i><span>CREATIVE FREEDOM</span><i>✳</i></div></section>
+
+      <section className="intro-section section-pad" id="about">
+        <div className="section-kicker">01 / КТО МЫ</div>
+        <div className="intro-content">
+          <h2>МУЗЫКА НЕ ДОЛЖНА<br/>ЗНАТЬ <span>ГРАНИЦ.</span></h2>
+          <div className="intro-aside"><p>SONORA DIGITAL — независимый музыкальный лейбл для артистов с собственным голосом. Мы верим в идеи, смелые решения и музыку, которая остаётся с тобой.</p><button className="round-link" onClick={() => go('apply')}><ArrowUpRight/></button></div>
+        </div>
+        <div className="principles">
+          <article><span>01</span><Music2/><h3>СВОЙ ЗВУК</h3><p>Поддерживаем индивидуальность и не диктуем, какой должна быть твоя музыка.</p></article>
+          <article><span>02</span><Globe2/><h3>БЕЗ ГРАНИЦ</h3><p>Работаем над тем, чтобы твои релизы находили слушателей по всему миру.</p></article>
+          <article><span>03</span><Sparkles/><h3>ОДНА КОМАНДА</h3><p>Строим долгосрочные отношения и растём вместе с нашими артистами.</p></article>
+        </div>
+      </section>
+
+      <section className="statement">
+        <div className="statement-top"><span>SONORA DIGITAL MANIFESTO</span><span>02 / OUR PHILOSOPHY</span></div>
+        <p>NOT JUST<br/>ANOTHER <em>LABEL.</em></p>
+        <div className="statement-bottom"><span>Мы не ищем похожих.<br/>Мы ищем настоящих.</span><AudioLines size={30}/></div>
+      </section>
+
+      <section className="apply-banner section-pad">
+        <div className="section-kicker">02 / ДЛЯ АРТИСТОВ</div>
+        <div className="apply-banner-content"><div><h2>ТВОЯ МУЗЫКА<br/>НАЧИНАЕТСЯ <em>ЗДЕСЬ.</em></h2><p>Расскажи нам о себе. Возможно, это начало чего-то большого.</p></div><button className="button button-dark" onClick={() => go('apply')}>Отправить заявку <ArrowUpRight size={17}/></button></div>
+        <div className="apply-foot"><span>APPLICATIONS · 04.12.2026</span><span>SONORA DIGITAL © 2026</span></div>
+      </section>
+    </main>}
+
+    {page === 'apply' && <main className="inner-page">
+      <div className="page-heading"><div className="eyebrow"><span className="eyebrow-line"/> SONORA DIGITAL / ARTIST APPLICATION</div><h1>ДАВАЙ<br/><em>ЗНАКОМИТЬСЯ.</em></h1><p>Заполни небольшую анкету — мы внимательно изучим твою музыку и свяжемся с тобой.</p></div>
+      <div className="form-layout"><aside className="form-aside"><span className="aside-number">01 — 04</span><h3>ТВОЙ СЛЕДУЮЩИЙ<br/>ШАГ В МУЗЫКЕ.</h3><p>Мы рассматриваем каждую заявку индивидуально. Пожалуйста, укажи актуальные ссылки на свои работы.</p><div className="form-aside-note"><LockKeyhole size={16}/> Твои данные используются только для рассмотрения заявки.</div></aside>
+      {sent ? <div className="success-panel"><div className="success-icon"><Check size={30}/></div><span className="eyebrow">APPLICATION RECEIVED</span><h2>СПАСИБО<br/><em>ЗА ДОВЕРИЕ.</em></h2><p>Анкета заполнена. Подключение базы заявок будет выполнено после настройки сервера SONORA DIGITAL.</p><button className="button button-dark" onClick={() => go('home')}>На главную <ArrowRight size={17}/></button></div> :
+      <form className="application-form" onSubmit={submit}>
+        <div className="form-title"><span>ЗАЯВКА АРТИСТА</span><span>01 / 04</span></div>
+        <label>Сценическое имя<input required value={form.artist} onChange={e=>update('artist',e.target.value)} placeholder="Как тебя знают слушатели"/></label>
+        <div className="form-row"><label>Email для связи<input required type="email" value={form.email} onChange={e=>update('email',e.target.value)} placeholder="you@email.com"/></label><label>Страна<input value={form.country} onChange={e=>update('country',e.target.value)} placeholder="Например, Россия"/></label></div>
+        <label>Основной жанр<select required value={form.genre} onChange={e=>update('genre',e.target.value)}><option value="">Выбери направление</option><option>Pop</option><option>Hip-Hop / Rap</option><option>Electronic</option><option>Indie / Alternative</option><option>Rock</option><option>R&B / Soul</option><option>Другое</option></select></label>
+        <label>Ссылки на музыку<input required value={form.links} onChange={e=>update('links',e.target.value)} placeholder="Spotify, YouTube, SoundCloud и др."/></label>
+        <label>Расскажи о себе<textarea required rows="4" value={form.about} onChange={e=>update('about',e.target.value)} placeholder="Твоя история, планы и то, что важно знать о тебе..."/></label>
+        <label className="consent"><input required type="checkbox"/> <span>Я согласен(на) на обработку данных для рассмотрения заявки.</span></label>
+        <button className="button button-dark submit-button" type="submit">Отправить заявку <ArrowUpRight size={17}/></button>
+        <p className="form-disclaimer">Отправка пока работает как демонстрация интерфейса. Для реального приёма заявок подключим Supabase.</p>
+      </form>}
+      </div>
+    </main>}
+
+    {page === 'login' && <main className="inner-page login-page">
+      <div className="login-card"><div className="login-symbol"><AudioLines size={28}/></div><div className="eyebrow"><span className="eyebrow-line"/> SONORA DIGITAL / PORTAL</div><h1>С ВОЗВРАЩЕНИЕМ.</h1><p>Войди в личный кабинет SONORA DIGITAL.</p><div className="login-tabs"><button className={loginMode==='artist'?'selected':''} onClick={()=>setLoginMode('artist')}>Артист</button><button className={loginMode==='admin'?'selected':''} onClick={()=>setLoginMode('admin')}>Администратор</button></div><form onSubmit={e=>{e.preventDefault();alert('Авторизация будет подключена после настройки Supabase.')}}><label>Email<input type="email" required placeholder="you@email.com"/></label><label>Пароль<div className="password-wrap"><input type={showPassword?'text':'password'} required placeholder="Введи пароль"/><button type="button" onClick={()=>setShowPassword(!showPassword)}>{showPassword?'Скрыть':'Показать'}</button></div></label><button className="button button-dark submit-button">Войти <ArrowUpRight size={17}/></button></form><button className="back-link" onClick={()=>go('home')}><ArrowLeft size={15}/> Вернуться на сайт</button></div>
+    </main>}
+
+    {page === 'contact' && <main className="inner-page contact-page"><div className="page-heading"><div className="eyebrow"><span className="eyebrow-line"/> SONORA DIGITAL / CONTACT</div><h1>БУДЕМ<br/><em>НА СВЯЗИ.</em></h1><p>По вопросам сотрудничества и другим обращениям.</p></div><div className="contact-card"><div><span>GENERAL INQUIRIES</span><h2>HELLO@SONORA.DIGITAL</h2><p>Почта будет активирована после подключения домена.</p></div><button className="round-link" onClick={()=>go('apply')}><ArrowUpRight/></button></div><button className="back-link" onClick={()=>go('home')}><ArrowLeft size={15}/> На главную</button></main>}
+
+    <footer className="footer"><div className="footer-main"><div><Brand onClick={()=>go('home')}/><p>Независимость звучит по-разному.<br/>Найди свой голос вместе с нами.</p></div><div className="footer-links"><span>НАВИГАЦИЯ</span><button onClick={()=>go('home')}>Главная</button><button onClick={()=>go('apply')}>Артистам</button><button onClick={()=>go('contact')}>Контакты</button></div><div className="footer-links"><span>КАБИНЕТ</span><button onClick={()=>go('login')}>Вход для артистов</button><button onClick={()=>go('login')}>Администрация</button></div><div className="footer-social"><span>FOLLOW THE SOUND</span><a href="https://instagram.com" target="_blank" rel="noreferrer"><Instagram size={18}/></a></div></div><div className="footer-bottom"><span>© 2026 SONORA DIGITAL. ALL RIGHTS RESERVED.</span><span>INDEPENDENT BY NATURE.</span><button onClick={()=>go('home')}>BACK TO TOP ↑</button></div></footer>
+  </div>;
+}
+
+export default App;
