@@ -1,0 +1,128 @@
+import { useCallback, useEffect, useState } from 'react';
+import { supabase } from './supabase.js';
+import { ArrowUpRight, Disc3, Upload, Music2, RefreshCw, CalendarDays, FileAudio, Image as ImageIcon } from 'lucide-react';
+
+const initial = { track_title:'', version:'', featuring:'', genre:'', language:'', release_type:'single', release_date:'', isrc:'', notes:'' };
+const labels = {
+  submitted:'Отправлен', in_review:'На проверке', needs_changes:'Нужны правки',
+  approved:'Одобрен', delivered:'Доставлен', rejected:'Отклонён'
+};
+
+function ext(file, fallback) {
+  const part = file.name.split('.').pop()?.toLowerCase();
+  return part && part.length < 8 ? part : fallback;
+}
+
+export default function ArtistReleases({ user, profile }) {
+  const [form,setForm] = useState(initial);
+  const [cover,setCover] = useState(null);
+  const [audio,setAudio] = useState(null);
+  const [rows,setRows] = useState([]);
+  const [covers,setCovers] = useState({});
+  const [loading,setLoading] = useState(true);
+  const [sending,setSending] = useState(false);
+  const [error,setError] = useState('');
+  const [notice,setNotice] = useState('');
+  const [showForm,setShowForm] = useState(false);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    const { data, error: loadError } = await supabase.from('release_submissions')
+      .select('*').eq('user_id',user.id).order('created_at',{ascending:false});
+    if (loadError) setError('Не удалось загрузить релизы. Возможно, нужно выполнить supabase/releases.sql.');
+    else {
+      setRows(data || []);
+      const entries = await Promise.all((data || []).filter(r=>r.cover_path).map(async r=>{
+        const { data: signed } = await supabase.storage.from('sonora-releases').createSignedUrl(r.cover_path,3600);
+        return [r.id,signed?.signedUrl || ''];
+      }));
+      setCovers(Object.fromEntries(entries));
+    }
+    setLoading(false);
+  },[user.id]);
+
+  useEffect(()=>{load();},[load]);
+
+  const update = (key,value)=>setForm(old=>({...old,[key]:value}));
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setError(''); setNotice('');
+    if (!cover || !audio) { setError('Добавь обложку и аудиофайл, чтобы отправить релиз.'); return; }
+    if (!cover.type.startsWith('image/')) { setError('Обложка должна быть изображением JPG, PNG или WebP.'); return; }
+    if (cover.size > 15*1024*1024) { setError('Размер обложки не должен превышать 15 МБ.'); return; }
+    if (audio.size > 90*1024*1024) { setError('Размер аудиофайла не должен превышать 90 МБ.'); return; }
+    setSending(true);
+    const base = user.id + '/' + crypto.randomUUID();
+    const coverPath = base + '-cover.' + ext(cover,'jpg');
+    const audioPath = base + '-audio.' + ext(audio,'wav');
+    const coverUpload = await supabase.storage.from('sonora-releases').upload(coverPath,cover,{ upsert:false });
+    if (coverUpload.error) { setError('Не удалось загрузить обложку: ' + coverUpload.error.message); setSending(false); return; }
+    const audioUpload = await supabase.storage.from('sonora-releases').upload(audioPath,audio,{ upsert:false });
+    if (audioUpload.error) {
+      await supabase.storage.from('sonora-releases').remove([coverPath]);
+      setError('Не удалось загрузить аудио: ' + audioUpload.error.message); setSending(false); return;
+    }
+    const { error: insertError } = await supabase.from('release_submissions').insert({
+      user_id:user.id,
+      artist_name:profile.artist_name || 'Artist',
+      primary_artist:profile.artist_name || 'Artist',
+      track_title:form.track_title.trim(),
+      version:form.version.trim() || null,
+      featuring:form.featuring.trim() || null,
+      genre:form.genre.trim(),
+      language:form.language.trim() || null,
+      release_type:form.release_type,
+      release_date:form.release_date || null,
+      isrc:form.isrc.trim() || null,
+      notes:form.notes.trim() || null,
+      cover_path:coverPath,
+      audio_path:audioPath
+    });
+    if (insertError) {
+      await supabase.storage.from('sonora-releases').remove([coverPath,audioPath]);
+      setError('Файлы загружены, но карточка релиза не сохранилась: ' + insertError.message);
+    } else {
+      setForm(initial); setCover(null); setAudio(null); setShowForm(false);
+      setNotice('Релиз отправлен команде SONORA DIGITAL на рассмотрение.');
+      await load();
+    }
+    setSending(false);
+  };
+
+  return <section className="artist-release-workspace">
+    <div className="artist-workspace-heading">
+      <div><span className="workspace-kicker">03 / RELEASE MANAGEMENT</span><h2>МОИ РЕЛИЗЫ</h2><p>Отправляй музыку и следи за её статусом.</p></div>
+      <button className="button button-dark" onClick={()=>{setShowForm(v=>!v);setError('');}}><Upload size={15}/>{showForm?'Закрыть форму':'Отправить релиз'}<ArrowUpRight size={15}/></button>
+    </div>
+    {notice && <p className="artist-success">{notice}</p>}
+    {error && <p className="admin-error" role="alert">{error}</p>}
+    {showForm && <form className="release-submit-form" onSubmit={submit}>
+      <div className="release-form-top"><div><span>NEW RELEASE</span><h3>НОВЫЙ РЕЛИЗ</h3></div><span>SONORA DIGITAL</span></div>
+      <div className="release-form-grid">
+        <label>Название трека *<input required value={form.track_title} onChange={e=>update('track_title',e.target.value)} placeholder="Название релиза"/></label>
+        <label>Версия / Remix<input value={form.version} onChange={e=>update('version',e.target.value)} placeholder="Radio Edit, Remix..."/></label>
+        <label>Жанр *<input required value={form.genre} onChange={e=>update('genre',e.target.value)} placeholder="Pop, Hip-Hop, Electronic..."/></label>
+        <label>Featuring<input value={form.featuring} onChange={e=>update('featuring',e.target.value)} placeholder="Имя приглашённого артиста"/></label>
+        <label>Язык трека<input value={form.language} onChange={e=>update('language',e.target.value)} placeholder="Русский, English..."/></label>
+        <label>Тип релиза<select value={form.release_type} onChange={e=>update('release_type',e.target.value)}><option value="single">Сингл</option><option value="ep">EP</option><option value="album">Альбом</option></select></label>
+        <label>Желаемая дата релиза<input type="date" value={form.release_date} onChange={e=>update('release_date',e.target.value)}/></label>
+        <label>ISRC (если есть)<input value={form.isrc} onChange={e=>update('isrc',e.target.value)} placeholder="Необязательно"/></label>
+      </div>
+      <label className="release-notes-label">Комментарий для команды<textarea rows="3" value={form.notes} onChange={e=>update('notes',e.target.value)} placeholder="Дополнительная информация о релизе"/></label>
+      <div className="release-file-grid">
+        <label className="release-file-input"><ImageIcon size={22}/><b>ОБЛОЖКА *</b><span>{cover ? cover.name : 'JPG / PNG / WebP · до 15 МБ'}</span><input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setCover(e.target.files?.[0] || null)}/></label>
+        <label className="release-file-input"><FileAudio size={22}/><b>АУДИОФАЙЛ *</b><span>{audio ? audio.name : 'WAV рекомендуется · до 90 МБ'}</span><input type="file" accept="audio/*,.wav,.flac" onChange={e=>setAudio(e.target.files?.[0] || null)}/></label>
+      </div>
+      <p className="release-file-hint">Загруженные файлы доступны только тебе и команде лейбла. Отправка не означает автоматическую публикацию.</p>
+      <button className="button button-dark submit-button" disabled={sending}>{sending?'Загружаем файлы и отправляем...':'Отправить на проверку'} <ArrowUpRight size={16}/></button>
+    </form>}
+    <div className="release-list-head"><h3>ИСТОРИЯ РЕЛИЗОВ</h3><button onClick={load} disabled={loading}><RefreshCw size={14}/> Обновить</button></div>
+    {loading ? <div className="release-empty">Загружаем релизы...</div> : rows.length===0 ? <div className="release-empty"><Disc3 size={28}/><b>ЗДЕСЬ ПОЯВЯТСЯ ТВОИ РЕЛИЗЫ</b><span>Отправь первый релиз через форму выше.</span></div> :
+      <div className="release-submission-list">{rows.map(row=><article className="release-submission" key={row.id}>
+        {covers[row.id] ? <img src={covers[row.id]} alt="Обложка релиза"/> : <div className="release-cover-placeholder"><Music2/></div>}
+        <div className="release-submission-info"><b>{row.track_title}</b><span>{row.release_type==='single'?'Сингл':row.release_type==='ep'?'EP':'Альбом'} · {row.genre} · {new Date(row.created_at).toLocaleDateString('ru-RU')}</span>{row.admin_comment && <p>Комментарий SONORA: {row.admin_comment}</p>}</div>
+        <span className={'release-status status-'+row.status}>{labels[row.status] || row.status}</span>
+      </article>)}</div>}
+  </section>;
+}
