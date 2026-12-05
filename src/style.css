@@ -24,3 +24,28 @@
 .admin-actions{display:flex;gap:10px;margin-top:8px}.admin-actions button{display:flex;align-items:center;gap:8px;border:0;padding:12px 17px;font-size:10px}
 .admin-approve{background:#292421;color:white}.admin-reject{background:#e3d7d1;color:#714d43}.admin-empty{padding:30px 0;color:#817a74;font-size:12px}
 @media(max-width:600px){.admin-login{padding:30px 23px}.admin-heading{align-items:flex-start;flex-direction:column}.admin-stats{gap:8px;margin:28px 0 35px}.admin-stats>div{padding:13px}.admin-stats span{font-size:9px}.admin-stats b{font-size:23px}.admin-application-main{grid-template-columns:1fr auto;gap:8px}.admin-email{grid-column:1;grid-row:2}.admin-status{grid-column:2;grid-row:1/3}.admin-actions button{flex:1;justify-content:center;padding:12px 8px}}
+
+
+/* SONORA DIGITAL — artist portal */
+.artist-dashboard{min-height:680px}
+.artist-dashboard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.artist-dashboard-head h1{font:800 clamp(34px,6vw,58px)/1.05 Manrope,sans-serif;letter-spacing:-2px;margin:25px 0 10px}
+.artist-dashboard-head h1 em{font-style:normal;color:#9b7163}
+.artist-dashboard-head p{font-size:11px;color:#817a74}
+.artist-welcome{display:flex;align-items:center;gap:18px;background:#eeebe5;padding:25px;margin:35px 0}
+.artist-avatar{width:58px;height:58px;border-radius:50%;background:#e0d6cc;color:#805e50;display:grid;place-items:center}
+.artist-welcome span,.artist-section-title span{font-size:8px;letter-spacing:1.5px;color:#9b7163;font-weight:700}
+.artist-welcome h2{font:800 22px Manrope,sans-serif;margin:7px 0}
+.artist-welcome p{font-size:10px;color:#817a74}
+.artist-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.artist-profile-form,.artist-releases{background:#eeebe5;padding:25px}
+.artist-section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #d9d2ca;padding-bottom:15px;margin-bottom:20px}
+.artist-section-title h2{font:700 13px Manrope,sans-serif;letter-spacing:1px}
+.artist-profile-form label{display:flex;flex-direction:column;gap:9px;font-size:10px;color:#514b46;margin:17px 0}
+.artist-profile-form input,.artist-profile-form textarea{width:100%;border:0;border-bottom:1px solid #d9d2ca;background:transparent;padding:11px 0;outline:none;font:12px 'DM Sans',sans-serif;resize:vertical}
+.artist-empty-releases{min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#987365;padding:25px}
+.artist-empty-releases h3{font:700 13px Manrope,sans-serif;color:#292421;margin:18px 0 8px}
+.artist-empty-releases p{font-size:10px;line-height:1.7;color:#817a74;max-width:250px}
+.artist-account-note{border-top:1px solid #d9d2ca;padding-top:15px;display:flex;align-items:center;gap:10px;color:#817a74;font-size:9px}
+.artist-success{display:flex;align-items:center;gap:9px;background:#e5ebdf;color:#536c4e;padding:13px;font-size:11px;line-height:1.6;margin:15px 0}
+@media(max-width:700px){.artist-grid{grid-template-columns:1fr;gap:18px}.artist-dashboard-head{flex-direction:column}.artist-profile-form,.artist-releases{padding:21px}.artist-welcome{padding:19px}}
