@@ -1,12 +1,20 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
-import { ArrowUpRight, Disc3, Upload, Music2, RefreshCw, FileAudio, Image as ImageIcon } from 'lucide-react';
+import { ArrowUpRight, Disc3, Upload, Music2, RefreshCw, FileAudio, Image as ImageIcon, Copy, CheckCircle2 } from 'lucide-react';
 
 const initial = { track_title:'', version:'', featuring:'', genre:'', language:'', release_type:'single', release_date:'', isrc:'', notes:'' };
 const labels = {
   submitted:'Отправлен', in_review:'На проверке', needs_changes:'Нужны правки',
   approved:'Одобрен', delivered:'Доставлен', rejected:'Отклонён'
 };
+
+function isValidGTIN(value) {
+  const digits = String(value || '').replace(/\s|-/g, '');
+  if (!/^\d+$/.test(digits) || ![12, 13, 14].includes(digits.length)) return false;
+  const body = digits.slice(0, -1).split('').reverse().map(Number);
+  const sum = body.reduce((total, digit, index) => total + digit * (index % 2 === 0 ? 3 : 1), 0);
+  return (10 - (sum % 10)) % 10 === Number(digits.slice(-1));
+}
 
 function ext(file, fallback) {
   const part = file.name.split('.').pop()?.toLowerCase();
@@ -67,6 +75,22 @@ export default function ArtistReleases({ user, profile }) {
   },[user.id]);
 
   useEffect(()=>{load();},[load]);
+
+  useEffect(() => {
+    const channel = supabase.channel('artist-release-updates-' + user.id)
+      .on('postgres_changes', {
+        event: 'UPDATE', schema: 'public', table: 'release_submissions',
+        filter: 'user_id=eq.' + user.id
+      }, payload => {
+        const next = payload.new || {};
+        setRows(old => old.map(row => row.id === next.id ? { ...row, ...next } : row));
+        const title = next.track_title || 'Твой релиз';
+        const statusText = labels[next.status] || next.status;
+        setNotice(statusText ? title + ': статус изменён — ' + statusText + '.' : title + ': карточка обновлена.');
+      })
+      .subscribe();
+    return () => { supabase.removeChannel(channel); };
+  }, [user.id]);
 
   const update = (key,value)=>setForm(old=>({...old,[key]:value}));
 
@@ -159,7 +183,13 @@ export default function ArtistReleases({ user, profile }) {
       <div className="release-submission-list">{rows.map(row=><article className="release-submission" key={row.id}>
         {covers[row.id] ? <img src={covers[row.id]} alt="Обложка релиза"/> : <div className="release-cover-placeholder"><Music2/></div>}
         <div className="release-submission-info"><b>{row.track_title}</b><span>{row.release_type==='single'?'Сингл':row.release_type==='ep'?'EP':'Альбом'} · {row.genre} · {new Date(row.created_at).toLocaleDateString('ru-RU')}</span>{row.admin_comment && <p>Комментарий SONORA: {row.admin_comment}</p>}</div>
-        <span className={'release-status status-'+row.status}>{labels[row.status] || row.status}</span>
+        <div className="release-submission-side">
+          <span className={'release-status status-'+row.status}>{labels[row.status] || row.status}</span>
+          {row.status === 'delivered' && row.upc && row.upc_verified && isValidGTIN(row.upc) &&
+            <button type="button" className="release-upc" onClick={() => navigator.clipboard?.writeText(row.upc)}>
+              <CheckCircle2 size={13}/> UPC: {row.upc} <Copy size={12}/>
+            </button>}
+        </div>
       </article>)}</div>}
   </section>;
 }
