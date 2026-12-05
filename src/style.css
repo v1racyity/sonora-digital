@@ -169,3 +169,23 @@
  .release-status{margin-left:67px}
  .artist-profile-form .submit-button{max-width:none}
 }
+
+/* SONORA DIGITAL — admin release intake */
+.admin-section-tabs{display:flex;gap:8px;margin:28px 0 30px;border-bottom:1px solid #d9d2ca}
+.admin-section-tabs button{border:0;border-bottom:2px solid transparent;background:transparent;padding:14px 18px;color:#817a74;font-size:10px}
+.admin-section-tabs button.active{border-color:#987365;color:#292421;font-weight:700}
+.release-admin-main{grid-template-columns:minmax(120px,1fr) minmax(120px,1fr) auto}
+.release-admin-detail{gap:18px}
+.admin-release-cover{width:180px;height:180px;object-fit:cover;background:#ddd5cb}
+.release-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 24px}
+.release-admin-grid small,.release-admin-comment{font-size:8px;letter-spacing:1.2px;color:#9b7163;font-weight:700}
+.release-admin-grid p{overflow-wrap:anywhere}
+.release-admin-notes{grid-column:1/-1}
+.release-admin-audio audio{width:100%;max-width:560px;height:42px}
+.release-admin-audio span{font-size:10px;color:#817a74}
+.release-admin-comment{display:flex;flex-direction:column;gap:9px}
+.release-admin-comment textarea{width:100%;border:1px solid #d3c9bf;background:#f7f6f2;padding:12px;font:11px 'DM Sans',sans-serif;resize:vertical;color:#292421}
+.release-admin-actions{flex-wrap:wrap}
+.admin-review,.admin-fix{display:flex;align-items:center;gap:8px;border:0;padding:12px 14px;font-size:10px;background:#e4ddd4;color:#66574e}
+.admin-fix{background:#f0e5d7;color:#8a613c}
+@media(max-width:600px){.admin-section-tabs button{padding:12px 10px;font-size:9px}.release-admin-main{grid-template-columns:1fr auto}.release-admin-main .admin-email{grid-column:1;grid-row:2}.release-admin-status{grid-column:2;grid-row:1/3}.release-admin-grid{grid-template-columns:1fr}.release-admin-notes{grid-column:auto}.admin-release-cover{width:100%;height:auto;max-height:300px;object-fit:contain}.release-admin-actions button{flex:1;justify-content:center}}
