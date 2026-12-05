@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
+import ArtistCommunity from './ArtistCommunity.jsx';
 import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, RefreshCw, UserRound, Disc3 } from 'lucide-react';
 
 const emptyProfile = { artist_name: '', country: '', genre: '', music_links: '', about: '' };
@@ -147,6 +148,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
           <div className="artist-account-note"><AudioLines size={17}/><span>Твой аккаунт SONORA DIGITAL активен.</span></div>
         </section>
       </div>
+      <ArtistCommunity user={user}/>
       <button className="back-link" onClick={onHome}><ArrowLeft size={15}/> На главную</button>
     </main>;
   }
