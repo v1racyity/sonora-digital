@@ -77,23 +77,54 @@ export default function ArtistPortal({ onHome, onAdmin }) {
 
   const saveProfile = async (event) => {
     event.preventDefault();
+    if (!user?.id || saving) return;
     setSaving(true);
     setError('');
     setMessage('');
-    const { error: saveError } = await supabase.from('artist_profiles').update({
-      artist_name: profile.artist_name.trim(),
-      country: profile.country.trim() || null,
-      genre: profile.genre.trim() || null,
-      music_links: profile.music_links.trim() || null,
-      about: profile.about.trim() || null,
-      avatar_url: profile.avatar_url.trim() || null,
-      instagram_url: profile.instagram_url.trim() || null,
-      spotify_url: profile.spotify_url.trim() || null,
-      youtube_url: profile.youtube_url.trim() || null,
-    }).eq('user_id', user.id);
-    if (saveError) setError('Не удалось сохранить изменения. Попробуй ещё раз.');
-    else setMessage('Профиль успешно обновлён.');
-    setSaving(false);
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 20000);
+
+    try {
+      const { data, error: saveError } = await supabase
+        .from('artist_profiles')
+        .update({
+          artist_name: profile.artist_name.trim(),
+          country: profile.country.trim() || null,
+          genre: profile.genre.trim() || null,
+          music_links: profile.music_links.trim() || null,
+          about: profile.about.trim() || null,
+          avatar_url: profile.avatar_url.trim() || null,
+          instagram_url: profile.instagram_url.trim() || null,
+          spotify_url: profile.spotify_url.trim() || null,
+          youtube_url: profile.youtube_url.trim() || null,
+        })
+        .eq('user_id', user.id)
+        .select('user_id')
+        .maybeSingle()
+        .abortSignal(controller.signal);
+
+      if (saveError) {
+        if (saveError.name === 'AbortError' || saveError.message?.toLowerCase().includes('abort')) {
+          setError('Сервер не ответил за 20 секунд. Проверь интернет и попробуй сохранить профиль ещё раз.');
+        } else {
+          console.error('SONORA profile update:', saveError);
+          setError('Не удалось сохранить профиль: ' + (saveError.message || 'ошибка Supabase'));
+        }
+      } else if (!data) {
+        setError('Профиль не был обновлён. Проверь доступ к своей записи в Supabase.');
+      } else {
+        setMessage('Профиль успешно обновлён.');
+      }
+    } catch (saveError) {
+      console.error('SONORA profile update:', saveError);
+      setError(saveError.name === 'AbortError'
+        ? 'Сервер не ответил за 20 секунд. Проверь интернет и попробуй снова.'
+        : 'Не удалось сохранить профиль. Попробуй ещё раз.');
+    } finally {
+      window.clearTimeout(timeoutId);
+      setSaving(false);
+    }
   };
 
   const logout = async () => {
