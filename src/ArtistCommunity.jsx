@@ -45,7 +45,15 @@ export default function ArtistCommunity({ user, initialSection = 'support' }) {
         created_at: '2026-12-05T09:00:00.000Z',
         version: '0.3'
       };
-      setNews([launchPost, ...(data || []).filter(post => post.id !== launchPost.id)]);
+      const updatePost = {
+        id: 'sonora-update-04',
+        title: 'SONORA DIGITAL 0.4 — новые возможности кабинета',
+        body: 'Выпущено обновление кабинета артиста SONORA DIGITAL. Появились расширенные профили с аватаром и ссылками на площадки, уведомления об изменении статуса релиза и отображение UPC после доставки релиза. В Control Room добавлена статистика артистов и релизов. UPC проходит проверку формата и контрольной цифры; это не заменяет внешнюю проверку в GS1.',
+        image_url: null,
+        created_at: '2026-12-05T12:00:00.000Z',
+        version: '0.4'
+      };
+      setNews([updatePost, launchPost, ...(data || []).filter(post => ![launchPost.id, updatePost.id].includes(post.id))]);
     }
   }, []);
 
