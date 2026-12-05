@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
 import ArtistCommunity from './ArtistCommunity.jsx';
-import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, RefreshCw, UserRound, Disc3 } from 'lucide-react';
+import ArtistReleases from './ArtistReleases.jsx';
+import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, UserRound } from 'lucide-react';
 
 const emptyProfile = { artist_name: '', country: '', genre: '', music_links: '', about: '' };
 
@@ -132,21 +133,19 @@ export default function ArtistPortal({ onHome, onAdmin }) {
       </div>
       {message && <p className="artist-success"><Check size={16}/>{message}</p>}
       {error && <p className="admin-error" role="alert">{error}</p>}
-      <div className="artist-grid">
+      <ArtistReleases user={user} profile={profile}/>
+      <div className="artist-profile-panel">
+        <div className="artist-section-title"><h2>МОЙ ПРОФИЛЬ</h2><span>01 / PROFILE</span></div>
         <form className="artist-profile-form" onSubmit={saveProfile}>
-          <div className="artist-section-title"><h2>МОЙ ПРОФИЛЬ</h2><span>01 / PROFILE</span></div>
-          <label>Сценическое имя<input required value={profile.artist_name} onChange={e=>setProfile(p=>({...p,artist_name:e.target.value}))}/></label>
-          <label>Страна<input value={profile.country || ''} onChange={e=>setProfile(p=>({...p,country:e.target.value}))} placeholder="Страна"/></label>
-          <label>Жанр<input value={profile.genre || ''} onChange={e=>setProfile(p=>({...p,genre:e.target.value}))} placeholder="Твой жанр"/></label>
-          <label>Ссылки на музыку<input value={profile.music_links || ''} onChange={e=>setProfile(p=>({...p,music_links:e.target.value}))} placeholder="Spotify, YouTube, SoundCloud"/></label>
-          <label>О себе<textarea rows="4" value={profile.about || ''} onChange={e=>setProfile(p=>({...p,about:e.target.value}))} placeholder="Расскажи о своём творчестве"/></label>
+          <div className="artist-profile-fields">
+            <label>Сценическое имя<input required value={profile.artist_name} onChange={e=>setProfile(p=>({...p,artist_name:e.target.value}))}/></label>
+            <label>Страна<input value={profile.country || ''} onChange={e=>setProfile(p=>({...p,country:e.target.value}))} placeholder="Страна"/></label>
+            <label>Жанр<input value={profile.genre || ''} onChange={e=>setProfile(p=>({...p,genre:e.target.value}))} placeholder="Твой жанр"/></label>
+            <label>Ссылки на музыку<input value={profile.music_links || ''} onChange={e=>setProfile(p=>({...p,music_links:e.target.value}))} placeholder="Spotify, YouTube, SoundCloud"/></label>
+            <label className="profile-about">О себе<textarea rows="3" value={profile.about || ''} onChange={e=>setProfile(p=>({...p,about:e.target.value}))} placeholder="Расскажи о своём творчестве"/></label>
+          </div>
           <button className="button button-dark submit-button" disabled={saving}>{saving ? 'Сохраняем...' : 'Сохранить профиль'} <ArrowUpRight size={16}/></button>
         </form>
-        <section className="artist-releases">
-          <div className="artist-section-title"><h2>МОИ РЕЛИЗЫ</h2><span>02 / RELEASES</span></div>
-          <div className="artist-empty-releases"><Disc3 size={25}/><h3>ПОКА НЕТ РЕЛИЗОВ</h3><p>Информация о релизах появится здесь после добавления каталога SONORA DIGITAL.</p></div>
-          <div className="artist-account-note"><AudioLines size={17}/><span>Твой аккаунт SONORA DIGITAL активен.</span></div>
-        </section>
       </div>
       <ArtistCommunity user={user}/>
       <button className="back-link" onClick={onHome}><ArrowLeft size={15}/> На главную</button>
