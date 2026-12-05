@@ -3,6 +3,7 @@ import { supabase } from './supabase.js';
 import ArtistCommunity from './ArtistCommunity.jsx';
 import ArtistReleases from './ArtistReleases.jsx';
 import ArtistExperience from './ArtistExperience.jsx';
+import { ArtistVerification } from './VerificationCenter.jsx';
 import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, UserRound, MoreVertical, Disc3, UserRoundPen, MessageCircle, Newspaper, BadgeCheck, FileText, BarChart3, Bell, Award, Library } from 'lucide-react';
 
 const emptyProfile = { artist_name: '', country: '', genre: '', music_links: '', about: '', avatar_url: '', instagram_url: '', spotify_url: '', youtube_url: '', is_verified: false };
@@ -125,13 +126,14 @@ export default function ArtistPortal({ onHome, onAdmin }) {
           <button className={activeTab === 'releases' ? 'active' : ''} onClick={() => {setActiveTab('releases');setMoreOpen(false);}}><Disc3 size={17}/><span>Релизы</span></button>
           <button className={activeTab === 'profile' ? 'active' : ''} onClick={() => {setActiveTab('profile');setMoreOpen(false);}}><UserRoundPen size={17}/><span>Профиль</span></button>
           <div className="artist-more-wrap">
-            <button className={'artist-more-button ' + (['support','news','lyrics','stats','notifications','discography','achievements'].includes(activeTab) ? 'active' : '')} onClick={() => setMoreOpen(v=>!v)} aria-label="Дополнительные разделы" aria-expanded={moreOpen}><MoreVertical size={19}/><span>Ещё</span></button>
+            <button className={'artist-more-button ' + (['support','news','lyrics','stats','notifications','discography','achievements','verification'].includes(activeTab) ? 'active' : '')} onClick={() => setMoreOpen(v=>!v)} aria-label="Дополнительные разделы" aria-expanded={moreOpen}><MoreVertical size={19}/><span>Ещё</span></button>
             {moreOpen && <div className="artist-more-menu">
               <button className={activeTab === 'lyrics' ? 'active' : ''} onClick={() => {setActiveTab('lyrics');setMoreOpen(false);}}><FileText size={16}/> Тексты песен</button>
               <button className={activeTab === 'stats' ? 'active' : ''} onClick={() => {setActiveTab('stats');setMoreOpen(false);}}><BarChart3 size={16}/> Статистика</button>
               <button className={activeTab === 'notifications' ? 'active' : ''} onClick={() => {setActiveTab('notifications');setMoreOpen(false);}}><Bell size={16}/> Уведомления</button>
               <button className={activeTab === 'discography' ? 'active' : ''} onClick={() => {setActiveTab('discography');setMoreOpen(false);}}><Library size={16}/> Дискография</button>
               <button className={activeTab === 'achievements' ? 'active' : ''} onClick={() => {setActiveTab('achievements');setMoreOpen(false);}}><Award size={16}/> Достижения</button>
+              <button className={activeTab === 'verification' ? 'active' : ''} onClick={() => {setActiveTab('verification');setMoreOpen(false);}}><BadgeCheck size={16}/> Верификация</button>
               <button className={activeTab === 'support' ? 'active' : ''} onClick={() => {setActiveTab('support');setMoreOpen(false);}}><MessageCircle size={16}/> Поддержка</button>
               <button className={activeTab === 'news' ? 'active' : ''} onClick={() => {setActiveTab('news');setMoreOpen(false);}}><Newspaper size={16}/> Новости</button>
             </div>}
@@ -140,6 +142,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
         <div className="artist-tab-content">
           {activeTab === 'releases' && <ArtistReleases user={user} profile={profile}/>}
           {['lyrics','stats','notifications','discography','achievements'].includes(activeTab) && <ArtistExperience user={user} section={activeTab}/>}
+          {activeTab === 'verification' && <ArtistVerification user={user} profile={profile} onRefreshProfile={() => loadProfile(user)}/ >}
           {activeTab === 'profile' && <div className="artist-profile-panel">
         <div className="artist-section-title"><h2>МОЙ ПРОФИЛЬ</h2><span>01 / PROFILE</span></div>
         <form className="artist-profile-form" onSubmit={saveProfile}>
