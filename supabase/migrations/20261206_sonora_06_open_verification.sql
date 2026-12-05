@@ -65,11 +65,11 @@ declare
   request_row public.verification_requests%rowtype;
   artist_label text;
 begin
-  if (auth.jwt() -> 'app_metadata' ->> 'role') <> 'admin' then
+  if (auth.jwt() -> 'app_metadata' ->> 'role') is distinct from 'admin' then
     raise exception 'SONORA_ADMIN_ONLY';
   end if;
 
-  if p_decision not in ('approved', 'rejected') then
+  if p_decision is null or p_decision not in ('approved', 'rejected') then
     raise exception 'SONORA_INVALID_VERIFICATION_DECISION';
   end if;
 
