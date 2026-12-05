@@ -323,3 +323,51 @@ main{animation:sonora-page-in .42s ease both}
 .admin-notification-form .artist-section-title{margin-bottom:0}
 .admin-notification-form .button{justify-self:start}
 @media(max-width:650px){.artist-feature-panel{padding:15px}.lyrics-layout,.admin-lyrics-layout{grid-template-columns:1fr}.artist-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.discography-grid,.achievement-grid{grid-template-columns:1fr}.artist-demo-player{width:100%}.lyrics-editor-footer{align-items:stretch;flex-direction:column}.lyrics-editor-footer .button{width:100%}.admin-feature-panel{padding:15px}.notifications-toolbar{align-items:flex-start;flex-direction:column}}
+
+
+/* SONORA SUPPORT — admin inbox */
+.admin-support { display:grid; gap:18px; }
+.admin-support-subtitle { margin:7px 0 0; color:#817a72; font-size:12px; }
+.admin-support-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.admin-support-stats > div { display:flex; align-items:center; gap:9px; min-width:0; padding:14px; border:1px solid #e5e0d9; background:rgba(255,255,255,.48); }
+.admin-support-stats svg { color:#817a72; flex:0 0 auto; }
+.admin-support-stats span { color:#716b63; font-size:11px; }
+.admin-support-stats b { margin-left:auto; font-size:20px; font-variant-numeric:tabular-nums; }
+.admin-support-layout { display:grid; grid-template-columns:minmax(250px,.82fr) minmax(0,1.4fr); gap:14px; min-width:0; }
+.admin-support-list,.admin-support-chat { min-width:0; border:1px solid #e5e0d9; background:rgba(255,255,255,.38); }
+.admin-support-list { display:grid; align-content:start; max-height:650px; overflow:auto; }
+.admin-support-ticket { display:grid; gap:7px; width:100%; padding:15px; text-align:left; color:#292521; background:transparent; border:0; border-bottom:1px solid #e9e4dd; cursor:pointer; }
+.admin-support-ticket.selected { background:#eeeae3; box-shadow:inset 3px 0 #292521; }
+.admin-support-ticket-top { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+.admin-support-ticket-top b { min-width:0; font-size:13px; line-height:1.45; overflow-wrap:anywhere; }
+.admin-support-artist,.admin-support-ticket time { color:#817a72; font-size:10px; line-height:1.5; }
+.admin-support-status { flex:0 0 auto; padding:4px 7px; font-size:9px; font-style:normal; border:1px solid #ddd6cc; color:#716b63; }
+.admin-support-status.open { color:#936d31; background:#f7f0e3; border-color:#ead9b9; }
+.admin-support-status.in_progress { color:#536f91; background:#edf2f7; border-color:#d5e0eb; }
+.admin-support-status.resolved { color:#39775b; background:#edf5ef; border-color:#d5e7d9; }
+.admin-support-chat { display:flex; flex-direction:column; min-height:440px; }
+.admin-support-placeholder { display:flex; flex:1; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:28px; color:#817a72; text-align:center; }
+.admin-support-placeholder b { color:#49443e; font-size:11px; letter-spacing:1.3px; }
+.admin-support-placeholder span { max-width:260px; font-size:12px; line-height:1.6; }
+.admin-support-chat-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px; border-bottom:1px solid #e9e4dd; }
+.admin-support-chat-head > div { display:grid; gap:5px; min-width:0; }
+.admin-support-chat-head b { font-size:13px; overflow-wrap:anywhere; }
+.admin-support-chat-head span { color:#817a72; font-size:10px; }
+.admin-support-messages { display:flex; flex:1; flex-direction:column; gap:10px; min-height:230px; max-height:430px; overflow:auto; padding:15px; }
+.admin-support-messages .community-message { max-width:85%; }
+.admin-support-messages .community-message small { display:block; margin-top:5px; color:#817a72; font-size:8px; letter-spacing:.8px; }
+.admin-support-controls { display:grid; gap:12px; padding:13px; border-top:1px solid #e9e4dd; }
+.admin-support-controls > label { display:flex; align-items:center; gap:12px; color:#716b63; font-size:10px; }
+.admin-support-controls select { min-height:36px; padding:7px 10px; border:1px solid #ded8d0; background:#fff; color:#292521; font:inherit; }
+.admin-support-controls > p { margin:0; color:#817a72; font-size:11px; line-height:1.6; }
+@media(max-width:700px) {
+ .admin-support-stats { gap:6px; }
+ .admin-support-stats > div { flex-wrap:wrap; gap:6px; padding:10px; }
+ .admin-support-stats span { font-size:9px; }
+ .admin-support-stats b { font-size:17px; }
+ .admin-support-layout { grid-template-columns:minmax(0,1fr); }
+ .admin-support-list { max-height:260px; }
+ .admin-support-chat { min-height:350px; }
+ .admin-support-messages { max-height:330px; }
+ .admin-support-messages .community-message { max-width:94%; }
+}
