@@ -18,6 +18,15 @@ export default function AdminPanel({ onHome }) {
   const [createBusy, setCreateBusy] = useState(false);
   const [createMessage, setCreateMessage] = useState('');
   const [activeSection, setActiveSection] = useState('applications');
+  const [metrics, setMetrics] = useState({ artists: 0, releases: 0 });
+
+  const loadMetrics = async () => {
+    const [artists, releases] = await Promise.all([
+      supabase.from('artist_profiles').select('*', { count: 'exact', head: true }),
+      supabase.from('release_submissions').select('*', { count: 'exact', head: true })
+    ]);
+    setMetrics({ artists: artists.count || 0, releases: releases.count || 0 });
+  };
 
   const loadApplications = async () => {
     setLoading(true);
@@ -39,7 +48,7 @@ export default function AdminPanel({ onHome }) {
         return;
       }
       setUser(current);
-      await loadApplications();
+      await Promise.all([loadApplications(), loadMetrics()]);
     });
     return () => { active = false; };
   }, []);
@@ -61,7 +70,7 @@ export default function AdminPanel({ onHome }) {
       return;
     }
     setUser(data.user);
-    await loadApplications();
+    await Promise.all([loadApplications(), loadMetrics()]);
   };
 
 
@@ -130,6 +139,8 @@ export default function AdminPanel({ onHome }) {
       <div><Users/><span>Всего заявок</span><b>{rows.length}</b></div>
       <div><Clock3/><span>Ожидают</span><b>{pending}</b></div>
       <div><Check/><span>Одобрено</span><b>{rows.filter(r=>r.status==='approved').length}</b></div>
+      <div><Users/><span>Артисты</span><b>{metrics.artists}</b></div>
+      <div><ShieldCheck/><span>Релизы</span><b>{metrics.releases}</b></div>
     </div>
     <div className="admin-section-tabs">
       <button className={activeSection === "applications" ? "active" : ""} onClick={() => { setActiveSection("applications"); setSelected(null); }}>Заявки артистов</button>
