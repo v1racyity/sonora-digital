@@ -37,6 +37,14 @@ export default function ArtistCommunity({ user, initialSection = 'support' }) {
       .eq('published', true).order('created_at', { ascending: false });
     if (queryError) setError('Не удалось загрузить новости.');
     else {
+      const verifiedPost = {
+        id: 'sonora-update-05-verified',
+        title: 'SONORA DIGITAL 0.5 — SONORA VERIFIED',
+        body: 'В SONORA DIGITAL появилось официальное подтверждение артистов — SONORA VERIFIED. В Control Room администрация может выдать или снять синюю отметку VERIFIED для профиля артиста. После подтверждения значок отображается рядом со сценическим именем в кабинете. Верификация назначается только командой SONORA DIGITAL и не может быть включена самим артистом. Обновление направлено на то, чтобы выделять официально подтверждённые профили внутри лейбла.',
+        image_url: null,
+        created_at: '2026-12-05T13:00:00.000Z',
+        version: '0.5'
+      };
       const launchPost = {
         id: 'sonora-launch-03',
         title: 'SONORA DIGITAL официально начинает работу',
@@ -53,7 +61,7 @@ export default function ArtistCommunity({ user, initialSection = 'support' }) {
         created_at: '2026-12-05T12:00:00.000Z',
         version: '0.4'
       };
-      setNews([updatePost, launchPost, ...(data || []).filter(post => ![launchPost.id, updatePost.id].includes(post.id))]);
+      setNews([verifiedPost, updatePost, launchPost, ...(data || []).filter(post => ![launchPost.id, updatePost.id, verifiedPost.id].includes(post.id))]);
     }
   }, []);
 
