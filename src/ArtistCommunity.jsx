@@ -36,14 +36,17 @@ export default function ArtistCommunity({ user, initialSection = 'support' }) {
       .from('news_posts').select('id,title,body,image_url,created_at')
       .eq('published', true).order('created_at', { ascending: false });
     if (queryError) setError('Не удалось загрузить новости.');
-    else setNews(data?.length ? data : [{
-      id: 'sonora-launch-03',
-      title: 'SONORA DIGITAL официально начинает работу',
-      body: 'Мы рады объявить о запуске SONORA DIGITAL — независимого музыкального лейбла для артистов с собственным звучанием. Это первая новость в кабинете артиста и начало нашего общего пути. В кабинете уже доступны отправка релизов, профиль, поддержка и новости лейбла. Спасибо, что становишься частью SONORA DIGITAL. Впереди — новые возможности, релизы и обновления.',
-      image_url: null,
-      created_at: '2026-12-05T09:00:00.000Z',
-      version: '0.3'
-    }]);
+    else {
+      const launchPost = {
+        id: 'sonora-launch-03',
+        title: 'SONORA DIGITAL официально начинает работу',
+        body: 'Мы рады объявить о запуске SONORA DIGITAL — независимого музыкального лейбла для артистов с собственным звучанием. Это первая новость в кабинете артиста и начало нашего общего пути. В кабинете уже доступны отправка релизов, профиль, поддержка и новости лейбла. Спасибо, что становишься частью SONORA DIGITAL. Впереди — новые возможности, релизы и обновления.',
+        image_url: null,
+        created_at: '2026-12-05T09:00:00.000Z',
+        version: '0.3'
+      };
+      setNews([launchPost, ...(data || []).filter(post => post.id !== launchPost.id)]);
+    }
   }, []);
 
   const loadMessages = useCallback(async (ticketId) => {
