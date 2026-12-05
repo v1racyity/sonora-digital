@@ -210,3 +210,24 @@
  .artist-more-menu{left:46px;min-width:145px}
  .artist-tab-content>.artist-release-workspace,.artist-tab-content>.artist-profile-panel{padding:14px}
 }
+
+
+/* SONORA DIGITAL 0.3 — smooth interface */
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased}
+button,a,.button,.round-link,.brand,.nav-link,.login-link,.header-cta,.artist-side-nav>button,.artist-more-button,.admin-section-tabs button,.artist-community-tabs button,.community-icon-button,.community-ticket{transition:color .22s ease,background-color .22s ease,border-color .22s ease,box-shadow .25s ease,transform .25s ease,opacity .22s ease}
+button:active,.button:active,.round-link:active{transform:scale(.98)}
+.button:hover,.header-cta:hover,.admin-logout:hover,.round-link:hover{box-shadow:0 8px 22px rgba(41,36,33,.09)}
+input,textarea,select{transition:border-color .22s ease,background-color .22s ease,box-shadow .22s ease}
+main{animation:sonora-page-in .42s ease both}
+.hero-copy,.hero-art,.intro-content,.principles article,.statement,.apply-banner,.inner-page>.page-heading,.form-layout,.artist-workspace-layout,.admin-heading{animation:sonora-rise-in .55s cubic-bezier(.2,.7,.2,1) both}
+.hero-art{animation-delay:.07s}
+.principles article:nth-child(2){animation-delay:.06s}
+.principles article:nth-child(3){animation-delay:.12s}
+.community-news-card{transition:transform .25s ease,box-shadow .25s ease}
+.community-news-card:hover{transform:translateY(-3px);box-shadow:0 14px 35px rgba(41,36,33,.07)}
+.community-news-meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.community-news-version{font-size:8px;letter-spacing:1.2px;font-weight:700;color:#8b6759;background:#e8e0d8;padding:7px 9px}
+@keyframes sonora-page-in{from{opacity:0}to{opacity:1}}
+@keyframes sonora-rise-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
