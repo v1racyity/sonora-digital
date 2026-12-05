@@ -66,10 +66,10 @@ function App() {
           <button onClick={() => go('apply')} className={page === 'apply' ? 'nav-link active' : 'nav-link'}>Артистам</button>
           <button onClick={() => go('contact')} className="nav-link">Контакты</button>
         </nav>
-        <div className="header-actions">
+        {!["login", "admin"].includes(page) && <div className="header-actions">
           <button className="login-link" onClick={() => go('login')}>Войти <ArrowUpRight size={15}/></button>
           <button className="header-cta" onClick={() => go('apply')}>Подать заявку <ArrowUpRight size={16}/></button>
-        </div>
+        </div>}
         <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Открыть меню">{menuOpen ? <X/> : <Menu/>}</button>
       </div>
     </header>
