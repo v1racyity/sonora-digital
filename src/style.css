@@ -49,3 +49,52 @@
 .artist-account-note{border-top:1px solid #d9d2ca;padding-top:15px;display:flex;align-items:center;gap:10px;color:#817a74;font-size:9px}
 .artist-success{display:flex;align-items:center;gap:9px;background:#e5ebdf;color:#536c4e;padding:13px;font-size:11px;line-height:1.6;margin:15px 0}
 @media(max-width:700px){.artist-grid{grid-template-columns:1fr;gap:18px}.artist-dashboard-head{flex-direction:column}.artist-profile-form,.artist-releases{padding:21px}.artist-welcome{padding:19px}}
+
+
+/* SONORA DIGITAL — artist support and news */
+.artist-community{margin-top:34px}
+.artist-community-tabs{display:flex;gap:8px;border-bottom:1px solid #d9d2ca;margin-bottom:22px}
+.artist-community-tabs button{display:flex;align-items:center;gap:9px;padding:14px 18px;border:0;border-bottom:2px solid transparent;background:transparent;color:#817a74;font-size:11px}
+.artist-community-tabs button.active{border-color:#987365;color:#292421}
+.community-count{display:grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:#e8e0d8;color:#70574c;font-size:9px}
+.community-support{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.4fr);gap:18px;align-items:stretch}
+.community-list,.community-chat,.community-news{background:#eeebe5;padding:22px;min-width:0}
+.community-list .artist-section-title,.community-news .artist-section-title{display:flex;align-items:center;justify-content:space-between}
+.community-icon-button{display:grid;place-items:center;width:34px;height:34px;border:1px solid #d9d2ca;background:transparent;color:#74645b}
+.community-new-button{width:100%;margin:0 0 14px;padding:13px;font-size:10px}
+.community-ticket{display:flex;flex-direction:column;align-items:flex-start;gap:7px;width:100%;padding:14px 10px;text-align:left;border:0;border-bottom:1px solid #d9d2ca;background:transparent}
+.community-ticket.selected{background:#e5ded5}
+.community-ticket-title{font-size:11px;font-weight:700;color:#39332f;overflow-wrap:anywhere}
+.community-ticket-meta{font-size:9px;color:#8b8179}
+.community-new-form{padding:14px;background:#e8e2da;margin-bottom:14px}
+.community-new-form label{display:flex;flex-direction:column;gap:7px;margin-bottom:12px;font-size:10px;color:#514b46}
+.community-new-form input,.community-new-form select{width:100%;padding:10px 0;border:0;border-bottom:1px solid #cfc5bb;background:transparent;outline:none;font-size:11px}
+.community-form-actions{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.community-form-actions>button:first-child{border:0;background:transparent;color:#817a74;font-size:10px}
+.community-form-actions .button{padding:11px 13px;font-size:10px}
+.community-chat{display:flex;flex-direction:column;min-height:390px}
+.community-chat-placeholder,.community-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:270px;text-align:center;color:#987365;padding:25px}
+.community-chat-placeholder b,.community-empty b{font:700 12px Manrope,sans-serif;letter-spacing:1px;color:#39332f}
+.community-chat-placeholder span,.community-empty span{max-width:260px;font-size:10px;line-height:1.7;color:#817a74}
+.community-chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:15px;border-bottom:1px solid #d9d2ca}
+.community-chat-head>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.community-chat-head b{font-size:12px;overflow-wrap:anywhere}
+.community-chat-head span{font-size:9px;color:#8b8179}
+.community-messages{display:flex;flex-direction:column;gap:12px;flex:1;max-height:340px;overflow-y:auto;padding:18px 2px}
+.community-no-messages{font-size:10px;color:#817a74;text-align:center;margin:auto}
+.community-message{max-width:85%;padding:11px 13px;background:#e5ded5}
+.community-message.mine{align-self:flex-end;background:#302a27;color:#f6f1eb}
+.community-message p{margin:0;font-size:11px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.community-message time{display:block;margin-top:7px;font-size:8px;opacity:.65}
+.community-send{display:flex;align-items:center;gap:8px;border-top:1px solid #d9d2ca;padding-top:13px}
+.community-send input{flex:1;min-width:0;border:0;background:transparent;padding:10px 0;outline:none;font-size:11px}
+.community-send button{display:grid;place-items:center;width:38px;height:38px;border:0;background:#292421;color:white}
+.community-send button:disabled{opacity:.4}
+.community-resolved{font-size:10px;line-height:1.6;color:#817a74;background:#e5ded5;padding:12px}
+.community-news{margin-top:0}
+.community-news-card{padding:20px 0;border-bottom:1px solid #d9d2ca}
+.community-news-card img{display:block;width:100%;max-height:260px;object-fit:cover;margin-bottom:15px}
+.community-news-card time{font-size:9px;color:#9b7163}
+.community-news-card h3{font:700 18px/1.3 Manrope,sans-serif;margin:9px 0}
+.community-news-card p{font-size:11px;line-height:1.8;color:#756e68;white-space:pre-wrap}
+@media(max-width:700px){.community-support{grid-template-columns:1fr}.community-chat{min-height:320px}.community-list,.community-chat,.community-news{padding:17px}.artist-community-tabs button{padding:12px 13px;font-size:10px}}
