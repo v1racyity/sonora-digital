@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
-import { ArrowUpRight, Disc3, Upload, Music2, RefreshCw, CalendarDays, FileAudio, Image as ImageIcon } from 'lucide-react';
+import { ArrowUpRight, Disc3, Upload, Music2, RefreshCw, FileAudio, Image as ImageIcon } from 'lucide-react';
 
 const initial = { track_title:'', version:'', featuring:'', genre:'', language:'', release_type:'single', release_date:'', isrc:'', notes:'' };
 const labels = {
@@ -11,6 +11,28 @@ const labels = {
 function ext(file, fallback) {
   const part = file.name.split('.').pop()?.toLowerCase();
   return part && part.length < 8 ? part : fallback;
+}
+
+function isSupportedAudio(file) {
+  const extension = ext(file, '');
+  const supportedExtensions = ['wav', 'flac', 'mp3', 'm4a'];
+  const supportedTypes = [
+    'audio/wav', 'audio/x-wav', 'audio/flac', 'audio/mpeg',
+    'audio/mp3', 'audio/mp4', 'audio/x-m4a', 'audio/m4a'
+  ];
+  return supportedExtensions.includes(extension) ||
+    supportedTypes.includes((file.type || '').toLowerCase());
+}
+
+function audioContentType(file) {
+  const extension = ext(file, '');
+  const types = {
+    wav: 'audio/wav',
+    flac: 'audio/flac',
+    mp3: 'audio/mpeg',
+    m4a: 'audio/mp4'
+  };
+  return types[extension] || file.type || 'application/octet-stream';
 }
 
 export default function ArtistReleases({ user, profile }) {
@@ -27,18 +49,21 @@ export default function ArtistReleases({ user, profile }) {
 
   const load = useCallback(async () => {
     setLoading(true);
-    const { data, error: loadError } = await supabase.from('release_submissions')
-      .select('*').eq('user_id',user.id).order('created_at',{ascending:false});
-    if (loadError) setError('Не удалось загрузить релизы. Возможно, нужно выполнить supabase/releases.sql.');
-    else {
+    try {
+      const { data, error: loadError } = await supabase.from('release_submissions')
+        .select('*').eq('user_id',user.id).order('created_at',{ascending:false});
+      if (loadError) throw loadError;
       setRows(data || []);
       const entries = await Promise.all((data || []).filter(r=>r.cover_path).map(async r=>{
         const { data: signed } = await supabase.storage.from('sonora-releases').createSignedUrl(r.cover_path,3600);
         return [r.id,signed?.signedUrl || ''];
       }));
       setCovers(Object.fromEntries(entries));
+    } catch (err) {
+      setError('Не удалось загрузить релизы: ' + (err.message || 'неизвестная ошибка'));
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   },[user.id]);
 
   useEffect(()=>{load();},[load]);
@@ -48,46 +73,58 @@ export default function ArtistReleases({ user, profile }) {
   const submit = async (e) => {
     e.preventDefault();
     setError(''); setNotice('');
+    if (sending) return;
     if (!cover || !audio) { setError('Добавь обложку и аудиофайл, чтобы отправить релиз.'); return; }
     if (!cover.type.startsWith('image/')) { setError('Обложка должна быть изображением JPG, PNG или WebP.'); return; }
     if (cover.size > 15*1024*1024) { setError('Размер обложки не должен превышать 15 МБ.'); return; }
+    if (!isSupportedAudio(audio)) { setError('Поддерживаются WAV, FLAC, MP3 и M4A.'); return; }
     if (audio.size > 90*1024*1024) { setError('Размер аудиофайла не должен превышать 90 МБ.'); return; }
+
     setSending(true);
-    const base = user.id + '/' + crypto.randomUUID();
-    const coverPath = base + '-cover.' + ext(cover,'jpg');
-    const audioPath = base + '-audio.' + ext(audio,'wav');
-    const coverUpload = await supabase.storage.from('sonora-releases').upload(coverPath,cover,{ upsert:false });
-    if (coverUpload.error) { setError('Не удалось загрузить обложку: ' + coverUpload.error.message); setSending(false); return; }
-    const audioUpload = await supabase.storage.from('sonora-releases').upload(audioPath,audio,{ upsert:false });
-    if (audioUpload.error) {
-      await supabase.storage.from('sonora-releases').remove([coverPath]);
-      setError('Не удалось загрузить аудио: ' + audioUpload.error.message); setSending(false); return;
-    }
-    const { error: insertError } = await supabase.from('release_submissions').insert({
-      user_id:user.id,
-      artist_name:profile.artist_name || 'Artist',
-      primary_artist:profile.artist_name || 'Artist',
-      track_title:form.track_title.trim(),
-      version:form.version.trim() || null,
-      featuring:form.featuring.trim() || null,
-      genre:form.genre.trim(),
-      language:form.language.trim() || null,
-      release_type:form.release_type,
-      release_date:form.release_date || null,
-      isrc:form.isrc.trim() || null,
-      notes:form.notes.trim() || null,
-      cover_path:coverPath,
-      audio_path:audioPath
-    });
-    if (insertError) {
-      await supabase.storage.from('sonora-releases').remove([coverPath,audioPath]);
-      setError('Файлы загружены, но карточка релиза не сохранилась: ' + insertError.message);
-    } else {
+    let coverPath = null;
+    let audioPath = null;
+    try {
+      const base = user.id + '/' + crypto.randomUUID();
+      coverPath = base + '-cover.' + ext(cover,'jpg');
+      audioPath = base + '-audio.' + ext(audio,'wav');
+
+      const coverUpload = await supabase.storage.from('sonora-releases').upload(coverPath,cover,{ upsert:false });
+      if (coverUpload.error) throw new Error('Не удалось загрузить обложку: ' + coverUpload.error.message);
+
+      const audioUpload = await supabase.storage.from('sonora-releases').upload(audioPath,audio,{
+        upsert:false,
+        contentType:audioContentType(audio)
+      });
+      if (audioUpload.error) throw new Error('Не удалось загрузить аудио: ' + audioUpload.error.message);
+
+      const { error: insertError } = await supabase.from('release_submissions').insert({
+        user_id:user.id,
+        artist_name:profile.artist_name || 'Artist',
+        primary_artist:profile.artist_name || 'Artist',
+        track_title:form.track_title.trim(),
+        version:form.version.trim() || null,
+        featuring:form.featuring.trim() || null,
+        genre:form.genre.trim(),
+        language:form.language.trim() || null,
+        release_type:form.release_type,
+        release_date:form.release_date || null,
+        isrc:form.isrc.trim() || null,
+        notes:form.notes.trim() || null,
+        cover_path:coverPath,
+        audio_path:audioPath
+      });
+      if (insertError) throw new Error('Файлы загружены, но карточка релиза не сохранилась: ' + insertError.message);
+
       setForm(initial); setCover(null); setAudio(null); setShowForm(false);
       setNotice('Релиз отправлен команде SONORA DIGITAL на рассмотрение.');
       await load();
+    } catch (err) {
+      const paths = [coverPath,audioPath].filter(Boolean);
+      if (paths.length) await supabase.storage.from('sonora-releases').remove(paths);
+      setError(err.message || 'Не удалось отправить релиз.');
+    } finally {
+      setSending(false);
     }
-    setSending(false);
   };
 
   return <section className="artist-release-workspace">
@@ -112,7 +149,7 @@ export default function ArtistReleases({ user, profile }) {
       <label className="release-notes-label">Комментарий для команды<textarea rows="3" value={form.notes} onChange={e=>update('notes',e.target.value)} placeholder="Дополнительная информация о релизе"/></label>
       <div className="release-file-grid">
         <label className="release-file-input"><ImageIcon size={22}/><b>ОБЛОЖКА *</b><span>{cover ? cover.name : 'JPG / PNG / WebP · до 15 МБ'}</span><input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setCover(e.target.files?.[0] || null)}/></label>
-        <label className="release-file-input"><FileAudio size={22}/><b>АУДИОФАЙЛ *</b><span>{audio ? audio.name : 'WAV рекомендуется · до 90 МБ'}</span><input type="file" accept="audio/*,.wav,.flac" onChange={e=>setAudio(e.target.files?.[0] || null)}/></label>
+        <label className="release-file-input"><FileAudio size={22}/><b>АУДИОФАЙЛ *</b><span>{audio ? audio.name : 'WAV / FLAC / MP3 / M4A · до 90 МБ'}</span><input type="file" accept="audio/*,.wav,.flac,.mp3,.m4a" onChange={e=>setAudio(e.target.files?.[0] || null)}/></label>
       </div>
       <p className="release-file-hint">Загруженные файлы доступны только тебе и команде лейбла. Отправка не означает автоматическую публикацию.</p>
       <button className="button button-dark submit-button" disabled={sending}>{sending?'Загружаем файлы и отправляем...':'Отправить на проверку'} <ArrowUpRight size={16}/></button>
