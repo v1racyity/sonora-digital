@@ -11,8 +11,8 @@ const categories = [
 
 const statusText = { open: 'Открыто', in_progress: 'Рассматривается', resolved: 'Решено' };
 
-export default function ArtistCommunity({ user }) {
-  const [section, setSection] = useState('support');
+export default function ArtistCommunity({ user, initialSection = 'support' }) {
+  const [section, setSection] = useState(initialSection);
   const [tickets, setTickets] = useState([]);
   const [selected, setSelected] = useState(null);
   const [messages, setMessages] = useState([]);
