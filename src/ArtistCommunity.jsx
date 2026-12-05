@@ -45,6 +45,14 @@ export default function ArtistCommunity({ user, initialSection = 'support' }) {
         created_at: '2026-12-05T13:00:00.000Z',
         version: '0.5'
       };
+      const experiencePost = {
+        id: 'sonora-update-05-experience',
+        title: 'SONORA DIGITAL 0.5 — обновление кабинета артиста',
+        body: 'SONORA DIGITAL представляет обновление 0.5. В кабинете артиста появились редактор текстов песен, статистика, центр уведомлений, раздел «Моя дискография», прослушивание демо и достижения со значками. Команда лейбла также получила инструменты для управления текстами песен и отправки уведомлений артистам. Обновление делает работу с релизами и коммуникацию с SONORA DIGITAL удобнее. Спасибо, что вы с нами — продолжаем развивать платформу.',
+        image_url: null,
+        created_at: '2026-12-05T14:00:00.000Z',
+        version: '0.5'
+      };
       const launchPost = {
         id: 'sonora-launch-03',
         title: 'SONORA DIGITAL официально начинает работу',
@@ -61,7 +69,7 @@ export default function ArtistCommunity({ user, initialSection = 'support' }) {
         created_at: '2026-12-05T12:00:00.000Z',
         version: '0.4'
       };
-      setNews([verifiedPost, updatePost, launchPost, ...(data || []).filter(post => ![launchPost.id, updatePost.id, verifiedPost.id].includes(post.id))]);
+      setNews([experiencePost, verifiedPost, updatePost, launchPost, ...(data || []).filter(post => ![launchPost.id, updatePost.id, verifiedPost.id, experiencePost.id].includes(post.id))]);
     }
   }, []);
 
