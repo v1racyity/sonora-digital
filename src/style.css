@@ -261,3 +261,65 @@ main{animation:sonora-page-in .42s ease both}
 .verification-remove{background:#eee7e1;color:#80685c}
 .verification-grant:disabled,.verification-remove:disabled{opacity:.55;cursor:wait}
 @media(max-width:600px){.verification-row{align-items:flex-start;flex-wrap:wrap}.verification-artist-info{flex-basis:calc(100% - 5px)}.verification-row .verification-grant,.verification-row .verification-remove{margin-left:auto}}
+
+
+/* SONORA DIGITAL 0.5 — ARTIST EXPERIENCE */
+.artist-feature-panel{background:#eeebe5;padding:25px;min-width:0}
+.artist-feature-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #d9d2ca;padding-bottom:17px;margin-bottom:20px}
+.artist-feature-heading h2{font:800 21px Manrope,sans-serif;margin:8px 0 0;letter-spacing:-.5px}
+.lyrics-layout{display:grid;grid-template-columns:minmax(160px,.65fr) minmax(0,1.35fr);gap:20px}
+.lyrics-release-picker label,.admin-notification-form label{display:flex;flex-direction:column;gap:9px;font-size:10px;color:#514b46}
+.lyrics-release-picker select,.admin-notification-form select,.admin-notification-form input,.admin-notification-form textarea{width:100%;border:1px solid #d3c9bf;background:#f7f6f2;padding:12px;font:11px 'DM Sans',sans-serif;color:#292421;outline:none}
+.lyrics-selected{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px;margin-top:15px;background:#e5ded5;color:#987365}
+.lyrics-selected b{font:700 13px Manrope,sans-serif;color:#292421}
+.lyrics-selected span{font-size:9px;color:#817a74}
+.lyrics-editor label{display:flex;flex-direction:column;gap:9px;font-size:10px;color:#514b46}
+.lyrics-editor textarea,.admin-lyrics-editor textarea{width:100%;border:1px solid #d3c9bf;background:#f7f6f2;padding:15px;font:12px/1.8 'DM Sans',sans-serif;color:#292421;resize:vertical;outline:none}
+.lyrics-editor-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}
+.lyrics-editor-footer>span{font-size:9px;color:#817a74}
+.artist-metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.artist-metric-grid>div{display:grid;gap:10px;padding:18px;background:#e5ded5}
+.artist-metric-grid svg{width:19px;color:#987365}
+.artist-metric-grid span{font-size:9px;color:#817a74}
+.artist-metric-grid b{font:800 27px Manrope,sans-serif}
+.feature-disclaimer{font-size:9px;line-height:1.7;color:#817a74;margin:18px 0}
+.feature-status-list{display:grid;gap:13px;margin-top:20px}
+.feature-status-list>div{display:grid;grid-template-columns:1fr auto;gap:7px;font-size:10px;color:#615951}
+.feature-status-list b{font:700 11px Manrope,sans-serif}
+.feature-status-list i{grid-column:1/-1;display:block;height:5px;max-width:100%;background:#987365}
+.notifications-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.notifications-toolbar>span,.notifications-toolbar button{display:flex;align-items:center;gap:7px;font-size:10px;color:#817a74}
+.notifications-toolbar button{border:0;background:transparent}
+.artist-notification-list{display:grid}
+.artist-notification{display:grid;grid-template-columns:35px minmax(0,1fr) auto;gap:12px;align-items:start;padding:17px 5px;border-bottom:1px solid #d9d2ca}
+.artist-notification.unread{background:#e8e2da;padding-left:12px;padding-right:12px}
+.notification-mark{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#ded4ca;color:#8a6859}
+.artist-notification b{font-size:11px;color:#292421}
+.artist-notification p{font-size:10px;line-height:1.65;color:#716961;margin:6px 0}
+.artist-notification time,.achievement-card small{font-size:8px;color:#9a9087}
+.artist-notification>button{border:1px solid #d0c6bc;background:transparent;color:#6e6259;padding:7px}
+.discography-grid,.achievement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.discography-card,.achievement-card{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:center;background:#e5ded5;padding:13px;min-width:0}
+.discography-art{width:58px;height:58px;display:grid;place-items:center;background:#302a27;color:#c5a795}
+.discography-card>div:nth-child(2),.achievement-card>div{display:grid;gap:5px;min-width:0}
+.discography-card b,.achievement-card b{font:700 11px Manrope,sans-serif;overflow-wrap:anywhere}
+.discography-card span,.discography-card small,.achievement-card p{font-size:9px;line-height:1.5;color:#817a74}
+.discography-card audio{grid-column:1/-1;width:100%;height:36px}
+.achievement-icon{width:48px;height:48px;display:grid;place-items:center;background:#302a27;color:#c5a795}
+.achievement-card p{margin:0}
+.artist-demo-player{width:155px;height:30px;max-width:100%}
+.admin-feature-panel{background:#eeebe5;padding:22px;margin-top:22px}
+.admin-feature-tabs{display:flex;gap:8px;border-bottom:1px solid #d9d2ca;margin-bottom:20px}
+.admin-feature-tabs button{display:flex;align-items:center;gap:8px;border:0;border-bottom:2px solid transparent;background:transparent;padding:13px;color:#817a74;font-size:10px}
+.admin-feature-tabs button.active{border-color:#987365;color:#292421}
+.admin-lyrics-layout{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,1.3fr);gap:18px}
+.admin-lyrics-list,.admin-lyrics-editor{min-width:0}
+.admin-lyric-choice{display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:100%;padding:13px;text-align:left;border:0;border-bottom:1px solid #d9d2ca;background:transparent}
+.admin-lyric-choice.active{background:#e3dbd2}
+.admin-lyric-choice b{font-size:11px;color:#292421}
+.admin-lyric-choice span{font-size:9px;color:#817a74}
+.admin-lyrics-editor .artist-section-title{align-items:flex-start}
+.admin-notification-form{max-width:620px;display:grid;gap:15px}
+.admin-notification-form .artist-section-title{margin-bottom:0}
+.admin-notification-form .button{justify-self:start}
+@media(max-width:650px){.artist-feature-panel{padding:15px}.lyrics-layout,.admin-lyrics-layout{grid-template-columns:1fr}.artist-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.discography-grid,.achievement-grid{grid-template-columns:1fr}.artist-demo-player{width:100%}.lyrics-editor-footer{align-items:stretch;flex-direction:column}.lyrics-editor-footer .button{width:100%}.admin-feature-panel{padding:15px}.notifications-toolbar{align-items:flex-start;flex-direction:column}}
