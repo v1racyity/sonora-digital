@@ -49,6 +49,7 @@ export default function ArtistReleases({ user, profile }) {
   const [audio,setAudio] = useState(null);
   const [rows,setRows] = useState([]);
   const [covers,setCovers] = useState({});
+  const [audioUrls,setAudioUrls] = useState({});
   const [loading,setLoading] = useState(true);
   const [sending,setSending] = useState(false);
   const [error,setError] = useState('');
@@ -62,11 +63,15 @@ export default function ArtistReleases({ user, profile }) {
         .select('*').eq('user_id',user.id).order('created_at',{ascending:false});
       if (loadError) throw loadError;
       setRows(data || []);
-      const entries = await Promise.all((data || []).filter(r=>r.cover_path).map(async r=>{
-        const { data: signed } = await supabase.storage.from('sonora-releases').createSignedUrl(r.cover_path,3600);
-        return [r.id,signed?.signedUrl || ''];
+      const entries = await Promise.all((data || []).map(async r=>{
+        const [coverResult,audioResult] = await Promise.all([
+          r.cover_path ? supabase.storage.from('sonora-releases').createSignedUrl(r.cover_path,3600) : Promise.resolve({data:null}),
+          r.audio_path ? supabase.storage.from('sonora-releases').createSignedUrl(r.audio_path,3600) : Promise.resolve({data:null})
+        ]);
+        return [r.id,{cover:coverResult.data?.signedUrl || '',audio:audioResult.data?.signedUrl || ''}];
       }));
       setCovers(Object.fromEntries(entries));
+      setAudioUrls(Object.fromEntries(entries.map(([id,value])=>[id,value.audio])));
     } catch (err) {
       setError('Не удалось загрузить релизы: ' + (err.message || 'неизвестная ошибка'));
     } finally {
@@ -181,9 +186,10 @@ export default function ArtistReleases({ user, profile }) {
     <div className="release-list-head"><h3>ИСТОРИЯ РЕЛИЗОВ</h3><button onClick={load} disabled={loading}><RefreshCw size={14}/> Обновить</button></div>
     {loading ? <div className="release-empty">Загружаем релизы...</div> : rows.length===0 ? <div className="release-empty"><Disc3 size={28}/><b>ЗДЕСЬ ПОЯВЯТСЯ ТВОИ РЕЛИЗЫ</b><span>Отправь первый релиз через форму выше.</span></div> :
       <div className="release-submission-list">{rows.map(row=><article className="release-submission" key={row.id}>
-        {covers[row.id] ? <img src={covers[row.id]} alt="Обложка релиза"/> : <div className="release-cover-placeholder"><Music2/></div>}
+        {covers[row.id]?.cover ? <img src={covers[row.id].cover} alt="Обложка релиза"/> : <div className="release-cover-placeholder"><Music2/></div>}
         <div className="release-submission-info"><b>{row.track_title}</b><span>{row.release_type==='single'?'Сингл':row.release_type==='ep'?'EP':'Альбом'} · {row.genre} · {new Date(row.created_at).toLocaleDateString('ru-RU')}</span>{row.admin_comment && <p>Комментарий SONORA: {row.admin_comment}</p>}</div>
         <div className="release-submission-side">
+          {audioUrls[row.id] && <audio className="artist-demo-player" controls preload="none" src={audioUrls[row.id]} aria-label={'Демо '+row.track_title}/>}
           <span className={'release-status status-'+row.status}>{labels[row.status] || row.status}</span>
           {row.status === 'delivered' && row.upc && row.upc_verified && isValidGTIN(row.upc) &&
             <button type="button" className="release-upc" onClick={() => navigator.clipboard?.writeText(row.upc)}>
