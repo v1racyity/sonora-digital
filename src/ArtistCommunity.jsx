@@ -53,6 +53,14 @@ export default function ArtistCommunity({ user, initialSection = 'support' }) {
         created_at: '2026-12-05T14:00:00.000Z',
         version: '0.5'
       };
+      const smoothPost = {
+        id: 'sonora-update-052-smooth-motion',
+        title: 'SONORA DIGITAL 0.5.2 — мобильный интерфейс и плавность',
+        body: 'Выпущено небольшое обновление интерфейса SONORA DIGITAL. Мы улучшили отображение кабинета и элементов сайта на мобильных устройствах, адаптировали навигацию и карточки для удобного управления с телефона. Добавлены плавная прокрутка, мягкое появление разделов и панелей, а также аккуратные анимации кнопок и интерактивных элементов. Анимации автоматически сокращаются, если на устройстве включено системное ограничение движения. Обновление не затрагивает данные артистов, релизы и настройки аккаунтов.',
+        image_url: null,
+        created_at: '2026-12-06T00:00:00.000Z',
+        version: '0.5.2'
+      };
       const launchPost = {
         id: 'sonora-launch-03',
         title: 'SONORA DIGITAL официально начинает работу',
@@ -69,7 +77,7 @@ export default function ArtistCommunity({ user, initialSection = 'support' }) {
         created_at: '2026-12-05T12:00:00.000Z',
         version: '0.4'
       };
-      setNews([experiencePost, verifiedPost, updatePost, launchPost, ...(data || []).filter(post => ![launchPost.id, updatePost.id, verifiedPost.id, experiencePost.id].includes(post.id))]);
+      setNews([smoothPost, experiencePost, verifiedPost, updatePost, launchPost, ...(data || []).filter(post => ![launchPost.id, updatePost.id, verifiedPost.id, experiencePost.id, smoothPost.id].includes(post.id))]);
     }
   }, []);
 
