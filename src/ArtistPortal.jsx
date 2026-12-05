@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
 import ArtistCommunity from './ArtistCommunity.jsx';
 import ArtistReleases from './ArtistReleases.jsx';
-import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, UserRound, MoreVertical, Disc3, UserRoundPen, MessageCircle, Newspaper } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, UserRound, MoreVertical, Disc3, UserRoundPen, MessageCircle, Newspaper, BadgeCheck } from 'lucide-react';
 
-const emptyProfile = { artist_name: '', country: '', genre: '', music_links: '', about: '', avatar_url: '', instagram_url: '', spotify_url: '', youtube_url: '' };
+const emptyProfile = { artist_name: '', country: '', genre: '', music_links: '', about: '', avatar_url: '', instagram_url: '', spotify_url: '', youtube_url: '', is_verified: false };
 
 export default function ArtistPortal({ onHome, onAdmin }) {
   const [email, setEmail] = useState('');
@@ -21,7 +21,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
   const loadProfile = async (currentUser) => {
     const { data, error: profileError } = await supabase
       .from('artist_profiles')
-      .select('artist_name,country,genre,music_links,about,avatar_url,instagram_url,spotify_url,youtube_url')
+      .select('artist_name,country,genre,music_links,about,avatar_url,instagram_url,spotify_url,youtube_url,is_verified')
       .eq('user_id', currentUser.id)
       .maybeSingle();
     if (profileError) {
@@ -115,7 +115,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
       </div>
       <div className="artist-welcome">
         <div className="artist-avatar">{profile.avatar_url ? <img src={profile.avatar_url} alt="Аватар артиста"/> : <UserRound size={27}/>}</div>
-        <div><span>WELCOME TO SONORA</span><h2>{profile.artist_name || 'АРТИСТ SONORA'}</h2><p>Твой профиль в SONORA DIGITAL</p></div>
+        <div><span>WELCOME TO SONORA</span><h2 className="artist-welcome-name">{profile.artist_name || 'АРТИСТ SONORA'}{profile.is_verified && <span className="sonora-verified" title="Официально подтверждённый артист SONORA DIGITAL"><BadgeCheck size={18}/> VERIFIED</span>}</h2><p>Твой профиль в SONORA DIGITAL</p></div>
       </div>
       {message && <p className="artist-success"><Check size={16}/>{message}</p>}
       {error && <p className="admin-error" role="alert">{error}</p>}
