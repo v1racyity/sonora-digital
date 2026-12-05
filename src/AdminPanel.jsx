@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
 import AdminReleases from './AdminReleases.jsx';
 import AdminExperience from './AdminExperience.jsx';
+import { AdminVerification } from './VerificationCenter.jsx';
 import { ArrowLeft, Check, X, RefreshCw, LogOut, ShieldCheck, Clock3, Users, BadgeCheck } from 'lucide-react';
 
 const statusLabel = (status) => status === 'approved' ? 'Одобрена' : status === 'rejected' ? 'Отклонена' : 'Ожидает';
@@ -193,6 +194,7 @@ export default function AdminPanel({ onHome }) {
         </div>}
       </article>)}</div>}
     </> : activeSection === "releases" ? <AdminReleases /> : <>
+      <AdminVerification />
       <div className="admin-list-head">
         <h2>SONORA VERIFIED</h2>
         <button onClick={loadArtistProfiles} disabled={artistLoading}><RefreshCw size={15}/> Обновить</button>
