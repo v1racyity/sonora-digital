@@ -142,7 +142,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
         <div className="artist-tab-content">
           {activeTab === 'releases' && <ArtistReleases user={user} profile={profile}/>}
           {['lyrics','stats','notifications','discography','achievements'].includes(activeTab) && <ArtistExperience user={user} section={activeTab}/>}
-          {activeTab === 'verification' && <ArtistVerification user={user} profile={profile} onRefreshProfile={() => loadProfile(user)}/ >}
+          {activeTab === 'verification' && <ArtistVerification user={user} profile={profile} onRefreshProfile={() => loadProfile(user)}/>}
           {activeTab === 'profile' && <div className="artist-profile-panel">
         <div className="artist-section-title"><h2>МОЙ ПРОФИЛЬ</h2><span>01 / PROFILE</span></div>
         <form className="artist-profile-form" onSubmit={saveProfile}>
