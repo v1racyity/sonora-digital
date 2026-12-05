@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
 import ArtistCommunity from './ArtistCommunity.jsx';
 import ArtistReleases from './ArtistReleases.jsx';
-import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, UserRound } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, UserRound, MoreVertical, Disc3, UserRoundPen, MessageCircle, Newspaper } from 'lucide-react';
 
 const emptyProfile = { artist_name: '', country: '', genre: '', music_links: '', about: '' };
 
@@ -15,6 +15,8 @@ export default function ArtistPortal({ onHome, onAdmin }) {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const [activeTab, setActiveTab] = useState('releases');
+  const [moreOpen, setMoreOpen] = useState(false);
 
   const loadProfile = async (currentUser) => {
     const { data, error: profileError } = await supabase
@@ -113,8 +115,21 @@ export default function ArtistPortal({ onHome, onAdmin }) {
       </div>
       {message && <p className="artist-success"><Check size={16}/>{message}</p>}
       {error && <p className="admin-error" role="alert">{error}</p>}
-      <ArtistReleases user={user} profile={profile}/>
-      <div className="artist-profile-panel">
+      <div className="artist-workspace-layout">
+        <aside className="artist-side-nav">
+          <button className={activeTab === 'releases' ? 'active' : ''} onClick={() => {setActiveTab('releases');setMoreOpen(false);}}><Disc3 size={17}/><span>Релизы</span></button>
+          <button className={activeTab === 'profile' ? 'active' : ''} onClick={() => {setActiveTab('profile');setMoreOpen(false);}}><UserRoundPen size={17}/><span>Профиль</span></button>
+          <div className="artist-more-wrap">
+            <button className={'artist-more-button ' + (['support','news'].includes(activeTab) ? 'active' : '')} onClick={() => setMoreOpen(v=>!v)} aria-label="Дополнительные разделы" aria-expanded={moreOpen}><MoreVertical size={19}/><span>Ещё</span></button>
+            {moreOpen && <div className="artist-more-menu">
+              <button className={activeTab === 'support' ? 'active' : ''} onClick={() => {setActiveTab('support');setMoreOpen(false);}}><MessageCircle size={16}/> Поддержка</button>
+              <button className={activeTab === 'news' ? 'active' : ''} onClick={() => {setActiveTab('news');setMoreOpen(false);}}><Newspaper size={16}/> Новости</button>
+            </div>}
+          </div>
+        </aside>
+        <div className="artist-tab-content">
+          {activeTab === 'releases' && <ArtistReleases user={user} profile={profile}/>}
+          {activeTab === 'profile' && <div className="artist-profile-panel">
         <div className="artist-section-title"><h2>МОЙ ПРОФИЛЬ</h2><span>01 / PROFILE</span></div>
         <form className="artist-profile-form" onSubmit={saveProfile}>
           <div className="artist-profile-fields">
@@ -126,8 +141,11 @@ export default function ArtistPortal({ onHome, onAdmin }) {
           </div>
           <button className="button button-dark submit-button" disabled={saving}>{saving ? 'Сохраняем...' : 'Сохранить профиль'} <ArrowUpRight size={16}/></button>
         </form>
+          </div>}
+          {activeTab === 'support' && <ArtistCommunity user={user} initialSection="support" key="support"/>}
+          {activeTab === 'news' && <ArtistCommunity user={user} initialSection="news" key="news"/>}
+        </div>
       </div>
-      <ArtistCommunity user={user}/>
       <button className="back-link" onClick={onHome}><ArrowLeft size={15}/> На главную</button>
     </main>;
   }
