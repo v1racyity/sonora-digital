@@ -53,6 +53,14 @@ export default function ArtistCommunity({ user, initialSection = 'support' }) {
         created_at: '2026-12-05T14:00:00.000Z',
         version: '0.5'
       };
+      const verificationOpenPost = {
+        id: 'sonora-update-06-open-verification',
+        title: 'SONORA DIGITAL 0.6 — OPEN VERIFICATION',
+        body: 'SONORA DIGITAL представляет обновление 0.6 — OPEN VERIFICATION. Теперь каждый артист может самостоятельно подать заявку на получение существующей отметки VERIFIED прямо из личного кабинета. Перед отправкой необходимо заполнить профиль и иметь хотя бы один доставленный релиз. Все заявки проходят финальную проверку администрации SONORA DIGITAL. После одобрения существующая синяя галочка автоматически появляется рядом с именем артиста. Если заявка отклонена, артист увидит комментарий администрации и сможет исправить данные и подать её повторно. Верификация остаётся бесплатной.',
+        image_url: null,
+        created_at: '2026-12-06T02:00:00.000Z',
+        version: '0.6'
+      };
       const smoothPost = {
         id: 'sonora-update-052-smooth-motion',
         title: 'SONORA DIGITAL 0.5.2 — мобильный интерфейс и плавность',
@@ -77,7 +85,7 @@ export default function ArtistCommunity({ user, initialSection = 'support' }) {
         created_at: '2026-12-05T12:00:00.000Z',
         version: '0.4'
       };
-      setNews([smoothPost, experiencePost, verifiedPost, updatePost, launchPost, ...(data || []).filter(post => ![launchPost.id, updatePost.id, verifiedPost.id, experiencePost.id, smoothPost.id].includes(post.id))]);
+      setNews([verificationOpenPost, smoothPost, experiencePost, verifiedPost, updatePost, launchPost, ...(data || []).filter(post => ![launchPost.id, updatePost.id, verifiedPost.id, experiencePost.id, smoothPost.id, verificationOpenPost.id].includes(post.id))]);
     }
   }, []);
 
