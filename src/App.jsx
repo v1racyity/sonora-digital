@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { supabase } from './supabase.js';
 import {
   ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, AudioLines,
   Check, ChevronDown, Disc3, Globe2, Headphones, Instagram, LockKeyhole,
@@ -19,6 +20,8 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [form, setForm] = useState(initialForm);
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [loginMode, setLoginMode] = useState('artist');
   const [showPassword, setShowPassword] = useState(false);
 
@@ -30,7 +33,25 @@ function App() {
   };
 
   const update = (key, value) => setForm((old) => ({ ...old, [key]: value }));
-  const submit = (e) => { e.preventDefault(); setSent(true); };
+  const submit = async (e) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setSubmitError('');
+    const { error } = await supabase.from('artist_applications').insert({
+      artist_name: form.artist.trim(),
+      email: form.email.trim(),
+      country: form.country.trim() || null,
+      genre: form.genre,
+      music_links: form.links.trim(),
+      about: form.about.trim()
+    });
+    setSubmitting(false);
+    if (error) {
+      setSubmitError('Не удалось отправить заявку. Попробуй ещё раз немного позже.');
+      return;
+    }
+    setSent(true);
+  };
 
   return <div className="app-shell">
     <div className="announcement"><span className="announcement-dot"/> ПРИЁМ ЗАЯВОК · С 04.12.2026 <span className="announcement-line"/></div>
@@ -105,7 +126,7 @@ function App() {
     {page === 'apply' && <main className="inner-page">
       <div className="page-heading"><div className="eyebrow"><span className="eyebrow-line"/> SONORA DIGITAL / ARTIST APPLICATION</div><h1>ДАВАЙ<br/><em>ЗНАКОМИТЬСЯ.</em></h1><p>Заполни небольшую анкету — мы внимательно изучим твою музыку и свяжемся с тобой.</p></div>
       <div className="form-layout"><aside className="form-aside"><span className="aside-number">01 — 04</span><h3>ТВОЙ СЛЕДУЮЩИЙ<br/>ШАГ В МУЗЫКЕ.</h3><p>Мы рассматриваем каждую заявку индивидуально. Пожалуйста, укажи актуальные ссылки на свои работы.</p><div className="form-aside-note"><LockKeyhole size={16}/> Твои данные используются только для рассмотрения заявки.</div></aside>
-      {sent ? <div className="success-panel"><div className="success-icon"><Check size={30}/></div><span className="eyebrow">APPLICATION RECEIVED</span><h2>СПАСИБО<br/><em>ЗА ДОВЕРИЕ.</em></h2><p>Анкета заполнена. Подключение базы заявок будет выполнено после настройки сервера SONORA DIGITAL.</p><button className="button button-dark" onClick={() => go('home')}>На главную <ArrowRight size={17}/></button></div> :
+      {sent ? <div className="success-panel"><div className="success-icon"><Check size={30}/></div><span className="eyebrow">APPLICATION RECEIVED</span><h2>СПАСИБО<br/><em>ЗА ДОВЕРИЕ.</em></h2><p>Твоя заявка успешно отправлена и сохранена. Команда SONORA DIGITAL рассмотрит её и свяжется с тобой по указанной почте.</p><button className="button button-dark" onClick={() => go('home')}>На главную <ArrowRight size={17}/></button></div> :
       <form className="application-form" onSubmit={submit}>
         <div className="form-title"><span>ЗАЯВКА АРТИСТА</span><span>01 / 04</span></div>
         <label>Сценическое имя<input required value={form.artist} onChange={e=>update('artist',e.target.value)} placeholder="Как тебя знают слушатели"/></label>
@@ -114,8 +135,8 @@ function App() {
         <label>Ссылки на музыку<input required value={form.links} onChange={e=>update('links',e.target.value)} placeholder="Spotify, YouTube, SoundCloud и др."/></label>
         <label>Расскажи о себе<textarea required rows="4" value={form.about} onChange={e=>update('about',e.target.value)} placeholder="Твоя история, планы и то, что важно знать о тебе..."/></label>
         <label className="consent"><input required type="checkbox"/> <span>Я согласен(на) на обработку данных для рассмотрения заявки.</span></label>
-        <button className="button button-dark submit-button" type="submit">Отправить заявку <ArrowUpRight size={17}/></button>
-        <p className="form-disclaimer">Отправка пока работает как демонстрация интерфейса. Для реального приёма заявок подключим Supabase.</p>
+        <button className="button button-dark submit-button" type="submit" disabled={submitting}>{submitting ? "Отправляем..." : "Отправить заявку"} <ArrowUpRight size={17}/></button>
+        {submitError && <p className="form-disclaimer" role="alert">{submitError}</p>}
       </form>}
       </div>
     </main>}
