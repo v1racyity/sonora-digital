@@ -16,3 +16,11 @@ create index if not exists release_submissions_status_idx
 
 -- UPC/GTIN verification in the app checks the numeric length and check digit.
 -- It does not replace verification against GS1 or a distributor's catalog.
+
+-- Enable realtime status notifications for artist release cards.
+do $$
+begin
+  alter publication supabase_realtime add table public.release_submissions;
+exception
+  when duplicate_object then null;
+end $$;
