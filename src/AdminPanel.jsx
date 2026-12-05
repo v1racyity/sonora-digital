@@ -1,0 +1,130 @@
+import { useEffect, useState } from 'react';
+import { supabase } from './supabase.js';
+import { ArrowLeft, Check, X, RefreshCw, LogOut, ShieldCheck, Clock3, Users } from 'lucide-react';
+
+const statusLabel = (status) => status === 'approved' ? 'Одобрена' : status === 'rejected' ? 'Отклонена' : 'Ожидает';
+
+export default function AdminPanel({ onHome }) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [user, setUser] = useState(null);
+  const [rows, setRows] = useState([]);
+  const [selected, setSelected] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  const loadApplications = async () => {
+    setLoading(true);
+    setError('');
+    const { data, error: queryError } = await supabase.from('artist_applications').select('*').order('created_at', { ascending: false });
+    if (queryError) setError('Не удалось загрузить заявки. Проверьте права доступа и настройки Supabase.');
+    else setRows(data || []);
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    let active = true;
+    supabase.auth.getSession().then(async ({ data }) => {
+      const current = data.session?.user;
+      if (!active || !current) return;
+      if (current.app_metadata?.role !== 'admin') {
+        await supabase.auth.signOut();
+        setError('У этой учётной записи нет прав администратора.');
+        return;
+      }
+      setUser(current);
+      await loadApplications();
+    });
+    return () => { active = false; };
+  }, []);
+
+  const signIn = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError('');
+    const { data, error: authError } = await supabase.auth.signInWithPassword({ email, password });
+    if (authError) {
+      setError('Не удалось войти. Проверьте email и пароль.');
+      setLoading(false);
+      return;
+    }
+    if (data.user?.app_metadata?.role !== 'admin') {
+      await supabase.auth.signOut();
+      setError('Вход запрещён: аккаунту не назначена роль администратора.');
+      setLoading(false);
+      return;
+    }
+    setUser(data.user);
+    await loadApplications();
+  };
+
+  const changeStatus = async (id, status) => {
+    setBusy(true);
+    setError('');
+    const { error: updateError } = await supabase.from('artist_applications').update({ status }).eq('id', id);
+    if (updateError) setError('Не удалось изменить статус. Проверьте SQL-политики Supabase.');
+    else {
+      await loadApplications();
+      setSelected(null);
+    }
+    setBusy(false);
+  };
+
+  const logout = async () => {
+    await supabase.auth.signOut();
+    setUser(null);
+    setRows([]);
+    setSelected(null);
+  };
+
+  if (!user) return <main className="inner-page admin-page">
+    <section className="admin-login">
+      <div className="admin-symbol"><ShieldCheck size={27}/></div>
+      <div className="eyebrow">SONORA DIGITAL / SECURE ADMIN</div>
+      <h1>АДМИНИСТРАЦИЯ.</h1>
+      <p>Вход в закрытую панель управления заявками артистов.</p>
+      <form onSubmit={signIn}>
+        <label>Email администратора<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="admin@email.com"/></label>
+        <label>Пароль<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Пароль"/></label>
+        <button className="button button-dark submit-button" disabled={loading}>{loading ? 'Проверяем...' : 'Войти в панель'} <ShieldCheck size={16}/></button>
+      </form>
+      {error && <p className="admin-error" role="alert">{error}</p>}
+      <button className="back-link" onClick={onHome}><ArrowLeft size={15}/> Вернуться на сайт</button>
+    </section>
+  </main>;
+
+  const pending = rows.filter(r => !r.status || r.status === 'pending').length;
+  return <main className="inner-page admin-page">
+    <div className="admin-heading">
+      <div><div className="eyebrow">SONORA DIGITAL / CONTROL ROOM</div><h1>ЗАЯВКИ <em>АРТИСТОВ.</em></h1><p>Закрытая панель управления лейблом</p></div>
+      <button className="admin-logout" onClick={logout}><LogOut size={15}/> Выйти</button>
+    </div>
+    <div className="admin-stats">
+      <div><Users/><span>Всего заявок</span><b>{rows.length}</b></div>
+      <div><Clock3/><span>Ожидают</span><b>{pending}</b></div>
+      <div><Check/><span>Одобрено</span><b>{rows.filter(r=>r.status==='approved').length}</b></div>
+    </div>
+    <div className="admin-list-head"><h2>ВХОДЯЩИЕ ЗАЯВКИ</h2><button onClick={loadApplications} disabled={loading}><RefreshCw size={15}/> Обновить</button></div>
+    {error && <p className="admin-error" role="alert">{error}</p>}
+    {loading ? <p className="admin-empty">Загружаем заявки...</p> : rows.length === 0 ? <p className="admin-empty">Заявок пока нет.</p> :
+      <div className="admin-applications">{rows.map(row=><article className="admin-application" key={row.id}>
+        <button className="admin-application-main" onClick={()=>setSelected(selected?.id===row.id?null:row)}>
+          <span className="admin-artist">{row.artist_name || 'Без имени'}</span>
+          <span className="admin-email">{row.email}</span>
+          <span className={'admin-status '+(row.status||'pending')}>{statusLabel(row.status)}</span>
+        </button>
+        {selected?.id===row.id && <div className="admin-detail">
+          <div><small>СТРАНА</small><p>{row.country || 'Не указана'}</p></div>
+          <div><small>ЖАНР</small><p>{row.genre || 'Не указан'}</p></div>
+          <div><small>ССЫЛКИ НА МУЗЫКУ</small><p className="admin-wrap">{row.music_links || 'Не указаны'}</p></div>
+          <div><small>ОБ АРТИСТЕ</small><p className="admin-wrap">{row.about || 'Нет описания'}</p></div>
+          <div className="admin-actions">
+            <button className="admin-approve" disabled={busy} onClick={()=>changeStatus(row.id,'approved')}><Check size={15}/> Принять</button>
+            <button className="admin-reject" disabled={busy} onClick={()=>changeStatus(row.id,'rejected')}><X size={15}/> Отклонить</button>
+          </div>
+        </div>}
+      </article>)}</div>}
+    <button className="back-link" onClick={onHome}><ArrowLeft size={15}/> На главную</button>
+  </main>;
+}
