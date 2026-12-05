@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
 import AdminReleases from './AdminReleases.jsx';
-import { ArrowLeft, Check, X, RefreshCw, LogOut, ShieldCheck, Clock3, Users } from 'lucide-react';
+import { ArrowLeft, Check, X, RefreshCw, LogOut, ShieldCheck, Clock3, Users, BadgeCheck } from 'lucide-react';
 
 const statusLabel = (status) => status === 'approved' ? 'Одобрена' : status === 'rejected' ? 'Отклонена' : 'Ожидает';
 
@@ -19,6 +19,8 @@ export default function AdminPanel({ onHome }) {
   const [createMessage, setCreateMessage] = useState('');
   const [activeSection, setActiveSection] = useState('applications');
   const [metrics, setMetrics] = useState({ artists: 0, releases: 0 });
+  const [artistRows, setArtistRows] = useState([]);
+  const [artistLoading, setArtistLoading] = useState(false);
 
   const loadMetrics = async () => {
     const [artists, releases] = await Promise.all([
@@ -26,6 +28,36 @@ export default function AdminPanel({ onHome }) {
       supabase.from('release_submissions').select('*', { count: 'exact', head: true })
     ]);
     setMetrics({ artists: artists.count || 0, releases: releases.count || 0 });
+  };
+
+  const loadArtistProfiles = async () => {
+    setArtistLoading(true);
+    setError('');
+    const { data, error: queryError } = await supabase
+      .from('artist_profiles')
+      .select('user_id,artist_name,country,genre,is_verified')
+      .order('artist_name', { ascending: true });
+    if (queryError) setError('Не удалось загрузить артистов. Проверь SQL-права администратора.');
+    else setArtistRows(data || []);
+    setArtistLoading(false);
+  };
+
+  const toggleArtistVerification = async (artist) => {
+    setBusy(true);
+    setError('');
+    const nextValue = !artist.is_verified;
+    const { error: updateError } = await supabase
+      .from('artist_profiles')
+      .update({ is_verified: nextValue })
+      .eq('user_id', artist.user_id);
+    if (updateError) {
+      setError('Не удалось изменить верификацию. Проверь SQL-права администратора.');
+    } else {
+      setArtistRows(current => current.map(row =>
+        row.user_id === artist.user_id ? { ...row, is_verified: nextValue } : row
+      ));
+    }
+    setBusy(false);
   };
 
   const loadApplications = async () => {
@@ -145,6 +177,7 @@ export default function AdminPanel({ onHome }) {
     <div className="admin-section-tabs">
       <button className={activeSection === "applications" ? "active" : ""} onClick={() => { setActiveSection("applications"); setSelected(null); }}>Заявки артистов</button>
       <button className={activeSection === "releases" ? "active" : ""} onClick={() => { setActiveSection("releases"); setSelected(null); }}>Приём релизов</button>
+      <button className={activeSection === "verification" ? "active" : ""} onClick={() => { setActiveSection("verification"); setSelected(null); loadArtistProfiles(); }}>Верификация</button>
     </div>
     {activeSection === "applications" ? <>
     <div className="admin-list-head"><h2>ВХОДЯЩИЕ ЗАЯВКИ</h2><button onClick={loadApplications} disabled={loading}><RefreshCw size={15}/> Обновить</button></div>
@@ -157,7 +190,25 @@ export default function AdminPanel({ onHome }) {
           {row.status === "approved" && <div className="admin-create-artist"><h3>СОЗДАТЬ КАБИНЕТ АРТИСТА</h3><p>Создай пароль и передай его артисту вместе с email: <b>{row.email}</b></p><label>Временный пароль<input type="password" minLength={8} autoComplete="new-password" value={createPassword} onChange={e=>setCreatePassword(e.target.value)} placeholder="Не менее 8 символов"/></label><button className="button button-dark" disabled={createBusy} onClick={()=>createArtist(row)}>{createBusy ? "Создаём..." : "Создать аккаунт"} <Check size={15}/></button>{createMessage && <p className="artist-success">{createMessage}</p>}</div>}
         </div>}
       </article>)}</div>}
-    </> : <AdminReleases />}
+    </> : activeSection === "releases" ? <AdminReleases /> : <>
+      <div className="admin-list-head">
+        <h2>SONORA VERIFIED</h2>
+        <button onClick={loadArtistProfiles} disabled={artistLoading}><RefreshCw size={15}/> Обновить</button>
+      </div>
+      <p className="verification-intro">Выдавай официальный значок подтверждённым артистам SONORA DIGITAL. Решение принимает только администрация.</p>
+      {error && <p className="admin-error" role="alert">{error}</p>}
+      {artistLoading ? <p className="admin-empty">Загружаем артистов...</p> : artistRows.length === 0 ? <p className="admin-empty">Артисты не найдены.</p> :
+        <div className="verification-list">{artistRows.map(artist => <article className="verification-row" key={artist.user_id}>
+          <div className="verification-artist-info">
+            <b>{artist.artist_name || 'Артист SONORA'}</b>
+            <span>{[artist.country, artist.genre].filter(Boolean).join(' · ') || 'Информация не указана'}</span>
+          </div>
+          {artist.is_verified && <span className="sonora-verified"><BadgeCheck size={15}/> VERIFIED</span>}
+          <button className={artist.is_verified ? "verification-remove" : "verification-grant"} disabled={busy} onClick={() => toggleArtistVerification(artist)}>
+            {artist.is_verified ? 'Снять значок' : 'Выдать VERIFIED'}
+          </button>
+        </article>)}</div>}
+    </>}
     <button className="back-link" onClick={onHome}><ArrowLeft size={15}/> На главную</button>
   </main>;
 }
