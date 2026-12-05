@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
+import AdminReleases from './AdminReleases.jsx';
 import { ArrowLeft, Check, X, RefreshCw, LogOut, ShieldCheck, Clock3, Users } from 'lucide-react';
 
 const statusLabel = (status) => status === 'approved' ? 'Одобрена' : status === 'rejected' ? 'Отклонена' : 'Ожидает';
@@ -16,6 +17,7 @@ export default function AdminPanel({ onHome }) {
   const [createPassword, setCreatePassword] = useState('');
   const [createBusy, setCreateBusy] = useState(false);
   const [createMessage, setCreateMessage] = useState('');
+  const [activeSection, setActiveSection] = useState('applications');
 
   const loadApplications = async () => {
     setLoading(true);
@@ -129,33 +131,22 @@ export default function AdminPanel({ onHome }) {
       <div><Clock3/><span>Ожидают</span><b>{pending}</b></div>
       <div><Check/><span>Одобрено</span><b>{rows.filter(r=>r.status==='approved').length}</b></div>
     </div>
+    <div className="admin-section-tabs">
+      <button className={activeSection === "applications" ? "active" : ""} onClick={() => { setActiveSection("applications"); setSelected(null); }}>Заявки артистов</button>
+      <button className={activeSection === "releases" ? "active" : ""} onClick={() => { setActiveSection("releases"); setSelected(null); }}>Приём релизов</button>
+    </div>
+    {activeSection === "applications" ? <>
     <div className="admin-list-head"><h2>ВХОДЯЩИЕ ЗАЯВКИ</h2><button onClick={loadApplications} disabled={loading}><RefreshCw size={15}/> Обновить</button></div>
     {error && <p className="admin-error" role="alert">{error}</p>}
     {loading ? <p className="admin-empty">Загружаем заявки...</p> : rows.length === 0 ? <p className="admin-empty">Заявок пока нет.</p> :
       <div className="admin-applications">{rows.map(row=><article className="admin-application" key={row.id}>
-        <button className="admin-application-main" onClick={()=>setSelected(selected?.id===row.id?null:row)}>
-          <span className="admin-artist">{row.artist_name || 'Без имени'}</span>
-          <span className="admin-email">{row.email}</span>
-          <span className={'admin-status '+(row.status||'pending')}>{statusLabel(row.status)}</span>
-        </button>
-        {selected?.id===row.id && <div className="admin-detail">
-          <div><small>СТРАНА</small><p>{row.country || 'Не указана'}</p></div>
-          <div><small>ЖАНР</small><p>{row.genre || 'Не указан'}</p></div>
-          <div><small>ССЫЛКИ НА МУЗЫКУ</small><p className="admin-wrap">{row.music_links || 'Не указаны'}</p></div>
-          <div><small>ОБ АРТИСТЕ</small><p className="admin-wrap">{row.about || 'Нет описания'}</p></div>
-          <div className="admin-actions">
-            <button className="admin-approve" disabled={busy} onClick={()=>changeStatus(row.id,'approved')}><Check size={15}/> Принять</button>
-            <button className="admin-reject" disabled={busy} onClick={()=>changeStatus(row.id,'rejected')}><X size={15}/> Отклонить</button>
-          </div>
-          {row.status === 'approved' && <div className="admin-create-artist">
-            <h3>СОЗДАТЬ КАБИНЕТ АРТИСТА</h3>
-            <p>Создай пароль и передай его артисту вместе с email: <b>{row.email}</b></p>
-            <label>Временный пароль<input type="password" minLength={8} autoComplete="new-password" value={createPassword} onChange={e=>setCreatePassword(e.target.value)} placeholder="Не менее 8 символов"/></label>
-            <button className="button button-dark" disabled={createBusy} onClick={()=>createArtist(row)}>{createBusy ? 'Создаём...' : 'Создать аккаунт'} <Check size={15}/></button>
-            {createMessage && <p className="artist-success">{createMessage}</p>}
-          </div>}
+        <button className="admin-application-main" onClick={()=>setSelected(selected?.id===row.id?null:row)}><span className="admin-artist">{row.artist_name || "Без имени"}</span><span className="admin-email">{row.email}</span><span className={"admin-status "+(row.status||"pending")}>{statusLabel(row.status)}</span></button>
+        {selected?.id===row.id && <div className="admin-detail"><div><small>СТРАНА</small><p>{row.country || "Не указана"}</p></div><div><small>ЖАНР</small><p>{row.genre || "Не указан"}</p></div><div><small>ССЫЛКИ НА МУЗЫКУ</small><p className="admin-wrap">{row.music_links || "Не указаны"}</p></div><div><small>ОБ АРТИСТЕ</small><p className="admin-wrap">{row.about || "Нет описания"}</p></div>
+          <div className="admin-actions"><button className="admin-approve" disabled={busy} onClick={()=>changeStatus(row.id,"approved")}><Check size={15}/> Принять</button><button className="admin-reject" disabled={busy} onClick={()=>changeStatus(row.id,"rejected")}><X size={15}/> Отклонить</button></div>
+          {row.status === "approved" && <div className="admin-create-artist"><h3>СОЗДАТЬ КАБИНЕТ АРТИСТА</h3><p>Создай пароль и передай его артисту вместе с email: <b>{row.email}</b></p><label>Временный пароль<input type="password" minLength={8} autoComplete="new-password" value={createPassword} onChange={e=>setCreatePassword(e.target.value)} placeholder="Не менее 8 символов"/></label><button className="button button-dark" disabled={createBusy} onClick={()=>createArtist(row)}>{createBusy ? "Создаём..." : "Создать аккаунт"} <Check size={15}/></button>{createMessage && <p className="artist-success">{createMessage}</p>}</div>}
         </div>}
       </article>)}</div>}
+    </> : <AdminReleases />}
     <button className="back-link" onClick={onHome}><ArrowLeft size={15}/> На главную</button>
   </main>;
 }
