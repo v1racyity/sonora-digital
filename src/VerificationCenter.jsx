@@ -69,7 +69,7 @@ export function ArtistVerification({ user, profile, onRefreshProfile }) {
   return <section className="artist-feature-panel verification-center">
     <div className="artist-feature-heading">
       <div><span className="workspace-kicker">SONORA VERIFIED</span><h2>ПОЛУЧИТЬ ВЕРИФИКАЦИЮ</h2></div>
-      <button className="community-icon-button" onClick={load} disabled={loading} aria-label="Обновить"><RefreshCw size={15}/></button>
+      <button className="community-icon-button" onClick={() => { load(); onRefreshProfile?.(); }} disabled={loading} aria-label="Обновить"><RefreshCw size={15}/></button>
     </div>
     <p className="verification-description">Выполни требования и отправь заявку. Финальное решение всегда принимает администрация SONORA DIGITAL.</p>
     {error && <p className="admin-error" role="alert">{error}</p>}
