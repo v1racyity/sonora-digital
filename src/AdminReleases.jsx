@@ -1,6 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
-import { Check, Clock3, X, RefreshCw, Music2 } from 'lucide-react';
+import { Check, Clock3, X, RefreshCw, Music2, Barcode } from 'lucide-react';
+
+function isValidGTIN(value) {
+  const digits = String(value || '').replace(/\s|-/g, '');
+  if (!/^\d+$/.test(digits) || ![12, 13, 14].includes(digits.length)) return false;
+  const body = digits.slice(0, -1).split('').reverse().map(Number);
+  const sum = body.reduce((total, digit, index) => total + digit * (index % 2 === 0 ? 3 : 1), 0);
+  return (10 - (sum % 10)) % 10 === Number(digits.slice(-1));
+}
 
 const statusLabel = { submitted:'На рассмотрении', in_review:'На проверке', needs_changes:'Нужны правки', approved:'Одобрен', delivered:'Доставлен', rejected:'Отклонён' };
 
@@ -8,6 +16,7 @@ export default function AdminReleases() {
   const [rows, setRows] = useState([]);
   const [assets, setAssets] = useState({});
   const [comments, setComments] = useState({});
+  const [upcs, setUpcs] = useState({});
   const [expanded, setExpanded] = useState(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -34,6 +43,25 @@ export default function AdminReleases() {
     else await load();
     setBusy(false);
   };
+  const markDelivered = async (row) => {
+    const code = String(upcs[row.id] ?? row.upc ?? '').replace(/\s|-/g, '');
+    if (!isValidGTIN(code)) {
+      setError('UPC/GTIN должен содержать 12, 13 или 14 цифр с правильной контрольной цифрой.');
+      return;
+    }
+    setBusy(true); setError('');
+    const { error: updateError } = await supabase.from('release_submissions').update({
+      status: 'delivered',
+      upc: code,
+      upc_verified: true,
+      admin_comment: comments[row.id]?.trim() || row.admin_comment || null,
+      updated_at: new Date().toISOString()
+    }).eq('id', row.id);
+    if (updateError) setError('Не удалось сохранить UPC и статус: ' + updateError.message);
+    else await load();
+    setBusy(false);
+  };
+
   const pending = rows.filter(r => ['submitted','in_review'].includes(r.status)).length;
   return <section className="admin-releases">
     <div className="admin-list-head"><h2>ПРИЁМ РЕЛИЗОВ · {pending} НА РАССМОТРЕНИИ</h2><button onClick={load} disabled={loading}><RefreshCw size={15}/> Обновить</button></div>
@@ -51,16 +79,18 @@ export default function AdminReleases() {
             <div><small>ТИП</small><p>{row.release_type === 'single' ? 'Сингл' : row.release_type === 'ep' ? 'EP' : 'Альбом'}</p></div>
             <div><small>ВЕРСИЯ</small><p>{row.version || '—'}</p></div><div><small>FEATURING</small><p>{row.featuring || '—'}</p></div>
             <div><small>ЖАНР / ЯЗЫК</small><p>{row.genre} · {row.language || '—'}</p></div><div><small>ДАТА РЕЛИЗА</small><p>{row.release_date || 'Не указана'}</p></div>
-            <div><small>ISRC</small><p>{row.isrc || '—'}</p></div><div><small>ОТПРАВЛЕН</small><p>{new Date(row.created_at).toLocaleString('ru-RU')}</p></div>
+            <div><small>ISRC</small><p>{row.isrc || '—'}</p></div><div><small>UPC / GTIN</small><p>{row.upc || 'Ещё не присвоен'}{row.upc_verified ? ' · формат проверен' : ''}</p></div><div><small>ОТПРАВЛЕН</small><p>{new Date(row.created_at).toLocaleString('ru-RU')}</p></div>
             <div className="release-admin-notes"><small>КОММЕНТАРИЙ АРТИСТА</small><p>{row.notes || 'Нет комментария'}</p></div>
           </div>
           <div className="release-admin-audio">{assets[row.id]?.audio ? <audio controls preload="none" src={assets[row.id].audio}/> : <span>Аудиофайл недоступен</span>}</div>
+          <label className="release-admin-comment">UPC / GTIN ПОСЛЕ ВЫХОДА РЕЛИЗА<input className="release-upc-input" inputMode="numeric" value={upcs[row.id] ?? row.upc ?? ''} onChange={e => setUpcs(old => ({...old, [row.id]:e.target.value}))} placeholder="12, 13 или 14 цифр"/><span>Проверяется длина и контрольная цифра. Это не проверка в базе GS1.</span></label>
           <label className="release-admin-comment">КОММЕНТАРИЙ АДМИНИСТРАЦИИ<textarea rows="3" value={comments[row.id] ?? row.admin_comment ?? ''} onChange={e => setComments(old => ({...old, [row.id]:e.target.value}))} placeholder="Например: исправить обложку или метаданные"/></label>
           <div className="admin-actions release-admin-actions">
             <button className="admin-approve" disabled={busy} onClick={() => changeStatus(row,'approved')}><Check size={15}/> Одобрить</button>
             <button className="admin-review" disabled={busy} onClick={() => changeStatus(row,'in_review')}><Clock3 size={15}/> На проверке</button>
             <button className="admin-fix" disabled={busy} onClick={() => changeStatus(row,'needs_changes')}>Нужны правки</button>
             <button className="admin-reject" disabled={busy} onClick={() => changeStatus(row,'rejected')}><X size={15}/> Отклонить</button>
+            <button className="admin-approve" disabled={busy} onClick={() => markDelivered(row)}><Barcode size={15}/> Доставлен + проверить UPC</button>
           </div>
         </div>}
       </article>)}</div>}
