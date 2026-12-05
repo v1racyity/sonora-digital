@@ -1009,3 +1009,263 @@ button:disabled {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* 0.5.2 — SONORA SMOOTH MOTION
+   Motion is intentionally subtle and GPU-friendly. */
+:root {
+  --sonora-ease: cubic-bezier(.22, 1, .36, 1);
+  --sonora-motion-fast: 180ms;
+  --sonora-motion: 420ms;
+  --sonora-motion-slow: 620ms;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  scroll-behavior: smooth;
+}
+
+.app-shell main {
+  animation: sonora-page-enter var(--sonora-motion-slow) var(--sonora-ease) both;
+  transform-origin: 50% 0;
+  backface-visibility: hidden;
+}
+
+.hero-copy,
+.hero-art,
+.page-heading,
+.form-aside,
+.application-form,
+.success-panel,
+.contact-card,
+.login-card,
+.admin-login,
+.admin-heading,
+.artist-dashboard-head,
+.artist-welcome,
+.admin-stats,
+.admin-section-tabs,
+.artist-workspace-layout {
+  animation: sonora-content-enter 560ms var(--sonora-ease) both;
+}
+
+.hero-art { animation-delay: 70ms; }
+.hero-copy { animation-delay: 20ms; }
+.form-layout > :nth-child(2) { animation-delay: 80ms; }
+.artist-workspace-layout { animation-delay: 90ms; }
+
+.artist-tab-content > *,
+.admin-detail,
+.artist-more-menu,
+.admin-create-artist,
+.success-panel,
+.artist-feature-panel,
+.artist-profile-panel,
+.artist-release-workspace,
+.artist-community,
+.admin-feature-panel {
+  animation: sonora-panel-enter 360ms var(--sonora-ease) both;
+  transform-origin: 50% 0;
+}
+
+.nav {
+  transition:
+    opacity 260ms var(--sonora-ease),
+    transform 320ms var(--sonora-ease),
+    visibility 260ms ease;
+}
+
+.nav-link,
+.footer-links button,
+.back-link,
+.text-link,
+.artist-side-nav button,
+.admin-section-tabs button,
+.admin-feature-tabs button,
+.artist-community-tabs button,
+.artist-more-menu button {
+  transition:
+    color var(--sonora-motion-fast) ease,
+    background-color var(--sonora-motion-fast) ease,
+    border-color var(--sonora-motion-fast) ease,
+    transform var(--sonora-motion-fast) var(--sonora-ease),
+    opacity var(--sonora-motion-fast) ease;
+}
+
+.button,
+.header-cta,
+.round-link,
+.mobile-menu,
+.admin-logout,
+.artist-side-nav button,
+.artist-more-button,
+.admin-actions button,
+.verification-row button {
+  transition:
+    transform 260ms var(--sonora-ease),
+    background-color 260ms ease,
+    color 260ms ease,
+    border-color 260ms ease,
+    box-shadow 320ms var(--sonora-ease),
+    opacity 220ms ease;
+  will-change: transform;
+}
+
+.button:active,
+.header-cta:active,
+.round-link:active,
+.mobile-menu:active,
+.artist-side-nav button:active,
+.artist-more-button:active {
+  transform: scale(.965);
+}
+
+.principles article,
+.admin-application,
+.verification-row,
+.release-submission,
+.artist-notification,
+.discography-card,
+.achievement-card,
+.community-news-card {
+  transition:
+    transform 360ms var(--sonora-ease),
+    background-color 280ms ease,
+    border-color 280ms ease,
+    box-shadow 360ms var(--sonora-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .principles article:hover,
+  .admin-application:hover,
+  .verification-row:hover,
+  .release-submission:hover,
+  .artist-notification:hover,
+  .discography-card:hover,
+  .achievement-card:hover,
+  .community-news-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .artist-side-nav button:hover,
+  .admin-section-tabs button:hover,
+  .admin-feature-tabs button:hover,
+  .artist-community-tabs button:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.art-disc {
+  animation: sonora-disc-arrive 900ms var(--sonora-ease) both;
+}
+
+.art-orbit {
+  animation: sonora-orbit-in 1.1s var(--sonora-ease) both;
+}
+
+.orbit-two {
+  animation-delay: 100ms;
+}
+
+@keyframes sonora-page-enter {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes sonora-content-enter {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes sonora-panel-enter {
+  from { opacity: 0; transform: translate3d(0, 9px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes sonora-disc-arrive {
+  from { opacity: 0; transform: translate(-50%, -47%) scale(.94); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes sonora-orbit-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 650px) {
+  html { scroll-padding-top: 76px; }
+
+  .app-shell main {
+    animation-duration: 460ms;
+  }
+
+  .hero-copy,
+  .hero-art,
+  .page-heading,
+  .form-aside,
+  .application-form,
+  .success-panel,
+  .contact-card,
+  .login-card,
+  .admin-login,
+  .admin-heading,
+  .artist-dashboard-head,
+  .artist-welcome,
+  .admin-stats,
+  .admin-section-tabs,
+  .artist-workspace-layout {
+    animation-duration: 460ms;
+  }
+
+  .artist-side-nav {
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+  }
+
+  .artist-side-nav > button,
+  .artist-more-wrap {
+    scroll-snap-align: start;
+  }
+
+  .ticker-track {
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell main,
+  .hero-copy,
+  .hero-art,
+  .page-heading,
+  .form-aside,
+  .application-form,
+  .success-panel,
+  .contact-card,
+  .login-card,
+  .admin-login,
+  .admin-heading,
+  .artist-dashboard-head,
+  .artist-welcome,
+  .admin-stats,
+  .admin-section-tabs,
+  .artist-workspace-layout,
+  .artist-tab-content > *,
+  .admin-detail,
+  .artist-more-menu,
+  .admin-create-artist,
+  .artist-feature-panel,
+  .artist-profile-panel,
+  .artist-release-workspace,
+  .artist-community,
+  .admin-feature-panel,
+  .art-disc,
+  .art-orbit,
+  .orbit-two {
+    animation: none !important;
+    transform: none !important;
+  }
+}
