@@ -13,6 +13,9 @@ export default function AdminPanel({ onHome }) {
   const [loading, setLoading] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [createPassword, setCreatePassword] = useState('');
+  const [createBusy, setCreateBusy] = useState(false);
+  const [createMessage, setCreateMessage] = useState('');
 
   const loadApplications = async () => {
     setLoading(true);
@@ -57,6 +60,27 @@ export default function AdminPanel({ onHome }) {
     }
     setUser(data.user);
     await loadApplications();
+  };
+
+
+  const createArtist = async (application) => {
+    if (!createPassword || createPassword.length < 8) {
+      setError('Пароль должен содержать не менее 8 символов.');
+      return;
+    }
+    setCreateBusy(true);
+    setError('');
+    setCreateMessage('');
+    const { data, error: createError } = await supabase.functions.invoke('create-artist', {
+      body: { application_id: application.id, password: createPassword }
+    });
+    if (createError || data?.error) {
+      setError(data?.error || createError?.message || 'Не удалось создать аккаунт артиста.');
+    } else {
+      setCreateMessage(`Аккаунт создан: ${application.email}. Передай артисту этот email и заданный пароль.`);
+      setCreatePassword('');
+    }
+    setCreateBusy(false);
   };
 
   const changeStatus = async (id, status) => {
@@ -123,6 +147,13 @@ export default function AdminPanel({ onHome }) {
             <button className="admin-approve" disabled={busy} onClick={()=>changeStatus(row.id,'approved')}><Check size={15}/> Принять</button>
             <button className="admin-reject" disabled={busy} onClick={()=>changeStatus(row.id,'rejected')}><X size={15}/> Отклонить</button>
           </div>
+          {row.status === 'approved' && <div className="admin-create-artist">
+            <h3>СОЗДАТЬ КАБИНЕТ АРТИСТА</h3>
+            <p>Создай пароль и передай его артисту вместе с email: <b>{row.email}</b></p>
+            <label>Временный пароль<input type="password" minLength={8} autoComplete="new-password" value={createPassword} onChange={e=>setCreatePassword(e.target.value)} placeholder="Не менее 8 символов"/></label>
+            <button className="button button-dark" disabled={createBusy} onClick={()=>createArtist(row)}>{createBusy ? 'Создаём...' : 'Создать аккаунт'} <Check size={15}/></button>
+            {createMessage && <p className="artist-success">{createMessage}</p>}
+          </div>}
         </div>}
       </article>)}</div>}
     <button className="back-link" onClick={onHome}><ArrowLeft size={15}/> На главную</button>
