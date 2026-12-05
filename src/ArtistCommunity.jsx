@@ -36,7 +36,14 @@ export default function ArtistCommunity({ user, initialSection = 'support' }) {
       .from('news_posts').select('id,title,body,image_url,created_at')
       .eq('published', true).order('created_at', { ascending: false });
     if (queryError) setError('Не удалось загрузить новости.');
-    else setNews(data || []);
+    else setNews(data?.length ? data : [{
+      id: 'sonora-launch-03',
+      title: 'SONORA DIGITAL официально начинает работу',
+      body: 'Мы рады объявить о запуске SONORA DIGITAL — независимого музыкального лейбла для артистов с собственным звучанием. Это первая новость в кабинете артиста и начало нашего общего пути. В кабинете уже доступны отправка релизов, профиль, поддержка и новости лейбла. Спасибо, что становишься частью SONORA DIGITAL. Впереди — новые возможности, релизы и обновления.',
+      image_url: null,
+      created_at: '2026-12-05T09:00:00.000Z',
+      version: '0.3'
+    }]);
   }, []);
 
   const loadMessages = useCallback(async (ticketId) => {
@@ -148,7 +155,7 @@ export default function ArtistCommunity({ user, initialSection = 'support' }) {
       {news.length === 0 ? <div className="community-empty"><Newspaper size={25}/><b>ПОКА НЕТ НОВОСТЕЙ</b><span>Здесь появятся объявления и обновления SONORA DIGITAL.</span></div> :
         news.map(post => <article className="community-news-card" key={post.id}>
           {post.image_url && <img src={post.image_url} alt="" />}
-          <time>{new Date(post.created_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
+          <div className="community-news-meta"><time>{new Date(post.created_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}</time><span className="community-news-version">UPDATE {post.version || '0.3'}</span></div>
           <h3>{post.title}</h3><p>{post.body}</p>
         </article>)}
     </div>}
