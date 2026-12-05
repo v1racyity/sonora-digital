@@ -7,7 +7,6 @@ import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, UserRound } from 'l
 const emptyProfile = { artist_name: '', country: '', genre: '', music_links: '', about: '' };
 
 export default function ArtistPortal({ onHome, onAdmin }) {
-  const [mode, setMode] = useState('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [user, setUser] = useState(null);
@@ -57,25 +56,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
     setLoading(true);
     setError('');
     setMessage('');
-    if (mode === 'register') {
-      const { data, error: authError } = await supabase.auth.signUp({
-        email: email.trim().toLowerCase(),
-        password,
-      });
-      if (authError) {
-        setError(authError.message.includes('approved') || authError.message.includes('APPROVED')
-          ? 'Заявка с этой почтой ещё не одобрена. Дождись решения администрации.'
-          : authError.message);
-      } else if (data.session && data.user) {
-        setUser(data.user);
-        await loadProfile(data.user);
-        setMessage('Аккаунт создан. Добро пожаловать в SONORA DIGITAL!');
-      } else {
-        setMessage('Почти готово! Проверь почту и подтверди адрес, затем войди в кабинет.');
-        setMode('login');
-      }
-    } else {
-      const { data, error: authError } = await supabase.auth.signInWithPassword({
+    const { data, error: authError } = await supabase.auth.signInWithPassword({
         email: email.trim().toLowerCase(),
         password,
       });
@@ -156,16 +137,12 @@ export default function ArtistPortal({ onHome, onAdmin }) {
     <div className="login-card">
       <div className="login-symbol"><AudioLines size={28}/></div>
       <div className="eyebrow"><span className="eyebrow-line"/> SONORA DIGITAL / ARTIST PORTAL</div>
-      <h1>{mode === 'register' ? 'СТАНЬ ЧАСТЬЮ SONORA.' : 'С ВОЗВРАЩЕНИЕМ.'}</h1>
-      <p>{mode === 'register' ? 'Создай кабинет после одобрения заявки лейблом.' : 'Войди в личный кабинет SONORA DIGITAL.'}</p>
-      <div className="login-tabs">
-        <button className={mode==='login'?'selected':''} onClick={()=>{setMode('login');setError('');setMessage('');}}>Войти</button>
-        <button className={mode==='register'?'selected':''} onClick={()=>{setMode('register');setError('');setMessage('');}}>Создать аккаунт</button>
-      </div>
+      <h1>'С ВОЗВРАЩЕНИЕМ.'</h1>
+      <p>'Вход доступен только артистам с одобренной заявкой SONORA DIGITAL.'</p>
       <form onSubmit={submit}>
         <label>Email<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Почта из одобренной заявки"/></label>
-        <label>Пароль<input type="password" required minLength="6" value={password} onChange={e=>setPassword(e.target.value)} placeholder={mode==='register'?'Минимум 6 символов':'Твой пароль'}/></label>
-        <button className="button button-dark submit-button" disabled={loading}>{loading ? 'Подождите...' : mode==='register' ? 'Создать аккаунт' : 'Войти'} <ArrowUpRight size={17}/></button>
+        <label>Пароль<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Твой пароль"/></label>
+        <button className="button button-dark submit-button" disabled={loading}>{loading ? 'Подождите...' : 'Войти'} <ArrowUpRight size={17}/></button>
       </form>
       {message && <p className="artist-success">{message}</p>}
       {error && <p className="admin-error" role="alert">{error}</p>}
