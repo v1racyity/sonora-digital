@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
 import AdminReleases from './AdminReleases.jsx';
+import AdminExperience from './AdminExperience.jsx';
 import { ArrowLeft, Check, X, RefreshCw, LogOut, ShieldCheck, Clock3, Users, BadgeCheck } from 'lucide-react';
 
 const statusLabel = (status) => status === 'approved' ? 'Одобрена' : status === 'rejected' ? 'Отклонена' : 'Ожидает';
@@ -178,8 +179,9 @@ export default function AdminPanel({ onHome }) {
       <button className={activeSection === "applications" ? "active" : ""} onClick={() => { setActiveSection("applications"); setSelected(null); }}>Заявки артистов</button>
       <button className={activeSection === "releases" ? "active" : ""} onClick={() => { setActiveSection("releases"); setSelected(null); }}>Приём релизов</button>
       <button className={activeSection === "verification" ? "active" : ""} onClick={() => { setActiveSection("verification"); setSelected(null); loadArtistProfiles(); }}>Верификация</button>
+      <button className={activeSection === "experience" ? "active" : ""} onClick={() => { setActiveSection("experience"); setSelected(null); }}>Тексты и уведомления</button>
     </div>
-    {activeSection === "applications" ? <>
+    {activeSection === "experience" ? <AdminExperience /> : activeSection === "applications" ? <>
     <div className="admin-list-head"><h2>ВХОДЯЩИЕ ЗАЯВКИ</h2><button onClick={loadApplications} disabled={loading}><RefreshCw size={15}/> Обновить</button></div>
     {error && <p className="admin-error" role="alert">{error}</p>}
     {loading ? <p className="admin-empty">Загружаем заявки...</p> : rows.length === 0 ? <p className="admin-empty">Заявок пока нет.</p> :
