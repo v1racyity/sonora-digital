@@ -4,7 +4,7 @@ import ArtistCommunity from './ArtistCommunity.jsx';
 import ArtistReleases from './ArtistReleases.jsx';
 import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, UserRound, MoreVertical, Disc3, UserRoundPen, MessageCircle, Newspaper } from 'lucide-react';
 
-const emptyProfile = { artist_name: '', country: '', genre: '', music_links: '', about: '' };
+const emptyProfile = { artist_name: '', country: '', genre: '', music_links: '', about: '', avatar_url: '', instagram_url: '', spotify_url: '', youtube_url: '' };
 
 export default function ArtistPortal({ onHome, onAdmin }) {
   const [email, setEmail] = useState('');
@@ -21,7 +21,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
   const loadProfile = async (currentUser) => {
     const { data, error: profileError } = await supabase
       .from('artist_profiles')
-      .select('artist_name,country,genre,music_links,about')
+      .select('artist_name,country,genre,music_links,about,avatar_url,instagram_url,spotify_url,youtube_url')
       .eq('user_id', currentUser.id)
       .maybeSingle();
     if (profileError) {
@@ -84,6 +84,10 @@ export default function ArtistPortal({ onHome, onAdmin }) {
       genre: profile.genre.trim() || null,
       music_links: profile.music_links.trim() || null,
       about: profile.about.trim() || null,
+      avatar_url: profile.avatar_url.trim() || null,
+      instagram_url: profile.instagram_url.trim() || null,
+      spotify_url: profile.spotify_url.trim() || null,
+      youtube_url: profile.youtube_url.trim() || null,
     }).eq('user_id', user.id);
     if (saveError) setError('Не удалось сохранить изменения. Попробуй ещё раз.');
     else setMessage('Профиль успешно обновлён.');
@@ -110,7 +114,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
         <button className="admin-logout" onClick={logout}><LogOut size={15}/> Выйти</button>
       </div>
       <div className="artist-welcome">
-        <div className="artist-avatar"><UserRound size={27}/></div>
+        <div className="artist-avatar">{profile.avatar_url ? <img src={profile.avatar_url} alt="Аватар артиста"/> : <UserRound size={27}/>}</div>
         <div><span>WELCOME TO SONORA</span><h2>{profile.artist_name || 'АРТИСТ SONORA'}</h2><p>Твой профиль в SONORA DIGITAL</p></div>
       </div>
       {message && <p className="artist-success"><Check size={16}/>{message}</p>}
@@ -134,9 +138,13 @@ export default function ArtistPortal({ onHome, onAdmin }) {
         <form className="artist-profile-form" onSubmit={saveProfile}>
           <div className="artist-profile-fields">
             <label>Сценическое имя<input required value={profile.artist_name} onChange={e=>setProfile(p=>({...p,artist_name:e.target.value}))}/></label>
+            <label>Ссылка на аватар<input type="url" value={profile.avatar_url || ''} onChange={e=>setProfile(p=>({...p,avatar_url:e.target.value}))} placeholder="https://..."/></label>
             <label>Страна<input value={profile.country || ''} onChange={e=>setProfile(p=>({...p,country:e.target.value}))} placeholder="Страна"/></label>
             <label>Жанр<input value={profile.genre || ''} onChange={e=>setProfile(p=>({...p,genre:e.target.value}))} placeholder="Твой жанр"/></label>
             <label>Ссылки на музыку<input value={profile.music_links || ''} onChange={e=>setProfile(p=>({...p,music_links:e.target.value}))} placeholder="Spotify, YouTube, SoundCloud"/></label>
+            <label>Instagram<input type="url" value={profile.instagram_url || ''} onChange={e=>setProfile(p=>({...p,instagram_url:e.target.value}))} placeholder="https://instagram.com/..."/></label>
+            <label>Spotify<input type="url" value={profile.spotify_url || ''} onChange={e=>setProfile(p=>({...p,spotify_url:e.target.value}))} placeholder="https://open.spotify.com/artist/..."/></label>
+            <label>YouTube<input type="url" value={profile.youtube_url || ''} onChange={e=>setProfile(p=>({...p,youtube_url:e.target.value}))} placeholder="https://youtube.com/@..."/></label>
             <label className="profile-about">О себе<textarea rows="3" value={profile.about || ''} onChange={e=>setProfile(p=>({...p,about:e.target.value}))} placeholder="Расскажи о своём творчестве"/></label>
           </div>
           <button className="button button-dark submit-button" disabled={saving}>{saving ? 'Сохраняем...' : 'Сохранить профиль'} <ArrowUpRight size={16}/></button>
