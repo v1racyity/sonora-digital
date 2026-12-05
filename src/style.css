@@ -245,3 +245,19 @@ main{animation:sonora-page-in .42s ease both}
  .release-submission-side{align-items:flex-start;margin-left:67px}
  .release-upc{white-space:normal}
 }
+
+
+/* SONORA DIGITAL 0.5 — SONORA VERIFIED */
+.artist-welcome-name{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.sonora-verified{display:inline-flex;align-items:center;gap:5px;color:#2677b8;font-size:9px;font-weight:700;letter-spacing:1px;white-space:nowrap}
+.verification-intro{margin:-12px 0 22px;color:#817a74;font-size:12px;line-height:1.6}
+.verification-list{display:grid;gap:10px}
+.verification-row{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid #e2ddd6;background:#f7f5f1}
+.verification-artist-info{display:grid;gap:5px;flex:1;min-width:0}
+.verification-artist-info b{font-size:13px;color:#292421}
+.verification-artist-info span{font-size:10px;color:#817a74}
+.verification-grant,.verification-remove{border:0;padding:11px 13px;font-size:9px;font-weight:700;cursor:pointer}
+.verification-grant{background:#292421;color:#f7f2eb}
+.verification-remove{background:#eee7e1;color:#80685c}
+.verification-grant:disabled,.verification-remove:disabled{opacity:.55;cursor:wait}
+@media(max-width:600px){.verification-row{align-items:flex-start;flex-wrap:wrap}.verification-artist-info{flex-basis:calc(100% - 5px)}.verification-row .verification-grant,.verification-row .verification-remove{margin-left:auto}}
