@@ -189,3 +189,24 @@
 .admin-review,.admin-fix{display:flex;align-items:center;gap:8px;border:0;padding:12px 14px;font-size:10px;background:#e4ddd4;color:#66574e}
 .admin-fix{background:#f0e5d7;color:#8a613c}
 @media(max-width:600px){.admin-section-tabs button{padding:12px 10px;font-size:9px}.release-admin-main{grid-template-columns:1fr auto}.release-admin-main .admin-email{grid-column:1;grid-row:2}.release-admin-status{grid-column:2;grid-row:1/3}.release-admin-grid{grid-template-columns:1fr}.release-admin-notes{grid-column:auto}.admin-release-cover{width:100%;height:auto;max-height:300px;object-fit:contain}.release-admin-actions button{flex:1;justify-content:center}}
+/* SONORA DIGITAL — artist portal navigation update */
+.artist-workspace-layout{display:grid;grid-template-columns:62px minmax(0,1fr);gap:18px;align-items:start;margin-top:24px}
+.artist-side-nav{position:sticky;top:18px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:9px 6px;background:#eeebe5;border:1px solid #e2ddd6}
+.artist-side-nav>button,.artist-more-button{width:48px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:transparent;color:#817a74}
+.artist-side-nav button span{font-size:7px;letter-spacing:.2px}
+.artist-side-nav>button.active,.artist-side-nav .artist-more-button.active{background:#292421;color:#f7f2eb}
+.artist-more-wrap{position:relative}
+.artist-more-button{cursor:pointer}
+.artist-more-menu{position:absolute;left:58px;bottom:0;z-index:20;display:grid;gap:4px;min-width:165px;padding:7px;background:#292421;box-shadow:0 12px 30px #24232126}
+.artist-more-menu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:#f7f2eb;padding:12px;text-align:left;font-size:10px}
+.artist-more-menu button.active,.artist-more-menu button:hover{background:#51453e}
+.artist-tab-content{min-width:0}
+.artist-tab-content>.artist-release-workspace,.artist-tab-content>.artist-profile-panel,.artist-tab-content>.artist-community{margin-top:0}
+.artist-tab-content>.artist-profile-panel{margin-top:0}
+@media(max-width:650px){
+ .artist-workspace-layout{grid-template-columns:48px minmax(0,1fr);gap:9px}
+ .artist-side-nav{padding:6px 3px;gap:5px}
+ .artist-side-nav>button,.artist-more-button{width:40px;min-height:44px}
+ .artist-more-menu{left:46px;min-width:145px}
+ .artist-tab-content>.artist-release-workspace,.artist-tab-content>.artist-profile-panel{padding:14px}
+}
