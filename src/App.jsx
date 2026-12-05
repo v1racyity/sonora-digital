@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import AdminPanel from './AdminPanel.jsx';
 import { supabase } from './supabase.js';
 import {
   ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, AudioLines,
@@ -141,8 +142,10 @@ function App() {
       </div>
     </main>}
 
+    {page === 'admin' && <AdminPanel onHome={() => go('home')} />}
+
     {page === 'login' && <main className="inner-page login-page">
-      <div className="login-card"><div className="login-symbol"><AudioLines size={28}/></div><div className="eyebrow"><span className="eyebrow-line"/> SONORA DIGITAL / PORTAL</div><h1>С ВОЗВРАЩЕНИЕМ.</h1><p>Войди в личный кабинет SONORA DIGITAL.</p><div className="login-tabs"><button className={loginMode==='artist'?'selected':''} onClick={()=>setLoginMode('artist')}>Артист</button><button className={loginMode==='admin'?'selected':''} onClick={()=>setLoginMode('admin')}>Администратор</button></div><form onSubmit={e=>{e.preventDefault();alert('Авторизация будет подключена после настройки Supabase.')}}><label>Email<input type="email" required placeholder="you@email.com"/></label><label>Пароль<div className="password-wrap"><input type={showPassword?'text':'password'} required placeholder="Введи пароль"/><button type="button" onClick={()=>setShowPassword(!showPassword)}>{showPassword?'Скрыть':'Показать'}</button></div></label><button className="button button-dark submit-button">Войти <ArrowUpRight size={17}/></button></form><button className="back-link" onClick={()=>go('home')}><ArrowLeft size={15}/> Вернуться на сайт</button></div>
+      <div className="login-card"><div className="login-symbol"><AudioLines size={28}/></div><div className="eyebrow"><span className="eyebrow-line"/> SONORA DIGITAL / PORTAL</div><h1>С ВОЗВРАЩЕНИЕМ.</h1><p>Войди в личный кабинет SONORA DIGITAL.</p><div className="login-tabs"><button className={loginMode==='artist'?'selected':''} onClick={()=>setLoginMode('artist')}>Артист</button><button className={loginMode==='admin'?'selected':''} onClick={()=>go('admin')}>Администратор</button></div><form onSubmit={e=>{e.preventDefault();alert('Авторизация будет подключена после настройки Supabase.')}}><label>Email<input type="email" required placeholder="you@email.com"/></label><label>Пароль<div className="password-wrap"><input type={showPassword?'text':'password'} required placeholder="Введи пароль"/><button type="button" onClick={()=>setShowPassword(!showPassword)}>{showPassword?'Скрыть':'Показать'}</button></div></label><button className="button button-dark submit-button">Войти <ArrowUpRight size={17}/></button></form><button className="back-link" onClick={()=>go('home')}><ArrowLeft size={15}/> Вернуться на сайт</button></div>
     </main>}
 
     {page === 'contact' && <main className="inner-page contact-page"><div className="page-heading"><div className="eyebrow"><span className="eyebrow-line"/> SONORA DIGITAL / CONTACT</div><h1>БУДЕМ<br/><em>НА СВЯЗИ.</em></h1><p>По вопросам сотрудничества и другим обращениям.</p></div><div className="contact-card"><div><span>GENERAL INQUIRIES</span><h2>EMAIL ДЛЯ СВЯЗИ СКОРО</h2><p>Почта будет активирована после подключения домена.</p></div><button className="round-link" onClick={()=>go('apply')}><ArrowUpRight/></button></div><button className="back-link" onClick={()=>go('home')}><ArrowLeft size={15}/> На главную</button></main>}
