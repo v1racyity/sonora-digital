@@ -14,6 +14,7 @@ create table if not exists public.artist_applications (
 
 alter table public.artist_applications enable row level security;
 
+-- Anyone may submit an application, but cannot choose its initial status.
 grant insert on table public.artist_applications to anon, authenticated;
 
 drop policy if exists "Anyone can submit pending artist applications" on public.artist_applications;
@@ -23,5 +24,21 @@ for insert
 to anon, authenticated
 with check (status = 'pending');
 
--- No public SELECT, UPDATE, or DELETE policies are created.
--- Review applications later through a protected admin workflow.
+-- Only authenticated users whose Supabase Auth app_metadata role is admin
+-- may read applications or update their review status.
+grant select, update on table public.artist_applications to authenticated;
+
+drop policy if exists "Admins can view artist applications" on public.artist_applications;
+create policy "Admins can view artist applications"
+on public.artist_applications
+for select
+to authenticated
+using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+
+drop policy if exists "Admins can update artist applications" on public.artist_applications;
+create policy "Admins can update artist applications"
+on public.artist_applications
+for update
+to authenticated
+using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
+with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
