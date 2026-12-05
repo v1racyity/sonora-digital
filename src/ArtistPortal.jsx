@@ -57,17 +57,16 @@ export default function ArtistPortal({ onHome, onAdmin }) {
     setError('');
     setMessage('');
     const { data, error: authError } = await supabase.auth.signInWithPassword({
-        email: email.trim().toLowerCase(),
-        password,
-      });
-      if (authError) setError('Не удалось войти. Проверь email и пароль.');
-      else if (data.user?.app_metadata?.role === 'admin') {
-        await supabase.auth.signOut();
-        setError('Это аккаунт администратора. Используй вкладку «Администратор».');
-      } else {
-        setUser(data.user);
-        await loadProfile(data.user);
-      }
+      email: email.trim().toLowerCase(),
+      password,
+    });
+    if (authError) setError('Не удалось войти. Проверь email и пароль.');
+    else if (data.user?.app_metadata?.role === 'admin') {
+      await supabase.auth.signOut();
+      setError('Это аккаунт администратора. Используй вкладку «Администратор».');
+    } else {
+      setUser(data.user);
+      await loadProfile(data.user);
     }
     setLoading(false);
   };
@@ -137,8 +136,8 @@ export default function ArtistPortal({ onHome, onAdmin }) {
     <div className="login-card">
       <div className="login-symbol"><AudioLines size={28}/></div>
       <div className="eyebrow"><span className="eyebrow-line"/> SONORA DIGITAL / ARTIST PORTAL</div>
-      <h1>'С ВОЗВРАЩЕНИЕМ.'</h1>
-      <p>'Вход доступен только артистам с одобренной заявкой SONORA DIGITAL.'</p>
+      <h1>С ВОЗВРАЩЕНИЕМ.</h1>
+      <p>Вход доступен только артистам с одобренной заявкой SONORA DIGITAL.</p>
       <form onSubmit={submit}>
         <label>Email<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Почта из одобренной заявки"/></label>
         <label>Пароль<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Твой пароль"/></label>
