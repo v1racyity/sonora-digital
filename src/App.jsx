@@ -69,6 +69,7 @@ function App() {
           <a href="#about" onClick={(e) => { e.preventDefault(); go('home'); setTimeout(() => document.getElementById('about')?.scrollIntoView({behavior:'smooth'}), 50); }} className="nav-link">О лейбле</a>
           <button onClick={() => go('apply')} className={page === 'apply' ? 'nav-link active' : 'nav-link'}>Артистам</button>
           <button onClick={() => go('contact')} className="nav-link">Контакты</button>
+          <button onClick={() => { setMenuOpen(false); document.getElementById('news')?.scrollIntoView({behavior:'smooth'}); }} className="nav-link">Новости</button>
         </nav>
         {!["login", "admin"].includes(page) && <div className="header-actions">
           <button className="login-link" onClick={() => go('login')}>Войти <ArrowUpRight size={15}/></button>
@@ -120,6 +121,26 @@ function App() {
         <div className="statement-top"><span>SONORA DIGITAL MANIFESTO</span><span>02 / OUR PHILOSOPHY</span></div>
         <p>NOT JUST<br/>ANOTHER <em>LABEL.</em></p>
         <div className="statement-bottom"><span>Мы не ищем похожих.<br/>Мы ищем настоящих.</span><AudioLines size={30}/></div>
+      </section>
+
+      <section className="news-section section-pad" id="news">
+        <div className="section-kicker">03 / НОВОСТИ SONORA</div>
+        <div className="news-heading">
+          <div><span className="eyebrow"><span className="eyebrow-line"/> SONORA DIGITAL / UPDATE</span><h2>НОВОЕ ДЛЯ<br/><em>ТВОЕЙ МУЗЫКИ.</em></h2></div>
+          <span className="news-date">06.12.2026</span>
+        </div>
+        <article className="news-feature">
+          <div className="news-feature-top"><span>ФУНКЦИЯ · SMART LINKS</span><span>SONORA UPDATE</span></div>
+          <h3>СМАРТ-СCЫЛКИ<br/><em>УЖЕ ДОСТУПНЫ.</em></h3>
+          <p>В кабинете артиста SONORA DIGITAL появился новый инструмент — смарт-ссылки. Теперь можно собрать все ссылки на музыкальные площадки на одной красивой странице и поделиться ею со слушателями.</p>
+          <ul>
+            <li>Добавляй ссылки на Spotify, Apple Music, Яндекс Музыку, VK Музыку, YouTube Music и Deezer.</li>
+            <li>Указывай UPC релиза и добавляй обложку прямо из галереи телефона.</li>
+            <li>Публикуй одну ссылку для слушателей, редактируй её и при необходимости отключай.</li>
+            <li>Смотри статистику открытий страницы и переходов на площадки.</li>
+          </ul>
+          <div className="news-feature-bottom"><span>ОДНА ССЫЛКА — ВСЕ ПЛОЩАДКИ.</span><span>SONORA DIGITAL © 2026</span></div>
+        </article>
       </section>
 
       <section className="apply-banner section-pad">
