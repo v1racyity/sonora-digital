@@ -146,7 +146,7 @@ export default function ArtistSmartLinks({ user, profile }) {
     {showForm && <form className="smart-link-form" onSubmit={save}>
       <div className="smart-form-title"><h3>{editing ? 'Редактировать ссылку' : 'Новая смарт-ссылка'}</h3><button type="button" onClick={()=>setShowForm(false)} aria-label="Закрыть"><X size={18}/></button></div>
       <label>Название релиза<input required value={form.release_title} onChange={e=>setForm(f=>({...f,release_title:e.target.value}))} placeholder="Название трека или альбома"/></label>
-      <label>UPC релиза<input inputMode="numeric" value={form.upc} onChange={e=>setForm(f=>({...f,upc:e.target.value.replace(/\\D/g,'').slice(0,14)}))} placeholder="Например, 4601234567890" maxLength={14}/></label>
+      <label>UPC релиза<input inputMode="numeric" value={form.upc} onChange={e=>setForm(f=>({...f,upc:e.target.value.replace(/\D/g,'').slice(0,14)}))} placeholder="Например, 4601234567890" maxLength={14}/></label>
       <div className="smart-cover-picker">
         <div className="smart-cover-preview">{form.cover_url ? <img src={form.cover_url} alt="Предпросмотр обложки"/> : <Music2 size={28}/>}</div>
         <div className="smart-cover-controls">
