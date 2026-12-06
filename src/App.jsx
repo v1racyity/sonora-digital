@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import AdminPanel from './AdminPanel.jsx';
 import ArtistPortal from './ArtistPortal.jsx';
+import { PublicSmartLink } from './SmartLinks.jsx';
 import { supabase } from './supabase.js';
 import {
   ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, AudioLines,
@@ -26,6 +27,7 @@ function App() {
   const [submitError, setSubmitError] = useState('');
   const [loginMode, setLoginMode] = useState('artist');
   const [showPassword, setShowPassword] = useState(false);
+  const smartSlug = new URLSearchParams(window.location.search).get('smart');
 
   const go = (next) => {
     setPage(next);
@@ -54,6 +56,8 @@ function App() {
     }
     setSent(true);
   };
+
+  if (smartSlug) return <PublicSmartLink slug={smartSlug}/>;
 
   return <div className="app-shell">
     <div className="announcement"><span className="announcement-dot"/> ПРИЁМ ЗАЯВОК · С 04.12.2026 <span className="announcement-line"/></div>
