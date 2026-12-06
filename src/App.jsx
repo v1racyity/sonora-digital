@@ -21,6 +21,7 @@ function Brand({ onClick }) {
 function App() {
   const [page, setPage] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [openFaq, setOpenFaq] = useState(0);
   const [form, setForm] = useState(initialForm);
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -68,6 +69,7 @@ function App() {
           <button onClick={() => go('home')} className={page === 'home' ? 'nav-link active' : 'nav-link'}>Главная</button>
           <a href="#about" onClick={(e) => { e.preventDefault(); go('home'); setTimeout(() => document.getElementById('about')?.scrollIntoView({behavior:'smooth'}), 50); }} className="nav-link">О лейбле</a>
           <button onClick={() => go('apply')} className={page === 'apply' ? 'nav-link active' : 'nav-link'}>Артистам</button>
+          <button onClick={() => { setMenuOpen(false); document.getElementById('faq')?.scrollIntoView({behavior:'smooth'}); }} className="nav-link">Вопросы</button>
           <button onClick={() => go('contact')} className="nav-link">Контакты</button>
           <button onClick={() => { setMenuOpen(false); document.getElementById('news')?.scrollIntoView({behavior:'smooth'}); }} className="nav-link">Новости</button>
         </nav>
@@ -117,6 +119,15 @@ function App() {
         </div>
       </section>
 
+
+      <section className="partner-section section-pad" id="partners">
+        <div className="section-kicker">02 / DISTRIBUTION NETWORK</div>
+        <div className="partner-content">
+          <div><span className="eyebrow"><span className="eyebrow-line"/> GLOBAL DISTRIBUTION</span><h2>ТВОЯ МУЗЫКА<br/>ЗВУЧИТ <em>ШИРЕ.</em></h2></div>
+          <div className="partner-copy"><p>SONORA DIGITAL сотрудничает с музыкальными дистрибьюторами, включая FreshTunes, чтобы помогать артистам выпускать музыку и находить слушателей на цифровых площадках.</p><div className="partner-names"><span>FRESHTUNES</span><span>И ДРУГИЕ ДИСТРИБЬЮТОРЫ</span></div></div>
+        </div>
+      </section>
+
       <section className="statement">
         <div className="statement-top"><span>SONORA DIGITAL MANIFESTO</span><span>02 / OUR PHILOSOPHY</span></div>
         <p>NOT JUST<br/>ANOTHER <em>LABEL.</em></p>
@@ -141,6 +152,25 @@ function App() {
           </ul>
           <div className="news-feature-bottom"><span>ОДНА ССЫЛКА — ВСЕ ПЛОЩАДКИ.</span><span>SONORA DIGITAL © 2026</span></div>
         </article>
+      </section>
+
+
+      <section className="faq-section section-pad" id="faq">
+        <div className="section-kicker">04 / ПОМОЩЬ И ОТВЕТЫ</div>
+        <div className="faq-heading"><div><span className="eyebrow"><span className="eyebrow-line"/> SONORA DIGITAL / FAQ</span><h2>ЕСТЬ <em>ВОПРОСЫ?</em></h2></div><p>Коротко отвечаем на самое важное о работе с SONORA DIGITAL.</p></div>
+        <div className="faq-list">
+          {[
+            {q:'Сколько длится модерация релиза?',a:'Модерация релизов в SONORA DIGITAL проходит не больше 6 часов. После проверки статус релиза обновится в кабинете артиста.'},
+            {q:'Как попасть в SONORA DIGITAL?',a:'Отправь заявку через раздел «Артистам». Администрация изучит информацию о тебе и твоей музыке. Доступ в кабинет предоставляется после одобрения заявки.'},
+            {q:'С какими дистрибьюторами вы работаете?',a:'SONORA DIGITAL сотрудничает с музыкальными дистрибьюторами, такими как FreshTunes. Доступность конкретного способа доставки зависит от релиза и текущих рабочих процессов.'},
+            {q:'Где я могу следить за статусом релиза?',a:'Все отправленные релизы и их текущие статусы доступны в личном кабинете артиста SONORA DIGITAL.'},
+            {q:'Как связаться с поддержкой?',a:'Войдите в личный кабинет артиста и откройте раздел «Поддержка», чтобы отправить обращение администрации.'},
+            {q:'Можно ли создать смарт-ссылку для релиза?',a:'Да. В кабинете доступен раздел «Смарт-ссылки»: добавь ссылки на музыкальные площадки, обложку и UPC релиза.'}
+          ].map((item,index)=><article className={openFaq===index?'faq-item faq-item-open':'faq-item'} key={item.q}>
+            <button className="faq-question" onClick={()=>setOpenFaq(openFaq===index?-1:index)} aria-expanded={openFaq===index}><span><small>0{index+1}</small>{item.q}</span><ChevronDown size={18}/></button>
+            {openFaq===index&&<div className="faq-answer"><p>{item.a}</p></div>}
+          </article>)}
+        </div>
       </section>
 
       <section className="apply-banner section-pad">
