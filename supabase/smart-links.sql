@@ -6,6 +6,7 @@ create table if not exists public.smart_links (
   user_id uuid not null references auth.users(id) on delete cascade,
   slug text not null unique,
   release_title text not null,
+  upc text,
   artist_name text not null,
   cover_url text,
   platform_links jsonb not null default '{}'::jsonb,
@@ -13,6 +14,8 @@ create table if not exists public.smart_links (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+alter table public.smart_links add column if not exists upc text;
 
 create table if not exists public.smart_link_clicks (
   id uuid primary key default gen_random_uuid(),
@@ -63,3 +66,31 @@ grant select, insert, update, delete on public.smart_links to authenticated;
 grant select on public.smart_links to anon;
 grant select on public.smart_link_clicks to authenticated;
 grant insert on public.smart_link_clicks to anon, authenticated;
+
+
+-- Cover artwork uploads for Smart Links
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('smart-link-covers', 'smart-link-covers', true, 10485760, array['image/jpeg','image/png','image/webp','image/gif'])
+on conflict (id) do update set public = true, file_size_limit = 10485760,
+  allowed_mime_types = array['image/jpeg','image/png','image/webp','image/gif'];
+
+drop policy if exists "Artists upload own smart link covers" on storage.objects;
+create policy "Artists upload own smart link covers"
+on storage.objects for insert to authenticated
+with check (bucket_id = 'smart-link-covers' and (storage.foldername(name))[1] = auth.uid()::text);
+
+drop policy if exists "Artists update own smart link covers" on storage.objects;
+create policy "Artists update own smart link covers"
+on storage.objects for update to authenticated
+using (bucket_id = 'smart-link-covers' and (storage.foldername(name))[1] = auth.uid()::text)
+with check (bucket_id = 'smart-link-covers' and (storage.foldername(name))[1] = auth.uid()::text);
+
+drop policy if exists "Artists delete own smart link covers" on storage.objects;
+create policy "Artists delete own smart link covers"
+on storage.objects for delete to authenticated
+using (bucket_id = 'smart-link-covers' and (storage.foldername(name))[1] = auth.uid()::text);
+
+drop policy if exists "Public can view smart link covers" on storage.objects;
+create policy "Public can view smart link covers"
+on storage.objects for select to anon, authenticated
+using (bucket_id = 'smart-link-covers');
