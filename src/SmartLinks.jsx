@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { supabase } from './supabase.js';
 import { ArrowUpRight, BarChart3, Copy, ExternalLink, Link2, Plus, Trash2, Power, X, Music2 } from 'lucide-react';
 
@@ -6,7 +6,7 @@ const PLATFORMS = [
   ['spotify', 'Spotify'], ['apple_music', 'Apple Music'], ['yandex_music', 'Яндекс Музыка'],
   ['vk_music', 'VK Музыка'], ['youtube_music', 'YouTube Music'], ['deezer', 'Deezer'],
 ];
-const emptyForm = { release_title: '', cover_url: '', spotify: '', apple_music: '', yandex_music: '', vk_music: '', youtube_music: '', deezer: '' };
+const emptyForm = { release_title: '', upc: '', cover_url: '', spotify: '', apple_music: '', yandex_music: '', vk_music: '', youtube_music: '', deezer: '' };
 const slugify = (value) => value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
 
 export function PublicSmartLink({ slug }) {
@@ -56,6 +56,8 @@ export default function ArtistSmartLinks({ user, profile }) {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [showForm, setShowForm] = useState(false);
+  const coverInputRef = useRef(null);
+  const [coverBusy, setCoverBusy] = useState(false);
 
   const load = async () => {
     setLoading(true); setError('');
@@ -77,9 +79,28 @@ export default function ArtistSmartLinks({ user, profile }) {
   const openCreate = () => { setEditing(null); setForm({ ...emptyForm }); setShowForm(true); setError(''); setNotice(''); };
   const openEdit = (row) => {
     setEditing(row);
-    setForm({ release_title: row.release_title || '', cover_url: row.cover_url || '', ...Object.fromEntries(PLATFORMS.map(([key]) => [key, row.platform_links?.[key] || ''])) });
+    setForm({ release_title: row.release_title || '', upc: row.upc || '', cover_url: row.cover_url || '', ...Object.fromEntries(PLATFORMS.map(([key]) => [key, row.platform_links?.[key] || ''])) });
     setShowForm(true); setError(''); setNotice('');
   };
+  const handleCoverSelect = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (!file.type.startsWith('image/')) { setError('Выбери файл изображения.'); return; }
+    if (file.size > 10 * 1024 * 1024) { setError('Размер обложки не должен превышать 10 МБ.'); return; }
+    setCoverBusy(true); setError('');
+    const safeName = file.name.toLowerCase().replace(/[^a-z0-9._-]/g, '-');
+    const path = user.id + '/' + Date.now() + '-' + safeName;
+    const { error: uploadError } = await supabase.storage.from('smart-link-covers').upload(path, file, { upsert: true, contentType: file.type });
+    if (uploadError) setError('Не удалось загрузить обложку. Проверь SQL-настройки хранилища: ' + uploadError.message);
+    else {
+      const { data } = supabase.storage.from('smart-link-covers').getPublicUrl(path);
+      setForm(f => ({ ...f, cover_url: data.publicUrl }));
+      setNotice('Обложка загружена.');
+    }
+    setCoverBusy(false);
+  };
+
   const save = async (e) => {
     e.preventDefault(); setBusy(true); setError(''); setNotice('');
     const title = form.release_title.trim();
@@ -89,7 +110,7 @@ export default function ArtistSmartLinks({ user, profile }) {
       try { const parsed = new URL(url); if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error(); }
       catch { setError('Проверь адреса ссылок: используй полные ссылки, начинающиеся с https://'); setBusy(false); return; }
     }
-    const base = { release_title: title, artist_name: profile.artist_name, cover_url: form.cover_url.trim() || null, platform_links, updated_at: new Date().toISOString() };
+    const base = { release_title: title, upc: form.upc.trim() || null, artist_name: profile.artist_name, cover_url: form.cover_url.trim() || null, platform_links, updated_at: new Date().toISOString() };
     let result;
     if (editing) result = await supabase.from('smart_links').update(base).eq('id', editing.id).eq('user_id', user.id);
     else {
@@ -125,7 +146,17 @@ export default function ArtistSmartLinks({ user, profile }) {
     {showForm && <form className="smart-link-form" onSubmit={save}>
       <div className="smart-form-title"><h3>{editing ? 'Редактировать ссылку' : 'Новая смарт-ссылка'}</h3><button type="button" onClick={()=>setShowForm(false)} aria-label="Закрыть"><X size={18}/></button></div>
       <label>Название релиза<input required value={form.release_title} onChange={e=>setForm(f=>({...f,release_title:e.target.value}))} placeholder="Название трека или альбома"/></label>
-      <label>Ссылка на обложку<input type="url" value={form.cover_url} onChange={e=>setForm(f=>({...f,cover_url:e.target.value}))} placeholder="https://..."/></label>
+      <label>UPC релиза<input inputMode="numeric" value={form.upc} onChange={e=>setForm(f=>({...f,upc:e.target.value.replace(/\\D/g,'').slice(0,14)}))} placeholder="Например, 4601234567890" maxLength={14}/></label>
+      <div className="smart-cover-picker">
+        <div className="smart-cover-preview">{form.cover_url ? <img src={form.cover_url} alt="Предпросмотр обложки"/> : <Music2 size={28}/>}</div>
+        <div className="smart-cover-controls">
+          <b>Обложка релиза</b>
+          <span>Выбери изображение прямо из галереи телефона (до 10 МБ).</span>
+          <input ref={coverInputRef} className="smart-cover-file" type="file" accept="image/*" onChange={handleCoverSelect}/>
+          <button type="button" className="smart-cover-button" disabled={coverBusy} onClick={()=>coverInputRef.current?.click()}>{coverBusy ? 'Загружаем...' : 'Выбрать из галереи'}</button>
+        </div>
+      </div>
+      <label>Или укажи ссылку на обложку<input type="url" value={form.cover_url} onChange={e=>setForm(f=>({...f,cover_url:e.target.value}))} placeholder="https://..."/></label>
       <div className="smart-platform-grid">{PLATFORMS.map(([key,label])=><label key={key}>{label}<input type="url" value={form[key]} onChange={e=>setForm(f=>({...f,[key]:e.target.value}))} placeholder="https://..."/></label>)}</div>
       <div className="smart-form-actions"><button className="button button-dark" disabled={busy}>{busy ? 'Сохраняем...' : editing ? 'Сохранить изменения' : 'Опубликовать'} <ArrowUpRight size={16}/></button><button type="button" className="smart-cancel" onClick={()=>setShowForm(false)}>Отмена</button></div>
     </form>}
