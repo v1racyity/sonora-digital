@@ -187,7 +187,7 @@ export default function ArtistReleases({ user, profile }) {
         <div className="release-submission-info"><b>{row.track_title}</b><span>{row.release_type==='single'?'Сингл':row.release_type==='ep'?'EP':'Альбом'} · {(row.tracklist||[]).length||1} трек(ов) · {row.genre} · {new Date(row.created_at).toLocaleDateString('ru-RU')}</span>{row.ai_used&&<span className="release-ai-badge"><Sparkles size={12}/> AI DISCLOSED</span>}{row.admin_comment&&<p>Комментарий SONORA: {row.admin_comment}</p>}</div>
         <div className="release-submission-side">
           {(covers[row.id]?.tracks||[]).map(track=><div className="release-history-track" key={track.track_number}><span>{String(track.track_number).padStart(2,'0')} · {track.title}</span>{track.audio_url&&<audio className="artist-demo-player" controls preload="none" src={track.audio_url} aria-label={'Демо '+track.title}/>}</div>)}
-          {audioUrls[row.id]&&<audio className="artist-demo-player" controls preload="none" src={audioUrls[row.id]} aria-label={'Демо '+row.track_title}/>}
+          {!(covers[row.id]?.tracks||[]).length&&audioUrls[row.id]&&<audio className="artist-demo-player" controls preload="none" src={audioUrls[row.id]} aria-label={'Демо '+row.track_title}/>}
           <span className={'release-status status-'+row.status}>{labels[row.status]||row.status}</span>
           {row.status==='delivered'&&row.upc&&row.upc_verified&&isValidGTIN(row.upc)&&<button type="button" className="release-upc" onClick={()=>navigator.clipboard?.writeText(row.upc)}><CheckCircle2 size={13}/> UPC: {row.upc} <Copy size={12}/></button>}
         </div>
