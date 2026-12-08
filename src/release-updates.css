@@ -1,0 +1,43 @@
+/* SONORA DIGITAL — multi-track release + AI disclosure */
+.release-track-editor{margin:24px 0;padding:18px;border:1px solid #e2ddd5;background:#f3f0ea}
+.release-track-editor>.release-list-head{margin-bottom:14px}
+.release-track-row{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:12px;align-items:start;padding:15px 0;border-top:1px solid #ded8cf}
+.release-track-number{width:30px;height:30px;display:grid;place-items:center;background:#302a27;color:#d8c6b7;font-size:10px;font-weight:700}
+.release-track-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.release-track-fields>label{display:flex;flex-direction:column;gap:7px;min-width:0;color:#514b46;font-size:10px}
+.release-track-fields input:not([type=file]){width:100%;min-width:0;padding:10px;border:1px solid #d8d1c8;background:#fffdfa;color:#292421;font:12px 'DM Sans',sans-serif}
+.release-track-fields .release-file-input{min-height:86px}
+.release-track-remove{width:32px;height:32px;display:grid;place-items:center;border:1px solid #d8d1c8;background:transparent;color:#8b6659}
+.release-ai-disclosure{margin:22px 0;padding:20px;border:1px solid #ded8cf;background:#eeebe5}
+.release-ai-heading{display:flex;align-items:center;gap:12px;color:#8c6c5d}
+.release-ai-heading>div{display:grid;gap:4px}
+.release-ai-heading b{font:800 12px Manrope,sans-serif;letter-spacing:1.5px;color:#302a27}
+.release-ai-heading span,.release-ai-disclosure>p{font-size:10px;line-height:1.6;color:#817a72}
+.release-ai-disclosure>p{margin:17px 0 10px}
+.release-ai-options{display:flex;flex-wrap:wrap;gap:18px}
+.release-ai-options label,.release-ai-components label{display:flex;align-items:center;gap:8px;color:#514b46;font-size:11px}
+.release-ai-options input,.release-ai-components input{accent-color:#8e6b5e}
+.release-ai-components{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;border-top:1px solid #d8d1c8}
+.release-ai-components>span{flex-basis:100%;font-size:10px;color:#817a72}
+.release-ai-badge{display:inline-flex!important;align-items:center;gap:5px;width:max-content;padding:5px 8px;background:#e9e0d7;color:#7e5f51!important;font-size:9px!important;letter-spacing:.7px}
+.release-history-track{display:grid;gap:5px;margin:7px 0}
+.release-history-track>span{font-size:10px;color:#6f675f}
+.release-admin-tracklist,.release-admin-ai{margin:20px 0;padding:16px;border:1px solid #ded8cf;background:#f4f1eb}
+.release-admin-tracklist h3,.release-admin-ai h3{display:flex;align-items:center;gap:8px;margin:0 0 12px;font:700 11px Manrope,sans-serif;letter-spacing:1px;color:#8c6c5d}
+.release-admin-track{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:11px 0;border-top:1px solid #e1dbd3}
+.release-admin-track>div{display:grid;gap:5px;min-width:0}
+.release-admin-track b{font-size:11px;color:#302a27}
+.release-admin-track span,.release-admin-ai p{font-size:10px;line-height:1.6;color:#817a72}
+.release-admin-track audio{width:180px;max-width:45%}
+.release-admin-ai> b{font-size:11px;color:#302a27}
+.release-admin-ai p{margin:6px 0 0}
+@media(max-width:620px){
+ .release-track-editor{padding:12px}
+ .release-track-fields{grid-template-columns:1fr}
+ .release-track-row{grid-template-columns:28px minmax(0,1fr) 28px;gap:8px}
+ .release-track-number{width:27px;height:27px}
+ .release-ai-disclosure{padding:15px}
+ .release-ai-options{display:grid;gap:12px}
+ .release-admin-track{align-items:flex-start;flex-direction:column}
+ .release-admin-track audio{width:100%;max-width:100%}
+}
