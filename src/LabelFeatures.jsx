@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { supabase } from './supabase.js';
+import './label-features.css';
 import {
   Award, BarChart3, CalendarDays, Check, ChevronRight, Clock3, Disc3,
   Eye, Music2, RefreshCw, Send, Sparkles, Star, Users, Printer
