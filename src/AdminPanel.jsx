@@ -3,6 +3,7 @@ import { supabase } from './supabase.js';
 import AdminReleases from './AdminReleases.jsx';
 import AdminExperience from './AdminExperience.jsx';
 import AdminSupport from './AdminSupport.jsx';
+import LabelFeatures from './LabelFeatures.jsx';
 import { AdminVerification } from './VerificationCenter.jsx';
 import { ArrowLeft, Check, X, RefreshCw, LogOut, ShieldCheck, Clock3, Users, BadgeCheck } from 'lucide-react';
 
@@ -182,9 +183,10 @@ export default function AdminPanel({ onHome }) {
       <button className={activeSection === "releases" ? "active" : ""} onClick={() => { setActiveSection("releases"); setSelected(null); }}>Приём релизов</button>
       <button className={activeSection === "verification" ? "active" : ""} onClick={() => { setActiveSection("verification"); setSelected(null); loadArtistProfiles(); }}>Верификация</button>
       <button className={activeSection === "experience" ? "active" : ""} onClick={() => { setActiveSection("experience"); setSelected(null); }}>Тексты и уведомления</button>
-      <button className={activeSection === "support" ? "active" : ""} onClick={() => { setActiveSection("support"); setSelected(null); }}>Поддержка</button>
+      <button className={activeSection === "support" ? "active" : ""} onClick={() => { setActiveSection("support"); setSelected(null); }}>SONORA Messages</button>
+      <button className={activeSection === "labeltools" ? "active" : ""} onClick={() => { setActiveSection("labeltools"); setSelected(null); }}>Инструменты SONORA</button>
     </div>
-    {activeSection === "support" ? <AdminSupport user={user} /> : activeSection === "experience" ? <AdminExperience /> : activeSection === "applications" ? <>
+    {activeSection === "labeltools" ? <LabelFeatures user={user} mode="admin" /> : activeSection === "support" ? <AdminSupport user={user} /> : activeSection === "experience" ? <AdminExperience /> : activeSection === "applications" ? <>
     <div className="admin-list-head"><h2>ВХОДЯЩИЕ ЗАЯВКИ</h2><button onClick={loadApplications} disabled={loading}><RefreshCw size={15}/> Обновить</button></div>
     {error && <p className="admin-error" role="alert">{error}</p>}
     {loading ? <p className="admin-empty">Загружаем заявки...</p> : rows.length === 0 ? <p className="admin-empty">Заявок пока нет.</p> :
