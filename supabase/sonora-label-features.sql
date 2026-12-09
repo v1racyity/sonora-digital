@@ -74,7 +74,10 @@ with check ((auth.jwt() -> 'app_metadata' ->> 'role')='admin' and issued_by=auth
 create or replace function public.sonora_get_charts()
 returns table(artist_name text, delivered_count bigint, latest_release text)
 language sql stable security definer set search_path=public as $$
-  select r.artist_name, count(*)::bigint, max(r.track_title)
+  select r.artist_name, count(*)::bigint,
+    (select latest.track_title from public.release_submissions latest
+     where latest.artist_name=r.artist_name and latest.status='delivered'
+     order by latest.created_at desc limit 1)
   from public.release_submissions r
   where r.status='delivered'
   group by r.artist_name
