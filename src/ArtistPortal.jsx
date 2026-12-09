@@ -3,9 +3,10 @@ import { supabase } from './supabase.js';
 import ArtistCommunity from './ArtistCommunity.jsx';
 import ArtistReleases from './ArtistReleases.jsx';
 import ArtistExperience from './ArtistExperience.jsx';
+import LabelFeatures from './LabelFeatures.jsx';
 import ArtistSmartLinks from './SmartLinks.jsx';
 import { ArtistVerification } from './VerificationCenter.jsx';
-import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, UserRound, MoreVertical, Disc3, UserRoundPen, MessageCircle, Newspaper, BadgeCheck, FileText, BarChart3, Bell, Award, Library, Link2 } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, UserRound, MoreVertical, Disc3, UserRoundPen, MessageCircle, Newspaper, BadgeCheck, FileText, BarChart3, Bell, Award, Library, Link2, Sparkles } from 'lucide-react';
 
 const emptyProfile = { artist_name: '', country: '', genre: '', music_links: '', about: '', avatar_url: '', instagram_url: '', spotify_url: '', youtube_url: '', is_verified: false };
 
@@ -157,8 +158,9 @@ export default function ArtistPortal({ onHome, onAdmin }) {
         <aside className="artist-side-nav">
           <button className={activeTab === 'releases' ? 'active' : ''} onClick={() => {setActiveTab('releases');setMoreOpen(false);}}><Disc3 size={17}/><span>Релизы</span></button>
           <button className={activeTab === 'profile' ? 'active' : ''} onClick={() => {setActiveTab('profile');setMoreOpen(false);}}><UserRoundPen size={17}/><span>Профиль</span></button>
+          <button className={activeTab === 'labeltools' ? 'active' : ''} onClick={() => {setActiveTab('labeltools');setMoreOpen(false);}}><Sparkles size={17}/><span>SONORA Tools</span></button>
           <div className="artist-more-wrap">
-            <button className={'artist-more-button ' + (['support','news','lyrics','stats','notifications','discography','achievements','verification','smartlinks'].includes(activeTab) ? 'active' : '')} onClick={() => setMoreOpen(v=>!v)} aria-label="Дополнительные разделы" aria-expanded={moreOpen}><MoreVertical size={19}/><span>Ещё</span></button>
+            <button className={'artist-more-button ' + (['support','news','lyrics','stats','notifications','discography','achievements','verification','smartlinks','labeltools'].includes(activeTab) ? 'active' : '')} onClick={() => setMoreOpen(v=>!v)} aria-label="Дополнительные разделы" aria-expanded={moreOpen}><MoreVertical size={19}/><span>Ещё</span></button>
             {moreOpen && <div className="artist-more-menu">
               <button className={activeTab === 'smartlinks' ? 'active' : ''} onClick={() => {setActiveTab('smartlinks');setMoreOpen(false);}}><Link2 size={16}/> Смарт-ссылки</button>
               <button className={activeTab === 'lyrics' ? 'active' : ''} onClick={() => {setActiveTab('lyrics');setMoreOpen(false);}}><FileText size={16}/> Тексты песен</button>
@@ -167,7 +169,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
               <button className={activeTab === 'discography' ? 'active' : ''} onClick={() => {setActiveTab('discography');setMoreOpen(false);}}><Library size={16}/> Дискография</button>
               <button className={activeTab === 'achievements' ? 'active' : ''} onClick={() => {setActiveTab('achievements');setMoreOpen(false);}}><Award size={16}/> Достижения</button>
               <button className={activeTab === 'verification' ? 'active' : ''} onClick={() => {setActiveTab('verification');setMoreOpen(false);}}><BadgeCheck size={16}/> Верификация</button>
-              <button className={activeTab === 'support' ? 'active' : ''} onClick={() => {setActiveTab('support');setMoreOpen(false);}}><MessageCircle size={16}/> Поддержка</button>
+              <button className={activeTab === 'support' ? 'active' : ''} onClick={() => {setActiveTab('support');setMoreOpen(false);}}><MessageCircle size={16}/> SONORA Messages</button>
               <button className={activeTab === 'news' ? 'active' : ''} onClick={() => {setActiveTab('news');setMoreOpen(false);}}><Newspaper size={16}/> Новости</button>
             </div>}
           </div>
@@ -194,6 +196,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
         </form>
           </div>}
           {activeTab === 'smartlinks' && <ArtistSmartLinks user={user} profile={profile}/>}
+          {activeTab === 'labeltools' && <LabelFeatures user={user}/>} 
           {activeTab === 'support' && <ArtistCommunity user={user} initialSection="support" key="support"/>}
           {activeTab === 'news' && <ArtistCommunity user={user} initialSection="news" key="news"/>}
         </div>
