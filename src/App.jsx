@@ -108,6 +108,20 @@ function App() {
 
       <section className="ticker"><div className="ticker-track"><span>INDEPENDENT SOUND</span><i>✳</i><span>CREATIVE FREEDOM</span><i>✳</i><span>GLOBAL REACH</span><i>✳</i><span>INDEPENDENT SOUND</span><i>✳</i><span>CREATIVE FREEDOM</span><i>✳</i></div></section>
 
+      <section className="year-recap section-pad" id="year-recap">
+        <div className="year-recap-top">
+          <div><span className="eyebrow"><span className="eyebrow-line"/> SONORA DIGITAL / 2026 IN REVIEW</span><h2>НАШ <em>2026.</em></h2></div>
+          <span className="year-recap-stamp">THE FIRST CHAPTER<br/>2026 — 2027</span>
+        </div>
+        <p className="year-recap-intro">Год, в котором SONORA DIGITAL превратилась из идеи в музыкальную платформу для артистов. Это только начало нашей истории.</p>
+        <div className="year-recap-stats">
+          <article className="year-recap-stat year-recap-main-stat"><span>ДОСТАВЛЕНО НА ПЛОЩАДКИ</span><strong>07</strong><small>РЕЛИЗОВ SONORA DIGITAL</small></article>
+          <article className="year-recap-stat"><span>2026</span><strong>01</strong><small>ГЛАВА ИСТОРИИ ЛЕЙБЛА</small></article>
+          <article className="year-recap-stat"><span>ДАЛЬШЕ — БОЛЬШЕ</span><strong>∞</strong><small>МУЗЫКА, ИДЕИ И НОВЫЕ ИМЕНА</small></article>
+        </div>
+        <div className="year-recap-bottom"><span>THANK YOU FOR BEING PART OF THE STORY.</span><span>SONORA DIGITAL · NEW YEAR 2027 ✦</span></div>
+      </section>
+
       <section className="intro-section section-pad" id="about">
         <div className="section-kicker">01 / КТО МЫ</div>
         <div className="intro-content">
