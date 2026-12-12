@@ -132,9 +132,9 @@ function App() {
           <article className="sonora-award-card award-winner"><span className="award-number">01 / ARTIST</span><div className="award-icon">✦</div><span className="award-winner-label">WINNER 2026</span><h3>АРТИСТ ГОДА</h3><p className="award-recipient">СПЛЕТНИЦА</p><span className="award-status">ПОБЕДИТЕЛЬ</span></article>
           <article className="sonora-award-card award-winner"><span className="award-number">02 / RELEASE</span><div className="award-icon">◈</div><span className="award-winner-label">WINNERS 2026</span><h3>РЕЛИЗ ГОДА</h3><p className="award-recipient">«БЭЙБИ НА ПАТИ»<br/>«КИСА»</p><span className="award-status">ПОБЕДИТЕЛИ</span></article>
           <article className="sonora-award-card award-winner"><span className="award-number">03 / BREAKTHROUGH</span><div className="award-icon">↗</div><span className="award-winner-label">WINNER 2026</span><h3>ПРОРЫВ ГОДА</h3><p className="award-recipient">SMOKED BAE</p><span className="award-status">ПОБЕДИТЕЛЬ</span></article>
-          <article className="sonora-award-card"><span className="award-number">04 / VISUAL</span><div className="award-icon">✧</div><h3>ВИЗУАЛЬНЫЙ СТИЛЬ</h3><p>Специальная номинация SONORA AWARDS 2026.</p><span className="award-status">ОЖИДАЕТ РЕШЕНИЯ</span></article>
+          <article className="sonora-award-card"><span className="award-number">04 / VISUAL</span><div className="award-icon">✧</div><h3>ВИЗУАЛЬНЫЙ СТИЛЬ</h3><p>Специальная номинация SONORA AWARDS 2026. Победитель будет объявлен отдельно.</p><span className="award-status">ОТКРЫТАЯ НОМИНАЦИЯ</span></article>
         </div>
-        <div className="sonora-awards-foot"><span>THE FIRST CHAPTER DESERVES TO BE CELEBRATED.</span><span>WINNERS · COMING SOON</span></div>
+        <div className="sonora-awards-foot"><span>THE FIRST CHAPTER DESERVES TO BE CELEBRATED.</span><span>OFFICIAL WINNERS · 13.12.2026</span></div>
       </section>
 
       <section className="intro-section section-pad" id="about">
