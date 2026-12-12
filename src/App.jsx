@@ -137,6 +137,20 @@ function App() {
         <div className="sonora-awards-foot"><span>THE FIRST CHAPTER DESERVES TO BE CELEBRATED.</span><span>OFFICIAL WINNERS · 13.12.2026</span></div>
       </section>
 
+      <section className="sonora-hall section-pad" id="hall-of-fame">
+        <div className="sonora-hall-head">
+          <div><span className="eyebrow"><span className="eyebrow-line"/> SONORA DIGITAL / HALL OF FAME</span><h2>ИМЕНА,<br/><em>КОТОРЫЕ ВОШЛИ В ИСТОРИЮ.</em></h2></div>
+          <span className="sonora-hall-edition">CLASS OF<br/><b>2026</b></span>
+        </div>
+        <p className="sonora-hall-lead">Первые победители SONORA AWARDS навсегда становятся частью истории лейбла.</p>
+        <div className="sonora-hall-grid">
+          <article><span>01 / ARTIST OF THE YEAR</span><strong>СПЛЕТНИЦА</strong><small>АРТИСТ ГОДА · 2026</small><i>✦</i></article>
+          <article><span>02 / RELEASE OF THE YEAR</span><strong>БЭЙБИ НА ПАТИ<br/>«КИСА»</strong><small>РЕЛИЗ ГОДА · 2026</small><i>◈</i></article>
+          <article><span>03 / BREAKTHROUGH</span><strong>SMOKED BAE</strong><small>ПРОРЫВ ГОДА · 2026</small><i>↗</i></article>
+        </div>
+        <div className="sonora-hall-foot"><span>THE FIRST GENERATION.</span><a href="#awards">СМОТРЕТЬ SONORA AWARDS ↗</a></div>
+      </section>
+
       <section className="intro-section section-pad" id="about">
         <div className="section-kicker">01 / КТО МЫ</div>
         <div className="intro-content">
