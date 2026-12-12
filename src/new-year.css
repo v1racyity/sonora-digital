@@ -633,3 +633,22 @@
  .new-year-mode .sonora-id-meta{gap:8px}
  .new-year-mode .sonora-id-meta b{font-size:8px}
 }
+
+
+/* SONORA HALL OF FAME — 2026 winners */
+.new-year-mode .sonora-hall{background:linear-gradient(145deg,#0c192b,#142943);color:#edf4ff;border-top:1px solid #344c69;border-bottom:1px solid #344c69}
+.new-year-mode .sonora-hall-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.new-year-mode .sonora-hall h2{font:800 clamp(34px,5.5vw,66px)/1.02 Manrope,sans-serif;letter-spacing:-2px;margin:25px 0 0;color:#f0f6ff}
+.new-year-mode .sonora-hall h2 em{font-style:normal;color:#a9c8f0}
+.new-year-mode .sonora-hall-edition{font-size:10px;letter-spacing:2px;text-align:right;color:#a9c8f0;line-height:1.6}
+.new-year-mode .sonora-hall-edition b{font:800 36px Manrope,sans-serif;color:#eaf2ff}
+.new-year-mode .sonora-hall-lead{color:#afc2db;max-width:620px;line-height:1.8;margin:25px 0 34px}
+.new-year-mode .sonora-hall-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.new-year-mode .sonora-hall-grid article{position:relative;min-height:210px;padding:25px;border:1px solid #526984;background:linear-gradient(145deg,rgba(39,62,91,.8),rgba(14,30,49,.95));display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.new-year-mode .sonora-hall-grid article>span{font-size:9px;letter-spacing:1.5px;color:#a9c8f0}
+.new-year-mode .sonora-hall-grid strong{font:800 clamp(19px,2.4vw,29px)/1.15 Manrope,sans-serif;color:#f1f6ff;letter-spacing:-.5px}
+.new-year-mode .sonora-hall-grid small{font-size:9px;letter-spacing:1.5px;color:#b8cbe3}
+.new-year-mode .sonora-hall-grid i{position:absolute;right:18px;top:44px;font-size:42px;font-style:normal;color:rgba(194,216,246,.22)}
+.new-year-mode .sonora-hall-foot{display:flex;justify-content:space-between;gap:16px;margin-top:25px;padding-top:18px;border-top:1px solid #344c69;font-size:9px;letter-spacing:1.5px;color:#a9c8f0}
+.new-year-mode .sonora-hall-foot a{color:#eaf2ff;text-decoration:none}
+@media(max-width:700px){.new-year-mode .sonora-hall-grid{grid-template-columns:1fr}.new-year-mode .sonora-hall-grid article{min-height:175px}.new-year-mode .sonora-hall-head{align-items:flex-start}.new-year-mode .sonora-hall-foot{flex-direction:column}}
