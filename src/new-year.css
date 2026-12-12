@@ -355,3 +355,118 @@
 .new-year-mode [class*="stat"] strong,
 .new-year-mode [class*="stat"] b{color:#f0f6ff}
 .new-year-mode hr{border:0;border-top:1px solid var(--ny-border)}
+
+
+/* ARTIST PORTAL — RELEASES: remove remaining beige surfaces */
+.new-year-mode .artist-release-workspace,
+.new-year-mode .artist-profile-panel,
+.new-year-mode .artist-feature-panel{
+  background:linear-gradient(145deg,#14263d 0%,#101e31 100%) !important;
+  color:#edf4ff;border:1px solid rgba(190,214,244,.2);
+}
+.new-year-mode .artist-workspace-heading h2,
+.new-year-mode .release-list-head h3,
+.new-year-mode .release-submission-info>b,
+.new-year-mode .release-form-top h3,
+.new-year-mode .artist-feature-heading h2{color:#edf4ff}
+.new-year-mode .artist-workspace-heading p,
+.new-year-mode .release-submission-info>span,
+.new-year-mode .release-submission-info p,
+.new-year-mode .release-file-hint{color:#aebfd5}
+.new-year-mode .workspace-kicker,
+.new-year-mode .release-form-top span{color:#a9c8f0}
+.new-year-mode .release-submit-form{
+  background:linear-gradient(145deg,#1b304a,#14243a) !important;
+  border:1px solid rgba(190,214,244,.22);
+  color:#edf4ff;
+}
+.new-year-mode .release-form-top,
+.new-year-mode .release-list-head,
+.new-year-mode .release-submission,
+.new-year-mode .artist-feature-heading{border-color:rgba(190,214,244,.2)}
+.new-year-mode .release-submit-form label,
+.new-year-mode .release-notes-label{color:#dce8f8}
+.new-year-mode .release-submit-form input,
+.new-year-mode .release-submit-form select,
+.new-year-mode .release-submit-form textarea{
+  background:rgba(7,17,30,.35) !important;
+  border-bottom-color:#536b88;color:#edf4ff;
+}
+.new-year-mode .release-submit-form input::placeholder,
+.new-year-mode .release-submit-form textarea::placeholder{color:#8298b4}
+.new-year-mode .release-submit-form select option{background:#14253a;color:#edf4ff}
+.new-year-mode .release-submit-form input:focus,
+.new-year-mode .release-submit-form select:focus,
+.new-year-mode .release-submit-form textarea:focus{border-color:#a9c8f0}
+.new-year-mode .release-file-input{
+  background:rgba(9,22,38,.5) !important;
+  border-color:#7895b8 !important;color:#c9dcf3 !important;
+}
+.new-year-mode .release-file-input b{color:#e7f0ff}
+.new-year-mode .release-file-input span{color:#a9bdd7}
+.new-year-mode .release-file-input svg{color:#a9c8f0}
+.new-year-mode .release-list-head button{color:#b9cbe2}
+.new-year-mode .release-empty{
+  background:rgba(20,37,58,.55);
+  border:1px dashed rgba(190,214,244,.25);
+  color:#a9c8f0;
+}
+.new-year-mode .release-empty b{color:#edf4ff}
+.new-year-mode .release-empty span{color:#aebfd5}
+.new-year-mode .release-cover-placeholder,
+.new-year-mode .release-submission>img{
+  background:#263e5b;border:1px solid rgba(190,214,244,.2);
+}
+.new-year-mode .release-cover-placeholder{color:#c9dcf3}
+.new-year-mode .release-status{
+  background:#263b55;color:#dce8f8;border:1px solid rgba(190,214,244,.18);
+}
+.new-year-mode .release-status.status-approved,
+.new-year-mode .release-status.status-delivered{
+  background:#21483f;color:#c7efdf;border-color:#397260;
+}
+.new-year-mode .release-status.status-needs_changes{
+  background:#51432b;color:#f2dfb8;border-color:#78623d;
+}
+.new-year-mode .release-status.status-rejected{
+  background:#4b303b;color:#f2cbd5;border-color:#754858;
+}
+.new-year-mode .release-upc{
+  background:#1d453e;color:#c7efdf;border-color:#397260;
+}
+.new-year-mode .artist-success{
+  background:#1d453e;color:#c7efdf;border:1px solid #397260;
+}
+.new-year-mode .artist-tab-content{color:#eaf2ff}
+.new-year-mode .discography-card,
+.new-year-mode .achievement-card{
+  background:linear-gradient(145deg,#1b304a,#14243a) !important;
+  border:1px solid rgba(190,214,244,.2);color:#edf4ff;
+}
+.new-year-mode .discography-art{background:#263e5b;color:#dceaff}
+.new-year-mode .discography-card span,
+.new-year-mode .discography-card small,
+.new-year-mode .achievement-card p,
+.new-year-mode .achievement-card small{color:#aebfd5}
+.new-year-mode .artist-notification{border-color:rgba(190,214,244,.2)}
+.new-year-mode .artist-notification.unread{background:#1b304a}
+.new-year-mode .artist-notification b{color:#edf4ff}
+.new-year-mode .artist-notification p{color:#b6c8df}
+.new-year-mode .artist-notification time{color:#8fa5c0}
+.new-year-mode .artist-notification>button{border-color:#526b88;color:#c9dcf3}
+.new-year-mode .lyrics-release-picker label,
+.new-year-mode .admin-notification-form label{color:#dce8f8}
+.new-year-mode .lyrics-release-picker select,
+.new-year-mode .admin-notification-form select,
+.new-year-mode .admin-notification-form input,
+.new-year-mode .admin-notification-form textarea{
+  background:#0f1e31;color:#edf4ff;border-color:#526b88;
+}
+.new-year-mode .lyrics-release-picker select option,
+.new-year-mode .admin-notification-form select option{background:#14253a;color:#edf4ff}
+.new-year-mode .artist-metric-grid>div{
+  background:#1b304a;border:1px solid rgba(190,214,244,.2);
+}
+.new-year-mode .artist-metric-grid svg{color:#a9c8f0}
+.new-year-mode .artist-metric-grid span{color:#aebfd5}
+.new-year-mode .artist-metric-grid b{color:#edf4ff}
