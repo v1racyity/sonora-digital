@@ -38,7 +38,7 @@ export default function AdminPanel({ onHome }) {
     setError('');
     const { data, error: queryError } = await supabase
       .from('artist_profiles')
-      .select('user_id,artist_name,country,genre,is_verified')
+      .select('user_id,artist_name,country,genre,is_verified,avatar_url')
       .order('artist_name', { ascending: true });
     if (queryError) setError('Не удалось загрузить артистов. Проверь SQL-права администратора.');
     else setArtistRows(data || []);
@@ -205,6 +205,7 @@ export default function AdminPanel({ onHome }) {
       {error && <p className="admin-error" role="alert">{error}</p>}
       {artistLoading ? <p className="admin-empty">Загружаем артистов...</p> : artistRows.length === 0 ? <p className="admin-empty">Артисты не найдены.</p> :
         <div className="verification-list">{artistRows.map(artist => <article className="verification-row" key={artist.user_id}>
+          <div className="verification-artist-avatar">{artist.avatar_url ? <img src={artist.avatar_url} alt=""/> : <Users size={18}/>}</div>
           <div className="verification-artist-info">
             <b>{artist.artist_name || 'Артист SONORA'}</b>
             <span>{[artist.country, artist.genre].filter(Boolean).join(' · ') || 'Информация не указана'}</span>
