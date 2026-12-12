@@ -60,7 +60,9 @@ function App() {
 
   if (smartSlug) return <PublicSmartLink slug={smartSlug}/>;
 
-  return <div className="app-shell">
+  return <div className="app-shell new-year-mode">
+    <div className="new-year-ribbon"><span>✦</span><b>SONORA DIGITAL</b><strong>NEW YEAR 2027</strong><span>✦</span><small>НОВАЯ ЭРА НАЧИНАЕТСЯ</small></div>
+    <div className="new-year-snow" aria-hidden="true"/>
     <div className="announcement"><span className="announcement-dot"/> ПРИЁМ ЗАЯВОК · С 04.12.2026 <span className="announcement-line"/></div>
     <header className="header">
       <div className="header-inner">
