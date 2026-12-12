@@ -470,3 +470,56 @@
 .new-year-mode .artist-metric-grid svg{color:#a9c8f0}
 .new-year-mode .artist-metric-grid span{color:#aebfd5}
 .new-year-mode .artist-metric-grid b{color:#edf4ff}
+
+
+/* SONORA YEAR RECAP 2026 */
+.new-year-mode .year-recap{
+  position:relative;overflow:hidden;
+  padding-top:100px;padding-bottom:86px;
+  background:linear-gradient(145deg,#0e1c30 0%,#142943 52%,#0b1728 100%);
+  border-top:1px solid rgba(190,214,244,.18);
+  border-bottom:1px solid rgba(190,214,244,.18);
+  color:#edf4ff;
+}
+.new-year-mode .year-recap:before{
+  content:"";position:absolute;width:420px;height:420px;right:-150px;top:-210px;
+  border:1px solid rgba(190,214,244,.13);border-radius:50%;
+  box-shadow:0 0 0 35px rgba(190,214,244,.025),0 0 0 75px rgba(190,214,244,.02);
+  pointer-events:none;
+}
+.new-year-mode .year-recap-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;position:relative}
+.new-year-mode .year-recap-top h2{font:800 clamp(42px,7vw,76px)/.98 Manrope,sans-serif;letter-spacing:-3px;margin:24px 0 0;color:#f1f6ff}
+.new-year-mode .year-recap-top h2 em{font-style:normal;color:#a9c8f0}
+.new-year-mode .year-recap-stamp{
+  padding:11px 14px;border:1px solid rgba(190,214,244,.28);
+  color:#b9cde7;font-size:8px;line-height:1.7;letter-spacing:1.5px;text-align:right;
+}
+.new-year-mode .year-recap-intro{
+  position:relative;max-width:540px;margin:28px 0 38px;
+  color:#b2c4dc;font-size:13px;line-height:1.85;
+}
+.new-year-mode .year-recap-stats{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:13px;position:relative}
+.new-year-mode .year-recap-stat{
+  min-height:185px;padding:23px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;
+  border:1px solid rgba(190,214,244,.2);
+  background:linear-gradient(145deg,rgba(35,58,85,.8),rgba(15,30,49,.92));
+}
+.new-year-mode .year-recap-stat>span{font-size:8px;letter-spacing:1.4px;color:#a9bfdc}
+.new-year-mode .year-recap-stat strong{font:800 clamp(48px,7vw,76px)/1 Manrope,sans-serif;letter-spacing:-3px;color:#edf4ff}
+.new-year-mode .year-recap-main-stat strong{color:#c5dcfa;text-shadow:0 0 30px rgba(169,200,240,.2)}
+.new-year-mode .year-recap-stat small{font-size:8px;letter-spacing:1.3px;color:#9eb3cf}
+.new-year-mode .year-recap-bottom{
+  position:relative;display:flex;justify-content:space-between;gap:15px;
+  margin-top:26px;padding-top:17px;border-top:1px solid rgba(190,214,244,.18);
+  color:#91a8c5;font-size:8px;letter-spacing:1.4px;
+}
+@media(max-width:650px){
+  .new-year-mode .year-recap{padding-top:72px;padding-bottom:65px}
+  .new-year-mode .year-recap-top{align-items:flex-start;flex-direction:column}
+  .new-year-mode .year-recap-stamp{text-align:left}
+  .new-year-mode .year-recap-intro{font-size:11px}
+  .new-year-mode .year-recap-stats{grid-template-columns:1fr}
+  .new-year-mode .year-recap-stat{min-height:145px;padding:20px}
+  .new-year-mode .year-recap-stat strong{font-size:60px}
+  .new-year-mode .year-recap-bottom{flex-direction:column;font-size:7px}
+}
