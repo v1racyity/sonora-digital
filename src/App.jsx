@@ -122,6 +122,21 @@ function App() {
         <div className="year-recap-bottom"><span>THANK YOU FOR BEING PART OF THE STORY.</span><span>SONORA DIGITAL · NEW YEAR 2027 ✦</span></div>
       </section>
 
+      <section className="sonora-awards section-pad" id="awards">
+        <div className="sonora-awards-head">
+          <div><span className="eyebrow"><span className="eyebrow-line"/> SONORA DIGITAL / ANNUAL AWARDS</span><h2>ТВОЙ ТРУД.<br/><em>ТВОЯ НАГРАДА.</em></h2></div>
+          <div className="awards-edition">FIRST EDITION<br/><b>2026</b></div>
+        </div>
+        <p className="sonora-awards-lead">SONORA AWARDS — ежегодное признание артистов, релизов и творческих идей, которые формируют звучание нашего лейбла.</p>
+        <div className="sonora-awards-grid">
+          <article className="sonora-award-card"><span className="award-number">01 / ARTIST</span><div className="award-icon">✦</div><h3>АРТИСТ ГОДА</h3><p>За индивидуальность, развитие и вклад в историю SONORA.</p><span className="award-status">НОМИНАЦИЯ</span></article>
+          <article className="sonora-award-card"><span className="award-number">02 / RELEASE</span><div className="award-icon">◈</div><h3>РЕЛИЗ ГОДА</h3><p>За релиз, который стал особенной частью музыкального года.</p><span className="award-status">НОМИНАЦИЯ</span></article>
+          <article className="sonora-award-card"><span className="award-number">03 / BREAKTHROUGH</span><div className="award-icon">↗</div><h3>ПРОРЫВ ГОДА</h3><p>За заметный творческий рост и смелый новый этап.</p><span className="award-status">НОМИНАЦИЯ</span></article>
+          <article className="sonora-award-card"><span className="award-number">04 / VISUAL</span><div className="award-icon">✧</div><h3>ВИЗУАЛЬНЫЙ СТИЛЬ</h3><p>За узнаваемую эстетику, обложки и визуальную концепцию.</p><span className="award-status">НОМИНАЦИЯ</span></article>
+        </div>
+        <div className="sonora-awards-foot"><span>THE FIRST CHAPTER DESERVES TO BE CELEBRATED.</span><span>WINNERS · COMING SOON</span></div>
+      </section>
+
       <section className="intro-section section-pad" id="about">
         <div className="section-kicker">01 / КТО МЫ</div>
         <div className="intro-content">
