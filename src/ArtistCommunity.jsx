@@ -69,6 +69,14 @@ export default function ArtistCommunity({ user, initialSection = 'support' }) {
         created_at: '2026-12-06T00:00:00.000Z',
         version: '0.5.2'
       };
+      const newYearPart1Post = {
+        id: 'sonora-new-year-2027-part-1',
+        title: 'НОВОГОДНЕЕ ОБНОВЛЕНИЕ PART 1 — SONORA DIGITAL',
+        body: 'SONORA DIGITAL встречает 2027 год большим зимним обновлением! Первая часть новогоднего обновления посвящена новому визуальному стилю, итогам нашего первого года и будущим возможностям для артистов.\n\nНОВЫЙ ЗИМНИЙ ДИЗАЙН. Мы обновили оформление платформы: кабинет артиста, карточки профилей, разделы релизов и другие элементы получили единый зимний стиль в холодных синих оттенках. Интерфейс стал визуально цельнее и продолжает адаптироваться для комфортной работы с телефона.\n\nSONORA AWARDS 2026. В кабинете и на сайте мы отмечаем первые достижения нашего сообщества. Артистом года стала СПЛЕТНИЦА, релизами года — «БЭЙБИ НА ПАТИ» и «Киса», а прорывом года — Smoked Bae. Отдельная номинация «Визуальный стиль» пока остаётся открытой. Победители первой церемонии также вошли в SONORA HALL OF FAME.\n\nSONORA ARTIST И SONORA PRO. В разделе «Функции» теперь можно познакомиться с двумя уровнями возможностей платформы. SONORA ARTIST объединяет основные инструменты для работы с профилем и релизами, а SONORA PRO задуман как расширенный уровень с дополнительной аналитикой, приоритетной модерацией и инструментами продвижения. До 1 января 2027 года доступ ко всем заявленным возможностям предоставляется бесплатно. Стоимость, способы оплаты и условия подписки будут объявлены отдельно — платёжная система пока не подключена.\n\nИТОГИ ПЕРВОЙ ГЛАВЫ. За 2026 год SONORA DIGITAL прошла путь от идеи до работающей платформы и доставила на музыкальные площадки первые 7 релизов. Мы благодарим каждого артиста, кто доверил нам свою музыку и стал частью этой истории.\n\nЭТО ТОЛЬКО PART 1. Новогоднее обновление будет продолжаться: впереди новые улучшения кабинета, дополнительные инструменты и сюрпризы для артистов. Следите за новостями SONORA DIGITAL — продолжение уже готовится.\n\nYOUR SOUND. YOUR STORY. SONORA DIGITAL — NEW YEAR 2027.',
+        image_url: null,
+        created_at: '2026-12-13T06:30:00.000Z',
+        version: 'NEW YEAR PART 1'
+      };
       const launchPost = {
         id: 'sonora-launch-03',
         title: 'SONORA DIGITAL официально начинает работу',
@@ -85,7 +93,7 @@ export default function ArtistCommunity({ user, initialSection = 'support' }) {
         created_at: '2026-12-05T12:00:00.000Z',
         version: '0.4'
       };
-      setNews([verificationOpenPost, smoothPost, experiencePost, verifiedPost, updatePost, launchPost, ...(data || []).filter(post => ![launchPost.id, updatePost.id, verifiedPost.id, experiencePost.id, smoothPost.id, verificationOpenPost.id].includes(post.id))]);
+      setNews([newYearPart1Post, verificationOpenPost, smoothPost, experiencePost, verifiedPost, updatePost, launchPost, ...(data || []).filter(post => ![newYearPart1Post.id, launchPost.id, updatePost.id, verifiedPost.id, experiencePost.id, smoothPost.id, verificationOpenPost.id].includes(post.id))]);
     }
   }, []);
 
