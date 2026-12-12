@@ -584,3 +584,52 @@
   color:#e2efff;border-color:rgba(190,214,244,.55);
   background:rgba(169,200,240,.1);
 }
+
+
+/* SONORA ID — ARTIST IDENTITY CARD */
+.new-year-mode .sonora-id-panel{color:#edf4ff}
+.new-year-mode .sonora-id-intro{max-width:560px;margin:0 0 24px;color:#aebfd5;font-size:12px;line-height:1.8}
+.new-year-mode .sonora-id-card{
+  position:relative;overflow:hidden;max-width:680px;min-height:310px;padding:25px;
+  border:1px solid rgba(190,214,244,.38);border-radius:18px;
+  background:radial-gradient(circle at 90% 8%,rgba(128,166,214,.24),transparent 36%),linear-gradient(135deg,#1c3552,#0c1a2d 72%);
+  box-shadow:0 24px 60px rgba(0,0,0,.22),inset 0 0 45px rgba(190,214,244,.035);
+}
+.new-year-mode .sonora-id-card:after{
+  content:"";position:absolute;width:260px;height:260px;right:-95px;bottom:-145px;
+  border:1px solid rgba(190,214,244,.17);border-radius:50%;
+  box-shadow:0 0 0 25px rgba(190,214,244,.025),0 0 0 55px rgba(190,214,244,.02);
+  pointer-events:none;
+}
+.new-year-mode .sonora-id-card-top,.new-year-mode .sonora-id-card-bottom{
+  position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;
+  color:#9eb6d4;font-size:8px;letter-spacing:1.8px;
+}
+.new-year-mode .sonora-id-card-main{position:relative;z-index:1;display:flex;align-items:center;gap:20px;margin:39px 0 30px}
+.new-year-mode .sonora-id-avatar{
+  width:86px;height:86px;flex:none;overflow:hidden;display:grid;place-items:center;
+  border:1px solid rgba(204,225,250,.55);border-radius:50%;
+  background:linear-gradient(145deg,#3b5878,#152a43);color:#d8e8fb;
+}
+.new-year-mode .sonora-id-avatar img{width:100%;height:100%;object-fit:cover}
+.new-year-mode .sonora-id-identity>span{font-size:8px;letter-spacing:2px;color:#9eb6d4}
+.new-year-mode .sonora-id-identity h3{margin:7px 0 8px;color:#f1f6ff;font:800 clamp(22px,4vw,34px)/1.1 Manrope,sans-serif;letter-spacing:-.7px}
+.new-year-mode .sonora-id-verified,.new-year-mode .sonora-id-member{
+  display:inline-flex;align-items:center;gap:5px;font-size:8px;letter-spacing:1.2px;color:#d4e7ff
+}
+.new-year-mode .sonora-id-member{color:#aebfd5}
+.new-year-mode .sonora-id-meta{
+  position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;padding:15px 0;border-top:1px solid rgba(190,214,244,.2);border-bottom:1px solid rgba(190,214,244,.2)
+}
+.new-year-mode .sonora-id-meta div{display:flex;flex-direction:column;gap:7px;min-width:0}
+.new-year-mode .sonora-id-meta span{font-size:7px;letter-spacing:1.5px;color:#8fa8c7}
+.new-year-mode .sonora-id-meta b{overflow-wrap:anywhere;font-size:9px;letter-spacing:.7px;color:#e2edfc}
+.new-year-mode .sonora-id-card-bottom{margin-top:17px;color:#829bb9;font-size:7px}
+@media(max-width:520px){
+ .new-year-mode .sonora-id-card{padding:19px;min-height:290px}
+ .new-year-mode .sonora-id-card-main{gap:14px;margin:30px 0 24px}
+ .new-year-mode .sonora-id-avatar{width:68px;height:68px}
+ .new-year-mode .sonora-id-meta{gap:8px}
+ .new-year-mode .sonora-id-meta b{font-size:8px}
+}
