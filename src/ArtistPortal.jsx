@@ -166,6 +166,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
               <button className={activeTab === 'notifications' ? 'active' : ''} onClick={() => {setActiveTab('notifications');setMoreOpen(false);}}><Bell size={16}/> Уведомления</button>
               <button className={activeTab === 'discography' ? 'active' : ''} onClick={() => {setActiveTab('discography');setMoreOpen(false);}}><Library size={16}/> Дискография</button>
               <button className={activeTab === 'achievements' ? 'active' : ''} onClick={() => {setActiveTab('achievements');setMoreOpen(false);}}><Award size={16}/> Достижения</button>
+              <button className={activeTab === 'sonoraid' ? 'active' : ''} onClick={() => {setActiveTab('sonoraid');setMoreOpen(false);}}><BadgeCheck size={16}/> SONORA ID</button>
               <button className={activeTab === 'verification' ? 'active' : ''} onClick={() => {setActiveTab('verification');setMoreOpen(false);}}><BadgeCheck size={16}/> Верификация</button>
               <button className={activeTab === 'support' ? 'active' : ''} onClick={() => {setActiveTab('support');setMoreOpen(false);}}><MessageCircle size={16}/> Поддержка</button>
               <button className={activeTab === 'news' ? 'active' : ''} onClick={() => {setActiveTab('news');setMoreOpen(false);}}><Newspaper size={16}/> Новости</button>
@@ -193,6 +194,20 @@ export default function ArtistPortal({ onHome, onAdmin }) {
           <button className="button button-dark submit-button" disabled={saving}>{saving ? 'Сохраняем...' : 'Сохранить профиль'} <ArrowUpRight size={16}/></button>
         </form>
           </div>}
+          {activeTab === 'sonoraid' && <section className="sonora-id-panel">
+            <div className="artist-section-title"><h2>SONORA ID</h2><span>OFFICIAL ARTIST PASS</span></div>
+            <p className="sonora-id-intro">Твоя цифровая идентификация в SONORA DIGITAL. Данные карточки обновляются вместе с профилем артиста.</p>
+            <article className="sonora-id-card">
+              <div className="sonora-id-card-top"><span>SONORA DIGITAL</span><span>ARTIST IDENTITY</span></div>
+              <div className="sonora-id-card-main">
+                <div className="sonora-id-avatar">{profile.avatar_url ? <img src={profile.avatar_url} alt="Аватар артиста"/> : <UserRound size={34}/>}</div>
+                <div className="sonora-id-identity"><span>OFFICIAL ARTIST</span><h3>{profile.artist_name || 'ARTIST NAME'}</h3>{profile.is_verified ? <b className="sonora-id-verified"><BadgeCheck size={14}/> VERIFIED ARTIST</b> : <b className="sonora-id-member">SONORA MEMBER</b>}</div>
+              </div>
+              <div className="sonora-id-meta"><div><span>COUNTRY</span><b>{profile.country || 'NOT SET'}</b></div><div><span>GENRE</span><b>{profile.genre || 'NOT SET'}</b></div><div><span>LABEL</span><b>SONORA DIGITAL</b></div></div>
+              <div className="sonora-id-card-bottom"><span>YOUR SOUND. YOUR STORY.</span><span>SD / ARTIST</span></div>
+            </article>
+            <button className="button button-dark submit-button" onClick={() => setActiveTab('profile')}>Редактировать данные профиля <ArrowUpRight size={16}/></button>
+          </section>}
           {activeTab === 'smartlinks' && <ArtistSmartLinks user={user} profile={profile}/>}
           {activeTab === 'support' && <ArtistCommunity user={user} initialSection="support" key="support"/>}
           {activeTab === 'news' && <ArtistCommunity user={user} initialSection="news" key="news"/>}
