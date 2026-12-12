@@ -562,3 +562,25 @@
  .new-year-mode .sonora-award-card{min-height:205px}
  .new-year-mode .sonora-awards-foot{flex-direction:column;font-size:7px}
 }
+
+
+/* SONORA AWARDS — WINNERS */
+.new-year-mode .sonora-award-card.award-winner{
+  border-color:rgba(190,214,244,.48);
+  background:linear-gradient(150deg,rgba(49,77,110,.92),rgba(15,31,51,.98));
+  box-shadow:inset 0 0 35px rgba(169,200,240,.045);
+}
+.new-year-mode .award-winner-label{
+  display:inline-block;margin:0 0 8px;padding:5px 8px;
+  color:#d7e8ff;background:rgba(169,200,240,.12);
+  border:1px solid rgba(190,214,244,.34);
+  font-size:7px;letter-spacing:1.5px;
+}
+.new-year-mode .sonora-award-card .award-recipient{
+  margin:9px 0 17px;color:#e4efff;font-size:13px;
+  font-weight:800;letter-spacing:.7px;line-height:1.8;
+}
+.new-year-mode .sonora-award-card.award-winner .award-status{
+  color:#e2efff;border-color:rgba(190,214,244,.55);
+  background:rgba(169,200,240,.1);
+}
