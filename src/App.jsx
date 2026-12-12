@@ -129,10 +129,10 @@ function App() {
         </div>
         <p className="sonora-awards-lead">SONORA AWARDS — ежегодное признание артистов, релизов и творческих идей, которые формируют звучание нашего лейбла.</p>
         <div className="sonora-awards-grid">
-          <article className="sonora-award-card"><span className="award-number">01 / ARTIST</span><div className="award-icon">✦</div><h3>АРТИСТ ГОДА</h3><p>За индивидуальность, развитие и вклад в историю SONORA.</p><span className="award-status">НОМИНАЦИЯ</span></article>
-          <article className="sonora-award-card"><span className="award-number">02 / RELEASE</span><div className="award-icon">◈</div><h3>РЕЛИЗ ГОДА</h3><p>За релиз, который стал особенной частью музыкального года.</p><span className="award-status">НОМИНАЦИЯ</span></article>
-          <article className="sonora-award-card"><span className="award-number">03 / BREAKTHROUGH</span><div className="award-icon">↗</div><h3>ПРОРЫВ ГОДА</h3><p>За заметный творческий рост и смелый новый этап.</p><span className="award-status">НОМИНАЦИЯ</span></article>
-          <article className="sonora-award-card"><span className="award-number">04 / VISUAL</span><div className="award-icon">✧</div><h3>ВИЗУАЛЬНЫЙ СТИЛЬ</h3><p>За узнаваемую эстетику, обложки и визуальную концепцию.</p><span className="award-status">НОМИНАЦИЯ</span></article>
+          <article className="sonora-award-card award-winner"><span className="award-number">01 / ARTIST</span><div className="award-icon">✦</div><span className="award-winner-label">WINNER 2026</span><h3>АРТИСТ ГОДА</h3><p className="award-recipient">СПЛЕТНИЦА</p><span className="award-status">ПОБЕДИТЕЛЬ</span></article>
+          <article className="sonora-award-card award-winner"><span className="award-number">02 / RELEASE</span><div className="award-icon">◈</div><span className="award-winner-label">WINNERS 2026</span><h3>РЕЛИЗ ГОДА</h3><p className="award-recipient">«БЭЙБИ НА ПАТИ»<br/>«КИСА»</p><span className="award-status">ПОБЕДИТЕЛИ</span></article>
+          <article className="sonora-award-card award-winner"><span className="award-number">03 / BREAKTHROUGH</span><div className="award-icon">↗</div><span className="award-winner-label">WINNER 2026</span><h3>ПРОРЫВ ГОДА</h3><p className="award-recipient">SMOKED BAE</p><span className="award-status">ПОБЕДИТЕЛЬ</span></article>
+          <article className="sonora-award-card"><span className="award-number">04 / VISUAL</span><div className="award-icon">✧</div><h3>ВИЗУАЛЬНЫЙ СТИЛЬ</h3><p>Специальная номинация SONORA AWARDS 2026.</p><span className="award-status">ОЖИДАЕТ РЕШЕНИЯ</span></article>
         </div>
         <div className="sonora-awards-foot"><span>THE FIRST CHAPTER DESERVES TO BE CELEBRATED.</span><span>WINNERS · COMING SOON</span></div>
       </section>
