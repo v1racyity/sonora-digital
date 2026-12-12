@@ -73,6 +73,7 @@ function App() {
           <button onClick={() => go('apply')} className={page === 'apply' ? 'nav-link active' : 'nav-link'}>Артистам</button>
           <button onClick={() => { setMenuOpen(false); document.getElementById('faq')?.scrollIntoView({behavior:'smooth'}); }} className="nav-link">Вопросы</button>
           <button onClick={() => go('contact')} className="nav-link">Контакты</button>
+          <button onClick={() => { setMenuOpen(false); document.getElementById('functions')?.scrollIntoView({behavior:'smooth'}); }} className="nav-link">Функции</button>
           <button onClick={() => { setMenuOpen(false); document.getElementById('news')?.scrollIntoView({behavior:'smooth'}); }} className="nav-link">Новости</button>
         </nav>
         {!["login", "admin"].includes(page) && <div className="header-actions">
@@ -164,6 +165,45 @@ function App() {
         </div>
       </section>
 
+
+
+      <section className="sonora-plans section-pad" id="functions">
+        <div className="sonora-plans-head">
+          <div><span className="eyebrow"><span className="eyebrow-line"/> SONORA DIGITAL / ARTIST EXPERIENCE</span><h2>ВОЗМОЖНОСТИ<br/><em>ТВОЕГО ЗВУКА.</em></h2></div>
+          <span className="sonora-plans-stamp">SONORA<br/><b>MEMBERSHIP</b></span>
+        </div>
+        <p className="sonora-plans-lead">Выбирай уровень возможностей и развивай свой музыкальный проект вместе с SONORA DIGITAL.</p>
+        <div className="sonora-plans-grid">
+          <article className="sonora-plan-card">
+            <div className="sonora-plan-top"><span>01 / MEMBERSHIP</span><span className="sonora-plan-mark">SD</span></div>
+            <h3>SONORA <em>ARTIST</em></h3>
+            <p className="sonora-plan-description">Всё необходимое для уверенного старта и управления музыкальной карьерой.</p>
+            <ul>
+              <li>Личный кабинет артиста и SONORA ID</li>
+              <li>Отправка синглов, EP и альбомов</li>
+              <li>Отслеживание статусов релизов</li>
+              <li>Профиль артиста и дискография</li>
+              <li>Уведомления и поддержка лейбла</li>
+            </ul>
+            <div className="sonora-plan-bottom"><span>БАЗОВЫЙ УРОВЕНЬ</span><b>ARTIST</b></div>
+          </article>
+          <article className="sonora-plan-card sonora-plan-pro">
+            <div className="sonora-plan-top"><span>02 / ADVANCED MEMBERSHIP</span><span className="sonora-plan-mark">✦ PRO</span></div>
+            <h3>SONORA <em>PRO</em></h3>
+            <p className="sonora-plan-description">Расширенные инструменты для артистов, которые хотят большего от своей музыки.</p>
+            <ul>
+              <li>Все возможности SONORA ARTIST</li>
+              <li>Расширенная статистика и аналитика</li>
+              <li>Приоритетная модерация релизов</li>
+              <li>Расширенные инструменты смарт-ссылок</li>
+              <li>Дополнительное оформление профиля</li>
+              <li>Эксклюзивный значок PRO</li>
+            </ul>
+            <div className="sonora-plan-bottom"><span>РАСШИРЕННЫЙ УРОВЕНЬ</span><b>PRO ✦</b></div>
+          </article>
+        </div>
+        <div className="sonora-plans-trial"><span>✦</span><div><b>ОТКРЫТ ДОСТУП КО ВСЕМ ВОЗМОЖНОСТЯМ</b><p>SONORA ARTIST и SONORA PRO доступны бесплатно до 1 января 2027 года. Условия и стоимость подписок будут объявлены отдельно.</p></div><span>2026 — 2027</span></div>
+      </section>
 
       <section className="partner-section section-pad" id="partners">
         <div className="section-kicker">02 / DISTRIBUTION NETWORK</div>
