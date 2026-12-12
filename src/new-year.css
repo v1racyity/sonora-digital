@@ -652,3 +652,50 @@
 .new-year-mode .sonora-hall-foot{display:flex;justify-content:space-between;gap:16px;margin-top:25px;padding-top:18px;border-top:1px solid #344c69;font-size:9px;letter-spacing:1.5px;color:#a9c8f0}
 .new-year-mode .sonora-hall-foot a{color:#eaf2ff;text-decoration:none}
 @media(max-width:700px){.new-year-mode .sonora-hall-grid{grid-template-columns:1fr}.new-year-mode .sonora-hall-grid article{min-height:175px}.new-year-mode .sonora-hall-head{align-items:flex-start}.new-year-mode .sonora-hall-foot{flex-direction:column}}
+
+
+/* SONORA ARTIST CARDS — WINTER EDITION */
+.new-year-mode .artist-welcome{
+  position:relative;overflow:hidden;display:flex;align-items:center;gap:20px;
+  padding:24px 28px;border:1px solid rgba(190,214,244,.32);
+  border-radius:18px;background:radial-gradient(circle at 90% 0%,rgba(169,200,240,.18),transparent 36%),linear-gradient(130deg,#1b3553,#0e1d31);
+  box-shadow:0 18px 44px rgba(0,0,0,.14);
+}
+.new-year-mode .artist-welcome:after{
+  content:"SONORA";position:absolute;right:18px;bottom:-17px;
+  color:rgba(207,226,250,.045);font:800 58px Manrope,sans-serif;letter-spacing:5px;pointer-events:none;
+}
+.new-year-mode .artist-avatar{
+  width:76px;height:76px;flex:0 0 76px;overflow:hidden;border-radius:50%;
+  border:2px solid rgba(202,224,250,.62);box-shadow:0 0 0 6px rgba(169,200,240,.08);
+}
+.new-year-mode .artist-avatar img{width:100%;height:100%;object-fit:cover}
+.new-year-mode .artist-welcome-name{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.new-year-mode .sonora-verified{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid rgba(169,200,240,.35);background:rgba(169,200,240,.1);color:#d8e9ff;font-size:8px;letter-spacing:1px}
+.new-year-mode .verification-list{display:grid;gap:11px}
+.new-year-mode .verification-row{
+  display:flex;align-items:center;gap:14px;padding:16px 18px;
+  border:1px solid rgba(190,214,244,.22);border-radius:14px;
+  background:linear-gradient(135deg,#1b304a,#102138);
+  box-shadow:0 10px 28px rgba(0,0,0,.1);transition:transform .2s,border-color .2s;
+}
+.new-year-mode .verification-row:hover{transform:translateY(-2px);border-color:rgba(190,214,244,.48)}
+.new-year-mode .verification-artist-avatar{
+  width:48px;height:48px;flex:0 0 48px;overflow:hidden;display:grid;place-items:center;
+  border:1px solid rgba(190,214,244,.35);border-radius:50%;
+  background:linear-gradient(145deg,#365577,#172a43);color:#d8e8fb;
+}
+.new-year-mode .verification-artist-avatar img{width:100%;height:100%;object-fit:cover}
+.new-year-mode .verification-artist-info{flex:1;min-width:0;display:grid;gap:5px}
+.new-year-mode .verification-artist-info b{color:#edf4ff;font-size:13px;letter-spacing:.3px}
+.new-year-mode .verification-artist-info span{color:#9fb4cf;font-size:10px}
+.new-year-mode .verification-row button{border-radius:8px}
+.new-year-mode .sonora-id-card{border-radius:20px}
+@media(max-width:560px){
+ .new-year-mode .artist-welcome{gap:15px;padding:18px}
+ .new-year-mode .artist-avatar{width:62px;height:62px;flex-basis:62px}
+ .new-year-mode .verification-row{flex-wrap:wrap;padding:14px}
+ .new-year-mode .verification-row .verification-artist-info{flex:1 1 calc(100% - 65px)}
+ .new-year-mode .verification-row .sonora-verified{margin-left:62px}
+ .new-year-mode .verification-row button{width:100%;min-height:40px}
+}
