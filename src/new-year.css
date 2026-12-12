@@ -699,3 +699,43 @@
  .new-year-mode .verification-row .sonora-verified{margin-left:62px}
  .new-year-mode .verification-row button{width:100%;min-height:40px}
 }
+
+
+/* SONORA ARTIST / PRO MEMBERSHIPS */
+.new-year-mode .sonora-plans{
+  position:relative;overflow:hidden;color:#edf4ff;
+  background:linear-gradient(145deg,#0c1a2c,#172d48 55%,#0d1b2e);
+  border-top:1px solid rgba(190,214,244,.18);border-bottom:1px solid rgba(190,214,244,.18);
+}
+.new-year-mode .sonora-plans-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.new-year-mode .sonora-plans-head h2{margin:23px 0 0;color:#f1f6ff;font:800 clamp(38px,6.5vw,70px)/.98 Manrope,sans-serif;letter-spacing:-2.8px}
+.new-year-mode .sonora-plans-head h2 em{font-style:normal;color:#a9c8f0}
+.new-year-mode .sonora-plans-stamp{padding:12px 15px;border:1px solid rgba(190,214,244,.3);color:#9fb5d1;text-align:right;font-size:8px;line-height:1.8;letter-spacing:1.5px}
+.new-year-mode .sonora-plans-stamp b{color:#e5efff;font-size:12px}
+.new-year-mode .sonora-plans-lead{max-width:570px;margin:26px 0 34px;color:#b5c7de;font-size:13px;line-height:1.8}
+.new-year-mode .sonora-plans-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.new-year-mode .sonora-plan-card{min-height:390px;padding:25px;display:flex;flex-direction:column;border:1px solid rgba(190,214,244,.23);background:linear-gradient(150deg,rgba(39,63,91,.78),rgba(13,27,46,.96))}
+.new-year-mode .sonora-plan-pro{border-color:rgba(169,200,240,.55);background:radial-gradient(circle at 100% 0,rgba(169,200,240,.16),transparent 38%),linear-gradient(150deg,#263f5d,#0e1d31)}
+.new-year-mode .sonora-plan-top{display:flex;align-items:center;justify-content:space-between;color:#91a9c8;font-size:8px;letter-spacing:1.5px}
+.new-year-mode .sonora-plan-mark{color:#c5dcfa;font-size:11px;font-weight:800}
+.new-year-mode .sonora-plan-card h3{margin:30px 0 10px;color:#f1f6ff;font:800 clamp(26px,3.6vw,38px)/1 Manrope,sans-serif;letter-spacing:-1px}
+.new-year-mode .sonora-plan-card h3 em{font-style:normal;color:#a9c8f0}
+.new-year-mode .sonora-plan-description{max-width:430px;margin:0 0 18px;color:#b5c7de;font-size:11px;line-height:1.8}
+.new-year-mode .sonora-plan-card ul{display:grid;gap:11px;margin:0 0 25px;padding:0;list-style:none}
+.new-year-mode .sonora-plan-card li{position:relative;padding-left:19px;color:#d7e4f5;font-size:10px;line-height:1.5}
+.new-year-mode .sonora-plan-card li:before{content:"✦";position:absolute;left:0;color:#a9c8f0}
+.new-year-mode .sonora-plan-bottom{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid rgba(190,214,244,.2);color:#8fa8c7;font-size:8px;letter-spacing:1.3px}
+.new-year-mode .sonora-plan-bottom b{color:#d8e8fb}
+.new-year-mode .sonora-plans-trial{display:flex;align-items:center;gap:16px;margin-top:17px;padding:18px 20px;border:1px solid rgba(169,200,240,.38);background:rgba(169,200,240,.07);color:#c5dcfa}
+.new-year-mode .sonora-plans-trial>span{flex:none;font-size:17px}
+.new-year-mode .sonora-plans-trial>span:last-child{margin-left:auto;color:#91a9c8;font-size:8px;letter-spacing:1.4px}
+.new-year-mode .sonora-plans-trial b{font-size:9px;letter-spacing:1.2px}
+.new-year-mode .sonora-plans-trial p{margin:6px 0 0;color:#aebfd5;font-size:10px;line-height:1.7}
+@media(max-width:650px){
+ .new-year-mode .sonora-plans-head{align-items:flex-start;flex-direction:column}
+ .new-year-mode .sonora-plans-stamp{text-align:left}
+ .new-year-mode .sonora-plans-grid{grid-template-columns:1fr}
+ .new-year-mode .sonora-plan-card{min-height:0;padding:21px}
+ .new-year-mode .sonora-plans-trial{align-items:flex-start;padding:15px;gap:11px}
+ .new-year-mode .sonora-plans-trial>span:last-child{display:none}
+}
