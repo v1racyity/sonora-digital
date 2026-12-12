@@ -320,3 +320,38 @@
 @media(prefers-reduced-motion:reduce){
   .new-year-mode *{scroll-behavior:auto}
 }
+
+
+/* Consistent surfaces for nested dashboard widgets and cards */
+.new-year-mode [class*="card"],
+.new-year-mode [class*="panel"],
+.new-year-mode [class*="tile"],
+.new-year-mode [class*="modal"]{
+  background-color:#14253a;
+  border-color:var(--ny-border);
+  color:#eaf2ff;
+}
+.new-year-mode [class*="card"] h1,
+.new-year-mode [class*="card"] h2,
+.new-year-mode [class*="card"] h3,
+.new-year-mode [class*="panel"] h1,
+.new-year-mode [class*="panel"] h2,
+.new-year-mode [class*="panel"] h3,
+.new-year-mode [class*="modal"] h1,
+.new-year-mode [class*="modal"] h2,
+.new-year-mode [class*="modal"] h3{color:#edf4ff}
+.new-year-mode [class*="card"] p,
+.new-year-mode [class*="panel"] p,
+.new-year-mode [class*="modal"] p{color:#b1c2d8}
+.new-year-mode [class*="tab"]{border-color:var(--ny-border)}
+.new-year-mode [class*="tab"] button{color:#b7c8de}
+.new-year-mode [class*="tab"] button[aria-selected="true"],
+.new-year-mode [class*="tab"] button.active{color:#f0f6ff;border-color:#a9c8f0}
+.new-year-mode [class*="list"]{border-color:var(--ny-border)}
+.new-year-mode [class*="list"] button{color:#dce8f8}
+.new-year-mode [class*="stat"]{border-color:var(--ny-border)}
+.new-year-mode [class*="stat"] span,
+.new-year-mode [class*="stat"] small{color:#a8b9d0}
+.new-year-mode [class*="stat"] strong,
+.new-year-mode [class*="stat"] b{color:#f0f6ff}
+.new-year-mode hr{border:0;border-top:1px solid var(--ny-border)}
