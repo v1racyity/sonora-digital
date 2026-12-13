@@ -4,7 +4,7 @@ import AdminReleases from './AdminReleases.jsx';
 import AdminExperience from './AdminExperience.jsx';
 import AdminSupport from './AdminSupport.jsx';
 import { AdminVerification } from './VerificationCenter.jsx';
-import { ArrowLeft, Check, X, RefreshCw, LogOut, ShieldCheck, Clock3, Users, BadgeCheck } from 'lucide-react';
+import { ArrowLeft, Check, X, RefreshCw, LogOut, ShieldCheck, Clock3, Users, BadgeCheck, Ban, ShieldOff } from 'lucide-react';
 
 const statusLabel = (status) => status === 'approved' ? 'Одобрена' : status === 'rejected' ? 'Отклонена' : 'Ожидает';
 
@@ -24,6 +24,13 @@ export default function AdminPanel({ onHome }) {
   const [metrics, setMetrics] = useState({ artists: 0, releases: 0 });
   const [artistRows, setArtistRows] = useState([]);
   const [artistLoading, setArtistLoading] = useState(false);
+  const [banProfiles, setBanProfiles] = useState([]);
+  const [banRows, setBanRows] = useState([]);
+  const [banLoading, setBanLoading] = useState(false);
+  const [banTarget, setBanTarget] = useState(null);
+  const [banReason, setBanReason] = useState('');
+  const [banDuration, setBanDuration] = useState('7d');
+  const [banBusy, setBanBusy] = useState(false);
 
   const loadMetrics = async () => {
     const [artists, releases] = await Promise.all([
@@ -61,6 +68,46 @@ export default function AdminPanel({ onHome }) {
       ));
     }
     setBusy(false);
+  };
+
+  const loadBanData = async () => {
+    setBanLoading(true);
+    setError('');
+    const { data, error: invokeError } = await supabase.functions.invoke('manage-user-ban', { body: { action: 'list' } });
+    if (invokeError || data?.error) setError(data?.error || 'Не удалось загрузить пользователей.');
+    else {
+      setBanProfiles(data.profiles || []);
+      setBanRows(data.bans || []);
+    }
+    setBanLoading(false);
+  };
+
+  const submitBan = async () => {
+    if (!banTarget || !banReason.trim()) return;
+    setBanBusy(true);
+    setError('');
+    const { data, error: invokeError } = await supabase.functions.invoke('manage-user-ban', {
+      body: { action: 'ban', user_id: banTarget.user_id, artist_name: banTarget.artist_name, reason: banReason, duration: banDuration }
+    });
+    if (invokeError || data?.error) setError(data?.error || 'Не удалось заблокировать пользователя.');
+    else {
+      setBanTarget(null);
+      setBanReason('');
+      await loadBanData();
+    }
+    setBanBusy(false);
+  };
+
+  const liftBan = async (ban) => {
+    if (!window.confirm('Снять блокировку с этого пользователя?')) return;
+    setBanBusy(true);
+    setError('');
+    const { data, error: invokeError } = await supabase.functions.invoke('manage-user-ban', {
+      body: { action: 'unban', user_id: ban.user_id }
+    });
+    if (invokeError || data?.error) setError(data?.error || 'Не удалось снять блокировку.');
+    else await loadBanData();
+    setBanBusy(false);
   };
 
   const loadApplications = async () => {
@@ -182,9 +229,35 @@ export default function AdminPanel({ onHome }) {
       <button className={activeSection === "releases" ? "active" : ""} onClick={() => { setActiveSection("releases"); setSelected(null); }}>Приём релизов</button>
       <button className={activeSection === "verification" ? "active" : ""} onClick={() => { setActiveSection("verification"); setSelected(null); loadArtistProfiles(); }}>Верификация</button>
       <button className={activeSection === "experience" ? "active" : ""} onClick={() => { setActiveSection("experience"); setSelected(null); }}>Тексты и уведомления</button>
-      <button className={activeSection === "support" ? "active" : ""} onClick={() => { setActiveSection("support"); setSelected(null); }}>Поддержка</button>
+      <button className={activeSection === "support" ? "active" : ""} onClick={() => { setActiveSection("support"); setSelected(null); }}>Поддержка</button>\n      <button className={activeSection === "bans" ? "active" : ""} onClick={() => { setActiveSection("bans"); setSelected(null); loadBanData(); }}><Ban size={14}/> Баны</button>
     </div>
-    {activeSection === "support" ? <AdminSupport user={user} /> : activeSection === "experience" ? <AdminExperience /> : activeSection === "applications" ? <>
+    {activeSection === "bans" ? <>
+      <div className="admin-list-head"><h2>УПРАВЛЕНИЕ БЛОКИРОВКАМИ</h2><button onClick={loadBanData} disabled={banLoading}><RefreshCw size={15}/> Обновить</button></div>
+      <p className="verification-intro">Блокировка отключает возможность входа в аккаунт. Выдавай её только при наличии обоснованной причины.</p>
+      {error && <p className="admin-error" role="alert">{error}</p>}
+      {banTarget && <section className="admin-detail ban-editor">
+        <h3>БЛОКИРОВКА: {banTarget.artist_name || 'АРТИСТ'}</h3>
+        <label>Причина блокировки<textarea rows="3" value={banReason} onChange={e=>setBanReason(e.target.value)} placeholder="Укажи причину для внутреннего журнала"/></label>
+        <label>Срок блокировки<select value={banDuration} onChange={e=>setBanDuration(e.target.value)}><option value="1d">1 день</option><option value="7d">7 дней</option><option value="30d">30 дней</option><option value="permanent">Навсегда</option></select></label>
+        <div className="admin-actions"><button className="admin-reject" disabled={banBusy || !banReason.trim()} onClick={submitBan}><Ban size={15}/> {banBusy ? 'Применяем...' : 'Подтвердить бан'}</button><button onClick={()=>setBanTarget(null)}>Отмена</button></div>
+      </section>}
+      {banLoading ? <p className="admin-empty">Загружаем пользователей...</p> : <>
+        <h3 className="ban-subhead">ПОЛЬЗОВАТЕЛИ SONORA</h3>
+        <div className="verification-list">{banProfiles.map(profile => {
+          const activeBan = banRows.find(b => b.user_id === profile.user_id && !b.lifted_at && (!b.expires_at || new Date(b.expires_at) > new Date()));
+          return <article className="verification-row" key={profile.user_id}>
+            <div className="verification-artist-avatar"><Users size={18}/></div>
+            <div className="verification-artist-info"><b>{profile.artist_name || 'Артист SONORA'}</b><span>{profile.country || 'Страна не указана'} · {profile.user_id.slice(0,8)}…</span></div>
+            {activeBan ? <><span className="admin-status rejected">ЗАБЛОКИРОВАН</span><button className="verification-grant" disabled={banBusy} onClick={()=>liftBan(activeBan)}><ShieldOff size={14}/> Снять бан</button></> : <button className="verification-remove" onClick={()=>setBanTarget(profile)}><Ban size={14}/> Заблокировать</button>}
+          </article>;
+        })}</div>
+        <h3 className="ban-subhead">ИСТОРИЯ БЛОКИРОВОК</h3>
+        <div className="verification-list">{banRows.map(ban=><article className="verification-row" key={ban.id}>
+          <div className="verification-artist-info"><b>{ban.artist_name || ban.user_id}</b><span>{ban.reason} · {new Date(ban.banned_at).toLocaleString('ru-RU')} · {ban.duration === 'permanent' ? 'Навсегда' : ban.duration}</span></div>
+          <span className={ban.lifted_at ? 'admin-status approved' : 'admin-status rejected'}>{ban.lifted_at ? 'СНЯТ' : 'ВЫДАН'}</span>
+        </article>)}</div>
+      </>}
+    </> : activeSection === "support" ? <AdminSupport user={user} /> : activeSection === "experience" ? <AdminExperience /> : activeSection === "applications" ? <>
     <div className="admin-list-head"><h2>ВХОДЯЩИЕ ЗАЯВКИ</h2><button onClick={loadApplications} disabled={loading}><RefreshCw size={15}/> Обновить</button></div>
     {error && <p className="admin-error" role="alert">{error}</p>}
     {loading ? <p className="admin-empty">Загружаем заявки...</p> : rows.length === 0 ? <p className="admin-empty">Заявок пока нет.</p> :
