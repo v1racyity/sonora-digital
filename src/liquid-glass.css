@@ -1,0 +1,207 @@
+/* SONORA DIGITAL — LIQUID GLASS / iOS 26 inspired visual layer */
+:root {
+  --sd-glass-light: rgba(255,255,255,.54);
+  --sd-glass-line: rgba(255,255,255,.72);
+  --sd-glass-shadow: 0 14px 42px rgba(20,31,48,.10), inset 0 1px 0 rgba(255,255,255,.78);
+  --sd-glass-blue: rgba(181,207,239,.13);
+}
+.app-shell {
+  background:
+    radial-gradient(ellipse at 8% 4%, rgba(204,220,240,.24), transparent 34%),
+    radial-gradient(ellipse at 94% 28%, rgba(224,231,242,.22), transparent 32%),
+    #f7f6f2;
+}
+.app-shell .announcement {
+  background: linear-gradient(100deg,rgba(31,42,57,.94),rgba(53,67,87,.88));
+  border-bottom: 1px solid rgba(255,255,255,.18);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+.app-shell .header {
+  position: sticky;
+  top: 0;
+  background: rgba(249,249,247,.66);
+  border-bottom: 1px solid rgba(255,255,255,.78);
+  box-shadow: 0 8px 30px rgba(31,43,61,.055), inset 0 1px rgba(255,255,255,.9);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+}
+.app-shell .brand-mark,
+.app-shell .note-icon,
+.app-shell .round-link {
+  background: rgba(255,255,255,.34);
+  border-color: rgba(255,255,255,.78);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 5px 18px rgba(40,50,66,.07);
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+}
+.app-shell .header-cta,
+.app-shell .button-dark {
+  background: linear-gradient(145deg,rgba(45,53,66,.96),rgba(25,31,42,.96));
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 15px;
+  box-shadow: 0 9px 22px rgba(26,35,49,.18), inset 0 1px 0 rgba(255,255,255,.24);
+  transition: transform .24s ease, box-shadow .24s ease, background .24s ease;
+}
+.app-shell .header-cta:hover,
+.app-shell .button-dark:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(26,35,49,.23), inset 0 1px 0 rgba(255,255,255,.32);
+}
+.app-shell .hero-art {
+  border: 1px solid rgba(255,255,255,.26);
+  border-radius: 28px;
+  box-shadow: 0 28px 65px rgba(26,34,47,.18), inset 0 1px 0 rgba(255,255,255,.24);
+}
+.app-shell .art-disc {
+  border: 1px solid rgba(255,255,255,.22);
+  box-shadow: 0 25px 65px rgba(8,14,23,.42), inset 0 1px 0 rgba(255,255,255,.22);
+}
+.app-shell .ticker {
+  background: rgba(224,228,234,.48);
+  border-block: 1px solid rgba(255,255,255,.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.app-shell .year-recap-stat,
+.app-shell .sonora-award-card,
+.app-shell .sonora-plan-card,
+.app-shell .sonora-hall-grid article,
+.app-shell .news-feature,
+.app-shell .contact-card,
+.app-shell .application-form,
+.app-shell .form-aside,
+.app-shell .success-panel,
+.app-shell .login-card,
+.app-shell .admin-login,
+.app-shell .admin-stats > div,
+.app-shell .admin-detail,
+.app-shell .artist-welcome,
+.app-shell .artist-metric-grid > div,
+.app-shell .discography-card,
+.app-shell .achievement-card,
+.app-shell .sonora-id-card,
+.app-shell .verification-row,
+.app-shell .artist-notification,
+.app-shell .artist-release-card,
+.app-shell .artist-section,
+.app-shell .smart-link-card {
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 20px;
+  box-shadow: 0 16px 42px rgba(8,18,32,.12), inset 0 1px 0 rgba(255,255,255,.22);
+}
+.app-shell .year-recap-stat,
+.app-shell .sonora-award-card,
+.app-shell .sonora-plan-card,
+.app-shell .sonora-hall-grid article,
+.app-shell .news-feature {
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+}
+.app-shell .sonora-plans-trial,
+.app-shell .year-recap-stamp,
+.app-shell .awards-edition,
+.app-shell .sonora-plans-stamp,
+.app-shell .sonora-hall-edition {
+  border-radius: 15px;
+  background: rgba(255,255,255,.075);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.app-shell .sonora-id-card,
+.app-shell .artist-welcome,
+.app-shell .verification-row {
+  border-radius: 22px;
+  box-shadow: 0 20px 48px rgba(4,13,26,.2), inset 0 1px 0 rgba(255,255,255,.3);
+}
+.app-shell .application-form,
+.app-shell .form-aside,
+.app-shell .success-panel,
+.app-shell .login-card,
+.app-shell .admin-login {
+  background: rgba(255,255,255,.46);
+  border-color: rgba(255,255,255,.78);
+  box-shadow: 0 18px 46px rgba(45,51,60,.075), inset 0 1px 0 rgba(255,255,255,.9);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  padding: 28px;
+}
+.app-shell input,
+.app-shell textarea,
+.app-shell select {
+  border-radius: 12px;
+}
+.app-shell .footer {
+  background: rgba(229,231,233,.72);
+  border-top: 1px solid rgba(255,255,255,.85);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+.app-shell .footer .brand-mark { background: rgba(255,255,255,.55); }
+.app-shell .faq-item,
+.app-shell .admin-application,
+.app-shell .artist-tab,
+.app-shell .artist-tabs button {
+  border-color: rgba(255,255,255,.24);
+}
+.app-shell .faq-question,
+.app-shell .admin-application-main,
+.app-shell .artist-tabs button {
+  transition: background .22s ease, color .22s ease;
+}
+.app-shell .faq-question:hover,
+.app-shell .admin-application-main:hover {
+  background: rgba(255,255,255,.12);
+}
+.app-shell .round-link:hover {
+  background: rgba(255,255,255,.62);
+  color: #263449;
+}
+.app-shell .sonora-award-card,
+.app-shell .sonora-plan-card,
+.app-shell .year-recap-stat,
+.app-shell .sonora-hall-grid article,
+.app-shell .verification-row,
+.app-shell .discography-card,
+.app-shell .achievement-card {
+  position: relative;
+  overflow: hidden;
+}
+.app-shell .sonora-award-card::before,
+.app-shell .sonora-plan-card::before,
+.app-shell .year-recap-stat::before,
+.app-shell .sonora-hall-grid article::before,
+.app-shell .verification-row::before,
+.app-shell .discography-card::before,
+.app-shell .achievement-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);
+  pointer-events: none;
+}
+.app-shell .mobile-menu {
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 12px;
+  background: rgba(255,255,255,.38);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 6px 16px rgba(25,35,50,.08);
+}
+@media (max-width:650px) {
+  .app-shell .header { background: rgba(249,249,247,.82); }
+  .app-shell .nav { background: rgba(246,247,247,.86); border-color: rgba(255,255,255,.85); border-radius: 0 0 20px 20px; box-shadow: 0 18px 35px rgba(28,40,56,.12); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); }
+  .app-shell .application-form,.app-shell .form-aside,.app-shell .success-panel,.app-shell .login-card,.app-shell .admin-login { padding: 22px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .app-shell .header,.app-shell .announcement,.app-shell .ticker,.app-shell .footer,
+  .app-shell .application-form,.app-shell .form-aside,.app-shell .success-panel,.app-shell .login-card,.app-shell .admin-login {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: #f1f0ed;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .app-shell .header { background: rgba(249,249,247,.96); }
+  .app-shell .nav { background: #f7f6f2; }
+}
