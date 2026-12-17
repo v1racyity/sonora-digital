@@ -160,8 +160,16 @@ export default function AdminPanel({ onHome }) {
     setCreateBusy(true);
     setError('');
     setCreateMessage('');
+    const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+    const accessToken = sessionData?.session?.access_token;
+    if (sessionError || !accessToken) {
+      setError('Сессия администратора истекла. Выйди из панели и войди снова.');
+      setCreateBusy(false);
+      return;
+    }
     const { data, error: createError } = await supabase.functions.invoke('create-artist', {
-      body: { application_id: application.id, redirect_to: window.location.origin + '/?page=login' }
+      body: { application_id: application.id, redirect_to: window.location.origin + '/?page=login' },
+      headers: { Authorization: `Bearer ${accessToken}` }
     });
     if (createError || data?.error) {
       let serverMessage = data?.error;
