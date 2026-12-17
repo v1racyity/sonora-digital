@@ -140,8 +140,8 @@ export default function ArtistPortal({ onHome, onAdmin }) {
   };
 
   if (user && user.app_metadata?.role !== 'admin') {
-    return <main className="inner-page artist-dashboard">
-      <div className="artist-dashboard-head">
+    return <main className="inner-page artist-dashboard sonora-artist-dashboard">
+      <div className="artist-dashboard-head sonora-artist-topbar">
         <div>
           <div className="eyebrow"><span className="eyebrow-line"/> SonoraLab / ARTIST PORTAL</div>
           <h1>ТВОЙ <em>КАБИНЕТ.</em></h1>
@@ -149,14 +149,14 @@ export default function ArtistPortal({ onHome, onAdmin }) {
         </div>
         <button className="admin-logout" onClick={logout}><LogOut size={15}/> Выйти</button>
       </div>
-      <div className="artist-welcome">
+      <div className="artist-welcome sonora-artist-hero">
         <div className="artist-avatar">{profile.avatar_url ? <img src={profile.avatar_url} alt="Аватар артиста"/> : <UserRound size={27}/>}</div>
         <div><span>WELCOME TO SONORA</span><h2 className="artist-welcome-name">{profile.artist_name || 'АРТИСТ SONORA'}{profile.is_verified && <span className="sonora-verified" title="Официально подтверждённый артист SonoraLab"><BadgeCheck size={18}/> VERIFIED</span>}</h2><p>Твой профиль в SonoraLab</p></div>
       </div>
       {message && <p className="artist-success"><Check size={16}/>{message}</p>}
       {error && <p className="admin-error" role="alert">{error}</p>}
-      <div className="artist-workspace-layout">
-        <aside className="artist-side-nav">
+      <div className="artist-workspace-layout sonora-artist-workspace">
+        <aside className="artist-side-nav sonora-artist-sidebar">
           <button className={activeTab === 'releases' ? 'active' : ''} onClick={() => {setActiveTab('releases');setMoreOpen(false);}}><Disc3 size={17}/><span>Релизы</span></button>
           <button className={activeTab === 'profile' ? 'active' : ''} onClick={() => {setActiveTab('profile');setMoreOpen(false);}}><UserRoundPen size={17}/><span>Профиль</span></button>
           <div className="artist-more-wrap">
@@ -177,7 +177,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
             </div>}
           </div>
         </aside>
-        <div className="artist-tab-content">
+        <div className="artist-tab-content sonora-artist-content">
           {activeTab === 'releases' && <ArtistReleases user={user} profile={profile}/>}
           {activeTab === 'stats' && <ArtistAnalytics user={user} section="stats"/>}
           {activeTab === 'finance' && <ArtistAnalytics user={user} section="finance"/>}
