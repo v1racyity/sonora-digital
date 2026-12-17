@@ -1,4 +1,4 @@
-name: Deploy SONORA DIGITAL to GitHub Pages
+name: Deploy SonoraLab to GitHub Pages
 
 on:
   push:

@@ -26,7 +26,7 @@ export function PublicSmartLink({ slug }) {
   }, [slug]);
   const platforms = useMemo(() => PLATFORMS.filter(([key]) => item?.platform_links?.[key]), [item]);
   if (loading) return <main className="smart-public"><p>Загружаем страницу...</p></main>;
-  if (!item) return <main className="smart-public"><div className="smart-public-card"><h1>Ссылка недоступна</h1><p>Возможно, страница удалена или временно отключена.</p><a href="/">SONORA DIGITAL</a></div></main>;
+  if (!item) return <main className="smart-public"><div className="smart-public-card"><h1>Ссылка недоступна</h1><p>Возможно, страница удалена или временно отключена.</p><a href="/">SonoraLab</a></div></main>;
   const cover = item.cover_url;
   return <main className="smart-public">
     <div className="smart-public-card">
@@ -41,7 +41,7 @@ export function PublicSmartLink({ slug }) {
           <span>{label}</span><ArrowUpRight size={17}/>
         </a>)}
       </div>
-      <footer>POWERED BY <b>SONORA DIGITAL</b></footer>
+      <footer>POWERED BY <b>SonoraLab</b></footer>
     </div>
   </main>;
 }
@@ -140,7 +140,7 @@ export default function ArtistSmartLinks({ user, profile }) {
   };
 
   return <section className="artist-feature-panel smart-links-panel">
-    <div className="artist-feature-heading"><div><span className="eyebrow">SONORA DIGITAL / SMART LINKS</span><h2>СМАРТ-СCЫЛКИ</h2><p>Одна страница — все площадки, где слушают твою музыку.</p></div><button className="button button-dark" onClick={openCreate}><Plus size={16}/> Создать ссылку</button></div>
+    <div className="artist-feature-heading"><div><span className="eyebrow">SonoraLab / SMART LINKS</span><h2>СМАРТ-СCЫЛКИ</h2><p>Одна страница — все площадки, где слушают твою музыку.</p></div><button className="button button-dark" onClick={openCreate}><Plus size={16}/> Создать ссылку</button></div>
     <div className="smart-links-summary"><div><Link2/><b>{rows.length}</b><span>Создано ссылок</span></div><div><BarChart3/><b>{Object.values(clicks).reduce((a,b)=>a+b,0)}</b><span>Переходов</span></div></div>
     {error && <p className="admin-error" role="alert">{error}</p>}{notice && <p className="artist-success">{notice}</p>}
     {showForm && <form className="smart-link-form" onSubmit={save}>
