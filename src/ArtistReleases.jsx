@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useMemo } from 'react';
 import { supabase } from './supabase.js';
 import { ArrowUpRight, Disc3, Upload, Music2, RefreshCw, FileAudio, Image as ImageIcon, Copy, CheckCircle2 } from 'lucide-react';
 
@@ -55,6 +55,11 @@ export default function ArtistReleases({ user, profile }) {
   const [error,setError] = useState('');
   const [notice,setNotice] = useState('');
   const [showForm,setShowForm] = useState(false);
+  const [expandedId,setExpandedId] = useState('');
+  const coverPreview = useMemo(() => cover ? URL.createObjectURL(cover) : '', [cover]);
+  const audioPreview = useMemo(() => audio ? URL.createObjectURL(audio) : '', [audio]);
+  useEffect(() => () => { if (coverPreview) URL.revokeObjectURL(coverPreview); }, [coverPreview]);
+  useEffect(() => () => { if (audioPreview) URL.revokeObjectURL(audioPreview); }, [audioPreview]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -177,8 +182,8 @@ export default function ArtistReleases({ user, profile }) {
       </div>
       <label className="release-notes-label">Комментарий для команды<textarea rows="3" value={form.notes} onChange={e=>update('notes',e.target.value)} placeholder="Дополнительная информация о релизе"/></label>
       <div className="release-file-grid">
-        <label className="release-file-input"><ImageIcon size={22}/><b>ОБЛОЖКА *</b><span>{cover ? cover.name : 'JPG / PNG / WebP · до 15 МБ'}</span><input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setCover(e.target.files?.[0] || null)}/></label>
-        <label className="release-file-input"><FileAudio size={22}/><b>АУДИОФАЙЛ *</b><span>{audio ? audio.name : 'WAV / FLAC / MP3 / M4A · до 90 МБ'}</span><input type="file" accept="audio/*,.wav,.flac,.mp3,.m4a" onChange={e=>setAudio(e.target.files?.[0] || null)}/></label>
+        <label className="release-file-input"><ImageIcon size={22}/><b>ОБЛОЖКА *</b><span>{cover ? cover.name : 'JPG / PNG / WebP · до 15 МБ'}</span>{coverPreview && <img className="release-upload-cover-preview" src={coverPreview} alt="Предпросмотр обложки"/>}<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setCover(e.target.files?.[0] || null)}/></label>
+        <label className="release-file-input"><FileAudio size={22}/><b>АУДИОФАЙЛ *</b><span>{audio ? audio.name : 'WAV / FLAC / MP3 / M4A · до 90 МБ'}</span>{audioPreview && <audio className="release-upload-audio-preview" controls preload="metadata" src={audioPreview}/>}<input type="file" accept="audio/*,.wav,.flac,.mp3,.m4a" onChange={e=>setAudio(e.target.files?.[0] || null)}/></label>
       </div>
       <p className="release-file-hint">Загруженные файлы доступны только тебе и команде лейбла. Отправка не означает автоматическую публикацию.</p>
       <button className="button button-dark submit-button" disabled={sending}>{sending?'Загружаем файлы и отправляем...':'Отправить на проверку'} <ArrowUpRight size={16}/></button>
@@ -187,7 +192,7 @@ export default function ArtistReleases({ user, profile }) {
     {loading ? <div className="release-empty">Загружаем релизы...</div> : rows.length===0 ? <div className="release-empty"><Disc3 size={28}/><b>ЗДЕСЬ ПОЯВЯТСЯ ТВОИ РЕЛИЗЫ</b><span>Отправь первый релиз через форму выше.</span></div> :
       <div className="release-submission-list">{rows.map(row=><article className="release-submission" key={row.id}>
         {covers[row.id]?.cover ? <img src={covers[row.id].cover} alt="Обложка релиза"/> : <div className="release-cover-placeholder"><Music2/></div>}
-        <div className="release-submission-info"><b>{row.track_title}</b><span>{row.release_type==='single'?'Сингл':row.release_type==='ep'?'EP':'Альбом'} · {row.genre} · {new Date(row.created_at).toLocaleDateString('ru-RU')}</span>{row.release_date && row.release_date > new Date().toISOString().slice(0,10) && <p className="artist-success">ПРЕДСТОЯЩИЙ РЕЛИЗ · {new Date(row.release_date+'T00:00:00').toLocaleDateString('ru-RU')}</p>}{row.admin_comment && <p>Комментарий SONORA: {row.admin_comment}</p>}</div>
+        <div className="release-submission-info"><b>{row.track_title}</b><span>{row.release_type==='single'?'Сингл':row.release_type==='ep'?'EP':'Альбом'} · {row.genre} · {new Date(row.created_at).toLocaleDateString('ru-RU')}</span>{row.release_date && <p className="release-card-date">{row.release_date > new Date().toISOString().slice(0,10) ? 'ЗАПЛАНИРОВАНО' : 'ДАТА РЕЛИЗА'} · {new Date(row.release_date+'T00:00:00').toLocaleDateString('ru-RU')}</p>}<button type="button" className="release-details-toggle" onClick={()=>setExpandedId(old=>old===row.id?'':row.id)}>{expandedId===row.id?'Скрыть подробности':'Подробнее о релизе'} <ArrowUpRight size={13}/></button>{expandedId===row.id && <div className="release-expanded-details"><div><span>АРТИСТ</span><b>{row.primary_artist || row.artist_name || profile.artist_name}</b></div><div><span>ЖАНР</span><b>{row.genre || '—'}</b></div><div><span>FEATURING</span><b>{row.featuring || '—'}</b></div><div><span>ВЕРСИЯ</span><b>{row.version || 'Original'}</b></div><div><span>ЯЗЫК</span><b>{row.language || '—'}</b></div><div><span>ISRC</span><b>{row.isrc || 'Не указан'}</b></div><div><span>ОТПРАВЛЕНО</span><b>{new Date(row.created_at).toLocaleString('ru-RU')}</b></div>{row.upc && <div><span>UPC</span><b>{row.upc}</b></div>}{row.admin_comment && <p><strong>Комментарий команды SonoraLab</strong>{row.admin_comment}</p>}{row.notes && <p><strong>Твой комментарий</strong>{row.notes}</p>}</div>}</div>
         <div className="release-submission-side">
           {audioUrls[row.id] && <audio className="artist-demo-player" controls preload="none" src={audioUrls[row.id]} aria-label={'Демо '+row.track_title}/>}
           <span className={'release-status status-'+row.status}>{labels[row.status] || row.status}</span>
