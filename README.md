@@ -1,4 +1,4 @@
-# SONORA DIGITAL
+# SonoraLab
 
 Independent music label website built with React and Vite.
 
@@ -30,3 +30,7 @@ https://v1racyity.github.io/sonora-digital/
 The public landing page, artist application form, login screen, contact page and responsive visual system are implemented.
 
 Authentication and application storage are not connected yet. Connect a separate Supabase project before accepting real artist applications or enabling account access.
+
+## Brand and partner page
+
+The public website uses the SonoraLab brand and includes a Partners page. Only confirmed distribution and industry partners should be listed there; pending discussions must not be presented as active partnerships.
