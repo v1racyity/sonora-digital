@@ -164,7 +164,16 @@ export default function AdminPanel({ onHome }) {
       body: { application_id: application.id, redirect_to: window.location.origin + '/?page=login' }
     });
     if (createError || data?.error) {
-      setError(data?.error || createError?.message || 'Не удалось создать профиль артиста.');
+      let serverMessage = data?.error;
+      if (!serverMessage && createError?.context) {
+        try {
+          const responseBody = await createError.context.clone().json();
+          serverMessage = responseBody?.error || responseBody?.message;
+        } catch {
+          serverMessage = null;
+        }
+      }
+      setError(serverMessage || createError?.message || 'Не удалось создать профиль артиста.');
     } else {
       setCreateMessage(`Профиль создан. Ссылка для входа отправлена на ${application.email}.`);
       await Promise.all([loadApplications(), loadMetrics()]);
