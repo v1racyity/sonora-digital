@@ -30,7 +30,7 @@ export default function ArtistAnalytics({user,section='stats'}){
    <p><b>Пока финансовых данных нет.</b> SonoraLab ещё не подключил подтверждённый реестр роялти и выплат, поэтому суммы и балансы не отображаются.</p>
    <span className="feature-disclaimer">Статистика прослушиваний и денежные начисления появятся только после получения отчётов от дистрибьюторов Freshtunes, РЕБУТ или других партнёров.</span>
   </div>:<>
-   <div className="artist-analytics-grid">
+   <div className="artist-analytics-grid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(145px,1fr))",gap:12,margin:"18px 0 28px"}}>
     <article className="admin-detail"><Disc3/><span>Всего заявок</span><strong>{stats.total}</strong></article>
     <article className="admin-detail"><CheckCircle2/><span>Доставлено</span><strong>{stats.delivered}</strong></article>
     <article className="admin-detail"><Clock3/><span>В работе</span><strong>{stats.active}</strong></article>
