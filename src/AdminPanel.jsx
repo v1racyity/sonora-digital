@@ -152,7 +152,12 @@ export default function AdminPanel({ onHome }) {
       return;
     }
     setUser(data.user);
-    await Promise.all([loadApplications(), loadMetrics()]);
+    setLoading(false);
+    // Не блокируем переход в Control Room ожиданием загрузки таблиц.
+    Promise.all([loadApplications(), loadMetrics()]).catch((loadError) => {
+      console.error('SONORA admin dashboard load:', loadError);
+      setError('Вход выполнен, но не удалось загрузить данные панели. Обнови страницу.');
+    });
   };
 
 
