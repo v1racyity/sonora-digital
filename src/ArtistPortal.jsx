@@ -15,6 +15,7 @@ const emptyProfile = { artist_name: '', country: '', genre: '', music_links: '',
 
 export default function ArtistPortal({ onHome, onAdmin }) {
   const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(emptyProfile);
   const [loading, setLoading] = useState(false);
@@ -69,16 +70,18 @@ export default function ArtistPortal({ onHome, onAdmin }) {
     setLoading(true);
     setError('');
     setMessage('');
-    const normalizedEmail = email.trim().toLowerCase();
-    const { error: authError } = await supabase.auth.signInWithOtp({
-      email: normalizedEmail,
-      options: {
-        shouldCreateUser: false,
-        emailRedirectTo: window.location.origin + '/?page=login',
-      },
+    const { data, error: authError } = await supabase.auth.signInWithPassword({
+      email: email.trim().toLowerCase(),
+      password,
     });
-    if (authError) setError('Не удалось отправить ссылку. Убедись, что заявка одобрена, и попробуй ещё раз.');
-    else setMessage('Ссылка для входа отправлена на почту. Проверь входящие и папку «Спам».');
+    if (authError) setError('Не удалось войти. Проверь email и пароль.');
+    else if (data.user?.app_metadata?.role === 'admin') {
+      await supabase.auth.signOut();
+      setError('Это аккаунт администратора. Используй вкладку «Администратор».');
+    } else {
+      setUser(data.user);
+      await loadProfile(data.user);
+    }
     setLoading(false);
   };
 
@@ -137,6 +140,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
   const logout = async () => {
     await supabase.auth.signOut();
     setUser(null);
+    setPassword('');
     setProfile(emptyProfile);
     setMessage('');
     setError('');
@@ -236,10 +240,11 @@ export default function ArtistPortal({ onHome, onAdmin }) {
       <div className="login-symbol"><AudioLines size={28}/></div>
       <div className="eyebrow"><span className="eyebrow-line"/> SonoraLab / ARTIST PORTAL</div>
       <h1>С ВОЗВРАЩЕНИЕМ.</h1>
-      <p>Введи email из одобренной заявки — мы отправим одноразовую ссылку для входа. Пароль не нужен.</p>
+      <p>Войди в кабинет с email из одобренной заявки и паролем, который выдал администратор SonoraLab.</p>
       <form onSubmit={submit}>
-        <label>Email из одобренной заявки<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="artist@email.com"/></label>
-        <button className="button button-dark submit-button" disabled={loading}>{loading ? 'Отправляем ссылку...' : 'Получить ссылку для входа'} <ArrowUpRight size={17}/></button>
+        <label>Email<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="artist@email.com"/></label>
+        <label>Пароль<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Твой пароль" autoComplete="current-password"/></label>
+        <button className="button button-dark submit-button" disabled={loading}>{loading ? 'Входим...' : 'Войти в кабинет'} <ArrowUpRight size={17}/></button>
       </form>
       {message && <p className="artist-success">{message}</p>}
       {error && <p className="admin-error" role="alert">{error}</p>}
