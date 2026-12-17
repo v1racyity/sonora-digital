@@ -196,8 +196,8 @@ export default function AdminPanel({ onHome }) {
     setSelected(null);
   };
 
-  if (!user) return <main className="inner-page admin-page">
-    <section className="admin-login">
+  if (!user) return <main className="inner-page admin-page sonora-admin-dashboard">
+    <section className="admin-login sonora-admin-login">
       <div className="admin-symbol"><ShieldCheck size={27}/></div>
       <div className="eyebrow">SonoraLab / SECURE ADMIN</div>
       <h1>АДМИНИСТРАЦИЯ.</h1>
@@ -214,25 +214,27 @@ export default function AdminPanel({ onHome }) {
 
   const pending = rows.filter(r => !r.status || r.status === 'pending').length;
   return <main className="inner-page admin-page">
-    <div className="admin-heading">
+    <header className="admin-heading sonora-admin-topbar">
       <div><div className="eyebrow">SonoraLab / CONTROL ROOM</div><h1>ЗАЯВКИ <em>АРТИСТОВ.</em></h1><p>Закрытая панель управления лейблом</p></div>
       <button className="admin-logout" onClick={logout}><LogOut size={15}/> Выйти</button>
-    </div>
-    <div className="admin-stats">
+    </header>
+    <section className="admin-stats sonora-admin-metrics">
       <div><Users/><span>Всего заявок</span><b>{rows.length}</b></div>
       <div><Clock3/><span>Ожидают</span><b>{pending}</b></div>
       <div><Check/><span>Одобрено</span><b>{rows.filter(r=>r.status==='approved').length}</b></div>
       <div><Users/><span>Артисты</span><b>{metrics.artists}</b></div>
       <div><ShieldCheck/><span>Релизы</span><b>{metrics.releases}</b></div>
-    </div>
-    <div className="admin-section-tabs">
+    </section>
+    <div className="admin-dashboard-body">
+    <aside className="admin-section-tabs sonora-admin-sidebar">
       <button className={activeSection === "applications" ? "active" : ""} onClick={() => { setActiveSection("applications"); setSelected(null); }}>Заявки артистов</button>
       <button className={activeSection === "releases" ? "active" : ""} onClick={() => { setActiveSection("releases"); setSelected(null); }}>Приём релизов</button>
       <button className={activeSection === "playlists" ? "active" : ""} onClick={() => { setActiveSection("playlists"); setSelected(null); }}>Плейлисты</button>
       <button className={activeSection === "verification" ? "active" : ""} onClick={() => { setActiveSection("verification"); setSelected(null); loadArtistProfiles(); }}>Верификация</button>
       <button className={activeSection === "experience" ? "active" : ""} onClick={() => { setActiveSection("experience"); setSelected(null); }}>Тексты и уведомления</button>
       <button className={activeSection === "support" ? "active" : ""} onClick={() => { setActiveSection("support"); setSelected(null); }}>Поддержка</button>\n      <button className={activeSection === "bans" ? "active" : ""} onClick={() => { setActiveSection("bans"); setSelected(null); loadBanData(); }}><Ban size={14}/> Баны</button>
-    </div>
+    </aside>
+    <section className="admin-content">
     {activeSection === "bans" ? <>
       <div className="admin-list-head"><h2>УПРАВЛЕНИЕ БЛОКИРОВКАМИ</h2><button onClick={loadBanData} disabled={banLoading}><RefreshCw size={15}/> Обновить</button></div>
       <p className="verification-intro">Блокировка отключает возможность входа в аккаунт. Выдавай её только при наличии обоснованной причины.</p>
@@ -291,6 +293,9 @@ export default function AdminPanel({ onHome }) {
           </button>
         </article>)}</div>}
     </>}
-    <button className="back-link" onClick={onHome}><ArrowLeft size={15}/> На главную</button>
+    </section>
+    </div>
+    <button className="back-link sonora-admin-home" onClick={onHome}><ArrowLeft size={15}/> На главную</button>
+    </div>
   </main>;
 }
