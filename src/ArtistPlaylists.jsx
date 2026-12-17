@@ -1,0 +1,9 @@
+import { useEffect, useState } from 'react';
+import { supabase } from './supabase.js';
+import { ListMusic, Music2, RefreshCw } from 'lucide-react';
+export default function ArtistPlaylists(){
+ const [rows,setRows]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState('');
+ const load=async()=>{setLoading(true);setError('');const {data,error:e}=await supabase.from('sonora_playlists').select('id,name,description,sonora_playlist_tracks(id,track_title,artist_name)').eq('is_published',true).order('created_at',{ascending:false});if(e)setError('Не удалось загрузить плейлисты. Проверь SQL-обновление Supabase.');else setRows(data||[]);setLoading(false);};
+ useEffect(()=>{load();},[]);
+ return <section className="artist-release-workspace"><div className="artist-workspace-heading"><div><span className="workspace-kicker">SONORALAB / CURATED MUSIC</span><h2>ПЛЕЙЛИСТЫ</h2><p>Подборки треков от команды SonoraLab.</p></div><button onClick={load} disabled={loading}><RefreshCw size={15}/> Обновить</button></div>{error&&<p className="admin-error" role="alert">{error}</p>}{loading?<div className="release-empty">Загружаем плейлисты...</div>:!rows.length?<div className="release-empty"><ListMusic size={28}/><b>ПОКА НЕТ ПЛЕЙЛИСТОВ</b><span>Здесь появятся опубликованные подборки.</span></div>:<div className="verification-list">{rows.map(p=><article className="verification-row" key={p.id}><div className="verification-artist-avatar"><ListMusic size={18}/></div><div className="verification-artist-info"><b>{p.name}</b><span>{p.description||'Подборка SonoraLab'}</span>{(p.sonora_playlist_tracks||[]).map(t=><p key={t.id}><Music2 size={13}/> {t.artist_name} — {t.track_title}</p>)}</div></article>)}</div>}</section>;
+}
