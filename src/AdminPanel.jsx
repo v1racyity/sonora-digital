@@ -198,7 +198,7 @@ export default function AdminPanel({ onHome }) {
   if (!user) return <main className="inner-page admin-page">
     <section className="admin-login">
       <div className="admin-symbol"><ShieldCheck size={27}/></div>
-      <div className="eyebrow">SONORA DIGITAL / SECURE ADMIN</div>
+      <div className="eyebrow">SONORALAB / SECURE ADMIN</div>
       <h1>АДМИНИСТРАЦИЯ.</h1>
       <p>Вход в закрытую панель управления заявками артистов.</p>
       <form onSubmit={signIn}>
@@ -214,7 +214,7 @@ export default function AdminPanel({ onHome }) {
   const pending = rows.filter(r => !r.status || r.status === 'pending').length;
   return <main className="inner-page admin-page">
     <div className="admin-heading">
-      <div><div className="eyebrow">SONORA DIGITAL / CONTROL ROOM</div><h1>ЗАЯВКИ <em>АРТИСТОВ.</em></h1><p>Закрытая панель управления лейблом</p></div>
+      <div><div className="eyebrow">SONORALAB / CONTROL ROOM</div><h1>ЗАЯВКИ <em>АРТИСТОВ.</em></h1><p>Закрытая панель управления лейблом</p></div>
       <button className="admin-logout" onClick={logout}><LogOut size={15}/> Выйти</button>
     </div>
     <div className="admin-stats">
@@ -274,7 +274,7 @@ export default function AdminPanel({ onHome }) {
         <h2>SONORA VERIFIED</h2>
         <button onClick={loadArtistProfiles} disabled={artistLoading}><RefreshCw size={15}/> Обновить</button>
       </div>
-      <p className="verification-intro">Выдавай официальный значок подтверждённым артистам SONORA DIGITAL. Решение принимает только администрация.</p>
+      <p className="verification-intro">Выдавай официальный значок подтверждённым артистам SONORALAB. Решение принимает только администрация.</p>
       {error && <p className="admin-error" role="alert">{error}</p>}
       {artistLoading ? <p className="admin-empty">Загружаем артистов...</p> : artistRows.length === 0 ? <p className="admin-empty">Артисты не найдены.</p> :
         <div className="verification-list">{artistRows.map(artist => <article className="verification-row" key={artist.user_id}>
