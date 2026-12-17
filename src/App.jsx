@@ -9,7 +9,7 @@ import {
   Menu, Music2, Radio, Send, ShieldCheck, Sparkles, X
 } from 'lucide-react';
 
-const initialForm = { artist: '', email: '', country: '', links: '', about: '', genre: '' };
+const initialForm = { artist: '', email: '', country: '', city: '', links: '', about: '', genre: '', music_experience: '', audience_and_platforms: '', collaboration_goals: '' };
 
 function Brand({ onClick }) {
   return <button className="brand" onClick={onClick} aria-label="SonoraLab — главная">
@@ -46,9 +46,13 @@ function App() {
       artist_name: form.artist.trim(),
       email: form.email.trim(),
       country: form.country.trim() || null,
+      city: form.city.trim() || null,
       genre: form.genre,
       music_links: form.links.trim(),
-      about: form.about.trim()
+      about: form.about.trim(),
+      music_experience: form.music_experience.trim(),
+      audience_and_platforms: form.audience_and_platforms.trim(),
+      collaboration_goals: form.collaboration_goals.trim()
     });
     setSubmitting(false);
     if (error) {
@@ -272,10 +276,14 @@ function App() {
         <div className="form-title"><span>ЗАЯВКА В SONORALAB</span><span>ОБЫЧНО 3–5 МИНУТ</span></div>
         <p className="application-intro">Расскажи о своём проекте и покажи музыку. Чем полнее анкета, тем точнее мы сможем оценить потенциал сотрудничества.</p>
         <label>Сценическое имя<input required value={form.artist} onChange={e=>update('artist',e.target.value)} placeholder="Например, draxity"/></label>
-        <div className="form-row"><label>Email для связи<input required type="email" value={form.email} onChange={e=>update('email',e.target.value)} placeholder="you@email.com"/></label><label>Страна<input value={form.country} onChange={e=>update('country',e.target.value)} placeholder="Например, Россия"/></label></div>
+        <div className="form-row"><label>Email для связи<input required type="email" value={form.email} onChange={e=>update('email',e.target.value)} placeholder="you@email.com"/></label><label>Страна<input required value={form.country} onChange={e=>update('country',e.target.value)} placeholder="Например, Россия"/></label></div>
+        <label>Город<input required value={form.city} onChange={e=>update('city',e.target.value)} placeholder="В каком городе ты находишься?"/></label>
         <label>Основной жанр<select required value={form.genre} onChange={e=>update('genre',e.target.value)}><option value="">Выбери направление</option><option>Pop</option><option>Hip-Hop / Rap</option><option>Electronic</option><option>Indie / Alternative</option><option>Rock</option><option>R&B / Soul</option><option>Другое</option></select></label>
         <label>Ссылки на музыку<input required value={form.links} onChange={e=>update('links',e.target.value)} placeholder="Ссылки на 1–3 лучших трека или релиза"/></label>
-        <label>Расскажи о себе<textarea required rows="4" value={form.about} onChange={e=>update('about',e.target.value)} placeholder="Как давно ты выпускаешь музыку? Какой у тебя стиль? Чего хочешь достичь вместе с лейблом?"/></label>
+        <label>Расскажи о себе<textarea required rows="4" value={form.about} onChange={e=>update('about',e.target.value)} placeholder="Кто ты как артист? Как звучит твой проект?"/></label>
+        <label>Музыкальный опыт<textarea required rows="3" value={form.music_experience} onChange={e=>update('music_experience',e.target.value)} placeholder="Как давно занимаешься музыкой? Выпускал(а) ли официальные релизы? Был ли опыт сотрудничества с лейблами?"/></label>
+        <label>Аудитория и музыкальные площадки<textarea required rows="3" value={form.audience_and_platforms} onChange={e=>update('audience_and_platforms',e.target.value)} placeholder="Укажи ссылки на соцсети и профили на Spotify, Apple Music, YouTube и других площадках. По возможности добавь количество подписчиков и слушателей."/></label>
+        <label>Цели сотрудничества<textarea required rows="3" value={form.collaboration_goals} onChange={e=>update('collaboration_goals',e.target.value)} placeholder="Почему хочешь работать с SonoraLab? Какие цели ставишь на ближайшие 6–12 месяцев?"/></label>
         <label className="consent"><input required type="checkbox"/> <span>Я согласен(на) на обработку данных для рассмотрения заявки.</span></label>
         <button className="button button-dark submit-button" type="submit" disabled={submitting}>{submitting ? "Отправляем..." : "Отправить заявку"} <ArrowUpRight size={17}/></button>
         {submitError && <p className="form-disclaimer" role="alert">{submitError}</p>}
