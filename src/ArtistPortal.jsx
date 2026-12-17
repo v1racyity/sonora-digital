@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
 import ArtistCommunity from './ArtistCommunity.jsx';
 import ArtistReleases from './ArtistReleases.jsx';
+import ArtistAlbums from './ArtistAlbums.jsx';
 import ArtistCalendar from './ArtistCalendar.jsx';
 import ArtistPlaylists from './ArtistPlaylists.jsx';
 import ArtistExperience from './ArtistExperience.jsx';
 import ArtistAnalytics from './ArtistAnalytics.jsx';
 import ArtistSmartLinks from './SmartLinks.jsx';
 import { ArtistVerification } from './VerificationCenter.jsx';
-import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, UserRound, MoreVertical, Disc3, UserRoundPen, MessageCircle, Newspaper, BadgeCheck, FileText, BarChart3, Bell, Award, Library, Link2, Wallet, CalendarDays } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, UserRound, MoreVertical, Disc3, Album, UserRoundPen, MessageCircle, Newspaper, BadgeCheck, FileText, BarChart3, Bell, Award, Library, Link2, Wallet, CalendarDays } from 'lucide-react';
 
 const emptyProfile = { artist_name: '', country: '', genre: '', music_links: '', about: '', avatar_url: '', instagram_url: '', spotify_url: '', youtube_url: '', is_verified: false };
 
@@ -159,6 +160,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
       <div className="artist-workspace-layout sonora-artist-workspace">
         <aside className="artist-side-nav sonora-artist-sidebar">
           <button className={activeTab === 'releases' ? 'active' : ''} onClick={() => {setActiveTab('releases');setMoreOpen(false);}}><Disc3 size={17}/><span>Релизы</span></button>
+          <button className={activeTab === 'albums' ? 'active' : ''} onClick={() => {setActiveTab('albums');setMoreOpen(false);}}><Album size={17}/><span>Альбомы</span></button>
           <button className={activeTab === 'profile' ? 'active' : ''} onClick={() => {setActiveTab('profile');setMoreOpen(false);}}><UserRoundPen size={17}/><span>Профиль</span></button>
           <div className="artist-more-wrap">
             <button className={'artist-more-button ' + (['support','news','lyrics','stats','finance','notifications','discography','achievements','verification','smartlinks','playlists','calendar'].includes(activeTab) ? 'active' : '')} onClick={() => setMoreOpen(v=>!v)} aria-label="Дополнительные разделы" aria-expanded={moreOpen}><MoreVertical size={19}/><span>Ещё</span></button>
@@ -181,6 +183,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
         </aside>
         <div className="artist-tab-content sonora-artist-content">
           {activeTab === 'releases' && <ArtistReleases user={user} profile={profile}/>}
+          {activeTab === 'albums' && <ArtistAlbums user={user} profile={profile}/>}
           {activeTab === 'stats' && <ArtistAnalytics user={user} section="stats"/>}
           {activeTab === 'finance' && <ArtistAnalytics user={user} section="finance"/>}
           {['lyrics','notifications','discography','achievements'].includes(activeTab) && <ArtistExperience user={user} section={activeTab}/>}
