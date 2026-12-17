@@ -18,6 +18,8 @@ export default function AdminReleases() {
   const [comments, setComments] = useState({});
   const [upcs, setUpcs] = useState({});
   const [expanded, setExpanded] = useState(null);
+  const [catalogTab, setCatalogTab] = useState('all');
+  const [catalogSearch, setCatalogSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -63,14 +65,28 @@ export default function AdminReleases() {
   };
 
   const pending = rows.filter(r => ['submitted','in_review'].includes(r.status)).length;
+  const today = new Date().toISOString().slice(0,10);
+  const upcoming = rows.filter(r => r.release_date && r.release_date > today && r.status !== 'rejected');
+  const visibleRows = rows.filter(row => {
+    const matchesTab = catalogTab === 'all' || (row.release_date && row.release_date > today && row.status !== 'rejected');
+    const q = catalogSearch.trim().toLowerCase();
+    const matchesSearch = !q || [row.track_title,row.artist_name,row.genre,row.upc,row.isrc].some(value => String(value || '').toLowerCase().includes(q));
+    return matchesTab && matchesSearch;
+  });
   return <section className="admin-releases">
-    <div className="admin-list-head"><h2>ПРИЁМ РЕЛИЗОВ · {pending} НА РАССМОТРЕНИИ</h2><button onClick={load} disabled={loading}><RefreshCw size={15}/> Обновить</button></div>
+    <div className="admin-list-head"><h2>КАТАЛОГ РЕЛИЗОВ · {rows.length}</h2><button onClick={load} disabled={loading}><RefreshCw size={15}/> Обновить</button></div>
+    <div className="admin-section-tabs" style={{marginBottom:16}}>
+      <button className={catalogTab === 'all' ? 'active' : ''} onClick={() => setCatalogTab('all')}>Все релизы ({rows.length})</button>
+      <button className={catalogTab === 'upcoming' ? 'active' : ''} onClick={() => setCatalogTab('upcoming')}>Предстоящие релизы ({upcoming.length})</button>
+    </div>
+    <input aria-label="Поиск по каталогу" value={catalogSearch} onChange={e => setCatalogSearch(e.target.value)} placeholder="Поиск по названию, артисту, UPC, ISRC или жанру" style={{width:'100%',maxWidth:560,marginBottom:18,padding:'13px 15px',border:'1px solid var(--line, #333)',borderRadius:8,background:'var(--surface, #111)',color:'inherit',font:'inherit'}}/>
     {error && <p className="admin-error" role="alert">{error}</p>}
-    {loading ? <p className="admin-empty">Загружаем релизы...</p> : rows.length === 0 ? <p className="admin-empty">Отправленных релизов пока нет.</p> :
-      <div className="admin-applications">{rows.map(row => <article className="admin-application" key={row.id}>
+    {loading ? <p className="admin-empty">Загружаем релизы...</p> : visibleRows.length === 0 ? <p className="admin-empty">{catalogTab === 'upcoming' ? 'Предстоящих релизов пока нет. Укажи будущую дату выхода в заявке артиста.' : 'Релизов по этому запросу не найдено.'}</p> :
+      <div className="admin-applications">{visibleRows.map(row => <article className="admin-application" key={row.id}>
         <button className="admin-application-main release-admin-main" onClick={() => setExpanded(expanded === row.id ? null : row.id)}>
           <span className="admin-artist">{row.track_title}</span><span className="admin-email">{row.artist_name} · {row.genre}</span>
           <span className={'admin-status release-admin-status ' + row.status}>{statusLabel[row.status] || row.status}</span>
+          {row.release_date && row.release_date > today && row.status !== 'rejected' && <span className="admin-email">ВЫХОД ЧЕРЕЗ {Math.max(0,Math.ceil((new Date(row.release_date+'T00:00:00')-new Date(today+'T00:00:00'))/86400000))} ДН.</span>}
         </button>
         {expanded === row.id && <div className="admin-detail release-admin-detail">
           {assets[row.id]?.cover ? <img className="admin-release-cover" src={assets[row.id].cover} alt={'Обложка ' + row.track_title}/> : <div className="release-cover-placeholder"><Music2/></div>}
