@@ -12,9 +12,9 @@ import {
 const initialForm = { artist: '', email: '', country: '', links: '', about: '', genre: '' };
 
 function Brand({ onClick }) {
-  return <button className="brand" onClick={onClick} aria-label="SONORA DIGITAL — главная">
+  return <button className="brand" onClick={onClick} aria-label="SonoraLab — главная">
     <span className="brand-mark"><AudioLines size={20} strokeWidth={2.1}/></span>
-    <span className="brand-word">SONORA<span>DIGITAL</span></span>
+    <span className="brand-word">Sonora<span>LAB</span></span>
   </button>;
 }
 
@@ -61,7 +61,7 @@ function App() {
   if (smartSlug) return <PublicSmartLink slug={smartSlug}/>;
 
   return <div className="app-shell new-year-mode">
-    <div className="new-year-ribbon"><span>✦</span><b>SONORA DIGITAL</b><strong>NEW YEAR 2027</strong><span>✦</span><small>НОВАЯ ЭРА НАЧИНАЕТСЯ</small></div>
+    <div className="new-year-ribbon"><span>✦</span><b>SonoraLab</b><strong>NEW YEAR 2027</strong><span>✦</span><small>НОВАЯ ЭРА НАЧИНАЕТСЯ</small></div>
     <div className="new-year-snow" aria-hidden="true"/>
     <div className="announcement"><span className="announcement-dot"/> ПРИЁМ ЗАЯВОК · С 04.12.2026 <span className="announcement-line"/></div>
     <header className="header">
@@ -70,6 +70,7 @@ function App() {
         <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
           <button onClick={() => go('home')} className={page === 'home' ? 'nav-link active' : 'nav-link'}>Главная</button>
           <a href="#about" onClick={(e) => { e.preventDefault(); go('home'); setTimeout(() => document.getElementById('about')?.scrollIntoView({behavior:'smooth'}), 50); }} className="nav-link">О лейбле</a>
+          <button onClick={() => go('partners')} className={page === 'partners' ? 'nav-link active' : 'nav-link'}>Партнёры</button>
           <button onClick={() => go('apply')} className={page === 'apply' ? 'nav-link active' : 'nav-link'}>Артистам</button>
           <button onClick={() => { setMenuOpen(false); document.getElementById('faq')?.scrollIntoView({behavior:'smooth'}); }} className="nav-link">Вопросы</button>
           <button onClick={() => go('contact')} className="nav-link">Контакты</button>
@@ -111,21 +112,21 @@ function App() {
 
       <section className="year-recap section-pad" id="year-recap">
         <div className="year-recap-top">
-          <div><span className="eyebrow"><span className="eyebrow-line"/> SONORA DIGITAL / 2026 IN REVIEW</span><h2>НАШ <em>2026.</em></h2></div>
+          <div><span className="eyebrow"><span className="eyebrow-line"/> SONORALAB / 2026 IN REVIEW</span><h2>НАШ <em>2026.</em></h2></div>
           <span className="year-recap-stamp">THE FIRST CHAPTER<br/>2026 — 2027</span>
         </div>
-        <p className="year-recap-intro">Год, в котором SONORA DIGITAL превратилась из идеи в музыкальную платформу для артистов. Это только начало нашей истории.</p>
+        <p className="year-recap-intro">Год, в котором SONORALAB превратилась из идеи в музыкальную платформу для артистов. Это только начало нашей истории.</p>
         <div className="year-recap-stats">
-          <article className="year-recap-stat year-recap-main-stat"><span>ДОСТАВЛЕНО НА ПЛОЩАДКИ</span><strong>07</strong><small>РЕЛИЗОВ SONORA DIGITAL</small></article>
+          <article className="year-recap-stat year-recap-main-stat"><span>ДОСТАВЛЕНО НА ПЛОЩАДКИ</span><strong>07</strong><small>РЕЛИЗОВ SONORALAB</small></article>
           <article className="year-recap-stat"><span>2026</span><strong>01</strong><small>ГЛАВА ИСТОРИИ ЛЕЙБЛА</small></article>
           <article className="year-recap-stat"><span>ДАЛЬШЕ — БОЛЬШЕ</span><strong>∞</strong><small>МУЗЫКА, ИДЕИ И НОВЫЕ ИМЕНА</small></article>
         </div>
-        <div className="year-recap-bottom"><span>THANK YOU FOR BEING PART OF THE STORY.</span><span>SONORA DIGITAL · NEW YEAR 2027 ✦</span></div>
+        <div className="year-recap-bottom"><span>THANK YOU FOR BEING PART OF THE STORY.</span><span>SONORALAB · NEW YEAR 2027 ✦</span></div>
       </section>
 
       <section className="sonora-awards section-pad" id="awards">
         <div className="sonora-awards-head">
-          <div><span className="eyebrow"><span className="eyebrow-line"/> SONORA DIGITAL / ANNUAL AWARDS</span><h2>ТВОЙ ТРУД.<br/><em>ТВОЯ НАГРАДА.</em></h2></div>
+          <div><span className="eyebrow"><span className="eyebrow-line"/> SONORALAB / ANNUAL AWARDS</span><h2>ТВОЙ ТРУД.<br/><em>ТВОЯ НАГРАДА.</em></h2></div>
           <div className="awards-edition">FIRST EDITION<br/><b>2026</b></div>
         </div>
         <p className="sonora-awards-lead">SONORA AWARDS — ежегодное признание артистов, релизов и творческих идей, которые формируют звучание нашего лейбла.</p>
@@ -140,7 +141,7 @@ function App() {
 
       <section className="sonora-hall section-pad" id="hall-of-fame">
         <div className="sonora-hall-head">
-          <div><span className="eyebrow"><span className="eyebrow-line"/> SONORA DIGITAL / HALL OF FAME</span><h2>ИМЕНА,<br/><em>КОТОРЫЕ ВОШЛИ В ИСТОРИЮ.</em></h2></div>
+          <div><span className="eyebrow"><span className="eyebrow-line"/> SONORALAB / HALL OF FAME</span><h2>ИМЕНА,<br/><em>КОТОРЫЕ ВОШЛИ В ИСТОРИЮ.</em></h2></div>
           <span className="sonora-hall-edition">CLASS OF<br/><b>2026</b></span>
         </div>
         <p className="sonora-hall-lead">Первые победители SONORA AWARDS навсегда становятся частью истории лейбла.</p>
@@ -156,7 +157,7 @@ function App() {
         <div className="section-kicker">01 / КТО МЫ</div>
         <div className="intro-content">
           <h2>МУЗЫКА НЕ ДОЛЖНА<br/>ЗНАТЬ <span>ГРАНИЦ.</span></h2>
-          <div className="intro-aside"><p>SONORA DIGITAL — независимый музыкальный лейбл для артистов с собственным голосом. Мы верим в идеи, смелые решения и музыку, которая остаётся с тобой.</p><button className="round-link" onClick={() => go('apply')}><ArrowUpRight/></button></div>
+          <div className="intro-aside"><p>SONORALAB — независимый музыкальный лейбл для артистов с собственным голосом. Мы верим в идеи, смелые решения и музыку, которая остаётся с тобой.</p><button className="round-link" onClick={() => go('apply')}><ArrowUpRight/></button></div>
         </div>
         <div className="principles">
           <article><span>01</span><Music2/><h3>СВОЙ ЗВУК</h3><p>Поддерживаем индивидуальность и не диктуем, какой должна быть твоя музыка.</p></article>
@@ -169,10 +170,10 @@ function App() {
 
       <section className="sonora-plans section-pad" id="functions">
         <div className="sonora-plans-head">
-          <div><span className="eyebrow"><span className="eyebrow-line"/> SONORA DIGITAL / ARTIST EXPERIENCE</span><h2>ВОЗМОЖНОСТИ<br/><em>ТВОЕГО ЗВУКА.</em></h2></div>
+          <div><span className="eyebrow"><span className="eyebrow-line"/> SONORALAB / ARTIST EXPERIENCE</span><h2>ВОЗМОЖНОСТИ<br/><em>ТВОЕГО ЗВУКА.</em></h2></div>
           <span className="sonora-plans-stamp">SONORA<br/><b>MEMBERSHIP</b></span>
         </div>
-        <p className="sonora-plans-lead">Выбирай уровень возможностей и развивай свой музыкальный проект вместе с SONORA DIGITAL.</p>
+        <p className="sonora-plans-lead">Выбирай уровень возможностей и развивай свой музыкальный проект вместе с SONORALAB.</p>
         <div className="sonora-plans-grid">
           <article className="sonora-plan-card">
             <div className="sonora-plan-top"><span>01 / MEMBERSHIP</span><span className="sonora-plan-mark">SD</span></div>
@@ -209,12 +210,12 @@ function App() {
         <div className="section-kicker">02 / DISTRIBUTION NETWORK</div>
         <div className="partner-content">
           <div><span className="eyebrow"><span className="eyebrow-line"/> GLOBAL DISTRIBUTION</span><h2>ТВОЯ МУЗЫКА<br/>ЗВУЧИТ <em>ШИРЕ.</em></h2></div>
-          <div className="partner-copy"><p>SONORA DIGITAL сотрудничает с музыкальными дистрибьюторами, включая FreshTunes, чтобы помогать артистам выпускать музыку и находить слушателей на цифровых площадках.</p><div className="partner-names"><span>FRESHTUNES</span><span>И ДРУГИЕ ДИСТРИБЬЮТОРЫ</span></div></div>
+          <div className="partner-copy"><p>SONORALAB сотрудничает с музыкальными дистрибьюторами, включая FreshTunes, чтобы помогать артистам выпускать музыку и находить слушателей на цифровых площадках.</p><div className="partner-names"><span>FRESHTUNES</span><span>И ДРУГИЕ ДИСТРИБЬЮТОРЫ</span></div></div>
         </div>
       </section>
 
       <section className="statement">
-        <div className="statement-top"><span>SONORA DIGITAL MANIFESTO</span><span>02 / OUR PHILOSOPHY</span></div>
+        <div className="statement-top"><span>SONORALAB MANIFESTO</span><span>02 / OUR PHILOSOPHY</span></div>
         <p>NOT JUST<br/>ANOTHER <em>LABEL.</em></p>
         <div className="statement-bottom"><span>Мы не ищем похожих.<br/>Мы ищем настоящих.</span><AudioLines size={30}/></div>
       </section>
@@ -222,33 +223,33 @@ function App() {
       <section className="news-section section-pad" id="news">
         <div className="section-kicker">03 / НОВОСТИ SONORA</div>
         <div className="news-heading">
-          <div><span className="eyebrow"><span className="eyebrow-line"/> SONORA DIGITAL / UPDATE</span><h2>НОВОЕ ДЛЯ<br/><em>ТВОЕЙ МУЗЫКИ.</em></h2></div>
+          <div><span className="eyebrow"><span className="eyebrow-line"/> SONORALAB / UPDATE</span><h2>НОВОЕ ДЛЯ<br/><em>ТВОЕЙ МУЗЫКИ.</em></h2></div>
           <span className="news-date">06.12.2026</span>
         </div>
         <article className="news-feature">
           <div className="news-feature-top"><span>ФУНКЦИЯ · SMART LINKS</span><span>SONORA UPDATE</span></div>
           <h3>СМАРТ-СCЫЛКИ<br/><em>УЖЕ ДОСТУПНЫ.</em></h3>
-          <p>В кабинете артиста SONORA DIGITAL появился новый инструмент — смарт-ссылки. Теперь можно собрать все ссылки на музыкальные площадки на одной красивой странице и поделиться ею со слушателями.</p>
+          <p>В кабинете артиста SONORALAB появился новый инструмент — смарт-ссылки. Теперь можно собрать все ссылки на музыкальные площадки на одной красивой странице и поделиться ею со слушателями.</p>
           <ul>
             <li>Добавляй ссылки на Spotify, Apple Music, Яндекс Музыку, VK Музыку, YouTube Music и Deezer.</li>
             <li>Указывай UPC релиза и добавляй обложку прямо из галереи телефона.</li>
             <li>Публикуй одну ссылку для слушателей, редактируй её и при необходимости отключай.</li>
             <li>Смотри статистику открытий страницы и переходов на площадки.</li>
           </ul>
-          <div className="news-feature-bottom"><span>ОДНА ССЫЛКА — ВСЕ ПЛОЩАДКИ.</span><span>SONORA DIGITAL © 2026</span></div>
+          <div className="news-feature-bottom"><span>ОДНА ССЫЛКА — ВСЕ ПЛОЩАДКИ.</span><span>SONORALAB © 2026</span></div>
         </article>
       </section>
 
 
       <section className="faq-section section-pad" id="faq">
         <div className="section-kicker">04 / ПОМОЩЬ И ОТВЕТЫ</div>
-        <div className="faq-heading"><div><span className="eyebrow"><span className="eyebrow-line"/> SONORA DIGITAL / FAQ</span><h2>ЕСТЬ <em>ВОПРОСЫ?</em></h2></div><p>Коротко отвечаем на самое важное о работе с SONORA DIGITAL.</p></div>
+        <div className="faq-heading"><div><span className="eyebrow"><span className="eyebrow-line"/> SONORALAB / FAQ</span><h2>ЕСТЬ <em>ВОПРОСЫ?</em></h2></div><p>Коротко отвечаем на самое важное о работе с SONORALAB.</p></div>
         <div className="faq-list">
           {[
-            {q:'Сколько длится модерация релиза?',a:'Модерация релизов в SONORA DIGITAL проходит не больше 6 часов. После проверки статус релиза обновится в кабинете артиста.'},
-            {q:'Как попасть в SONORA DIGITAL?',a:'Отправь заявку через раздел «Артистам». Администрация изучит информацию о тебе и твоей музыке. Доступ в кабинет предоставляется после одобрения заявки.'},
-            {q:'С какими дистрибьюторами вы работаете?',a:'SONORA DIGITAL сотрудничает с музыкальными дистрибьюторами, такими как FreshTunes. Доступность конкретного способа доставки зависит от релиза и текущих рабочих процессов.'},
-            {q:'Где я могу следить за статусом релиза?',a:'Все отправленные релизы и их текущие статусы доступны в личном кабинете артиста SONORA DIGITAL.'},
+            {q:'Сколько длится модерация релиза?',a:'Модерация релизов в SONORALAB проходит не больше 6 часов. После проверки статус релиза обновится в кабинете артиста.'},
+            {q:'Как попасть в SONORALAB?',a:'Отправь заявку через раздел «Артистам». Администрация изучит информацию о тебе и твоей музыке. Доступ в кабинет предоставляется после одобрения заявки.'},
+            {q:'С какими дистрибьюторами вы работаете?',a:'SONORALAB сотрудничает с музыкальными дистрибьюторами, такими как FreshTunes. Доступность конкретного способа доставки зависит от релиза и текущих рабочих процессов.'},
+            {q:'Где я могу следить за статусом релиза?',a:'Все отправленные релизы и их текущие статусы доступны в личном кабинете артиста SONORALAB.'},
             {q:'Как связаться с поддержкой?',a:'Войдите в личный кабинет артиста и откройте раздел «Поддержка», чтобы отправить обращение администрации.'},
             {q:'Можно ли создать смарт-ссылку для релиза?',a:'Да. В кабинете доступен раздел «Смарт-ссылки»: добавь ссылки на музыкальные площадки, обложку и UPC релиза.'}
           ].map((item,index)=><article className={openFaq===index?'faq-item faq-item-open':'faq-item'} key={item.q}>
@@ -261,14 +262,14 @@ function App() {
       <section className="apply-banner section-pad">
         <div className="section-kicker">02 / ДЛЯ АРТИСТОВ</div>
         <div className="apply-banner-content"><div><h2>ТВОЯ МУЗЫКА<br/>НАЧИНАЕТСЯ <em>ЗДЕСЬ.</em></h2><p>Расскажи нам о себе. Возможно, это начало чего-то большого.</p></div><button className="button button-dark" onClick={() => go('apply')}>Отправить заявку <ArrowUpRight size={17}/></button></div>
-        <div className="apply-foot"><span>APPLICATIONS · 04.12.2026</span><span>SONORA DIGITAL © 2026</span></div>
+        <div className="apply-foot"><span>APPLICATIONS · 04.12.2026</span><span>SONORALAB © 2026</span></div>
       </section>
     </main>}
 
     {page === 'apply' && <main className="inner-page">
-      <div className="page-heading"><div className="eyebrow"><span className="eyebrow-line"/> SONORA DIGITAL / ARTIST APPLICATION</div><h1>ДАВАЙ<br/><em>ЗНАКОМИТЬСЯ.</em></h1><p>Заполни небольшую анкету — мы внимательно изучим твою музыку и свяжемся с тобой.</p></div>
+      <div className="page-heading"><div className="eyebrow"><span className="eyebrow-line"/> SONORALAB / ARTIST APPLICATION</div><h1>ДАВАЙ<br/><em>ЗНАКОМИТЬСЯ.</em></h1><p>Заполни небольшую анкету — мы внимательно изучим твою музыку и свяжемся с тобой.</p></div>
       <div className="form-layout"><aside className="form-aside"><span className="aside-number">01 — 04</span><h3>ТВОЙ СЛЕДУЮЩИЙ<br/>ШАГ В МУЗЫКЕ.</h3><p>Мы рассматриваем каждую заявку индивидуально. Пожалуйста, укажи актуальные ссылки на свои работы.</p><div className="form-aside-note"><LockKeyhole size={16}/> Твои данные используются только для рассмотрения заявки.</div></aside>
-      {sent ? <div className="success-panel"><div className="success-icon"><Check size={30}/></div><span className="eyebrow">APPLICATION RECEIVED</span><h2>СПАСИБО<br/><em>ЗА ДОВЕРИЕ.</em></h2><p>Твоя заявка успешно отправлена и сохранена. Команда SONORA DIGITAL рассмотрит её и свяжется с тобой по указанной почте.</p><button className="button button-dark" onClick={() => go('home')}>На главную <ArrowRight size={17}/></button></div> :
+      {sent ? <div className="success-panel"><div className="success-icon"><Check size={30}/></div><span className="eyebrow">APPLICATION RECEIVED</span><h2>СПАСИБО<br/><em>ЗА ДОВЕРИЕ.</em></h2><p>Твоя заявка успешно отправлена и сохранена. Команда SONORALAB рассмотрит её и свяжется с тобой по указанной почте.</p><button className="button button-dark" onClick={() => go('home')}>На главную <ArrowRight size={17}/></button></div> :
       <form className="application-form" onSubmit={submit}>
         <div className="form-title"><span>ЗАЯВКА АРТИСТА</span><span>01 / 04</span></div>
         <label>Сценическое имя<input required value={form.artist} onChange={e=>update('artist',e.target.value)} placeholder="Как тебя знают слушатели"/></label>
@@ -287,9 +288,33 @@ function App() {
 
     {page === 'login' && <ArtistPortal onHome={() => go('home')} onAdmin={() => go('admin')} />}
 
-    {page === 'contact' && <main className="inner-page contact-page"><div className="page-heading"><div className="eyebrow"><span className="eyebrow-line"/> SONORA DIGITAL / CONTACT</div><h1>БУДЕМ<br/><em>НА СВЯЗИ.</em></h1><p>По вопросам сотрудничества и другим обращениям.</p></div><div className="contact-card"><div><span>GENERAL INQUIRIES</span><h2>EMAIL ДЛЯ СВЯЗИ СКОРО</h2><p>Почта будет активирована после подключения домена.</p></div><button className="round-link" onClick={()=>go('apply')}><ArrowUpRight/></button></div><button className="back-link" onClick={()=>go('home')}><ArrowLeft size={15}/> На главную</button></main>}
+    {page === 'partners' && <main className="inner-page partners-page">
+      <div className="page-heading">
+        <div className="eyebrow"><span className="eyebrow-line"/> SONORALAB / PARTNERS</div>
+        <h1>СИЛЬНЫЙ ЗВУК.<br/><em>НАДЁЖНЫЕ СВЯЗИ.</em></h1>
+        <p>Мы развиваем партнёрскую сеть, чтобы помогать музыке наших артистов находить слушателей на цифровых площадках и за их пределами.</p>
+      </div>
+      <section className="partners-intro">
+        <span className="partners-kicker">OUR PARTNER NETWORK</span>
+        <h2>ПАРТНЁРСТВО, КОТОРОЕ<br/><em>РАСШИРЯЕТ ВОЗМОЖНОСТИ.</em></h2>
+        <p>SonoraLab открыт к сотрудничеству с цифровыми дистрибьюторами, музыкальными сервисами и компаниями, которые помогают независимым артистам развиваться.</p>
+      </section>
+      <div className="partners-status">
+        <div className="partners-status-mark"><Globe2 size={23}/></div>
+        <div><span>ТЕКУЩИЙ СТАТУС</span><h3>ПАРТНЁРСКАЯ СЕТЬ ФОРМИРУЕТСЯ</h3><p>Мы ведём переговоры и рассматриваем возможности сотрудничества. Информация о компаниях появится здесь после официального подтверждения партнёрства.</p></div>
+      </div>
+      <div className="partners-grid">
+        <article><span>01 / DISTRIBUTION</span><h3>ЦИФРОВАЯ ДИСТРИБУЦИЯ</h3><p>Доставка релизов артистов на музыкальные стриминговые платформы и в цифровые магазины.</p></article>
+        <article><span>02 / INDUSTRY</span><h3>ИНДУСТРИАЛЬНЫЕ СВЯЗИ</h3><p>Сотрудничество с профессионалами музыкальной индустрии и профильными сервисами.</p></article>
+        <article><span>03 / DEVELOPMENT</span><h3>РАЗВИТИЕ АРТИСТОВ</h3><p>Поиск возможностей для продвижения, расширения аудитории и новых творческих проектов.</p></article>
+      </div>
+      <div className="partners-cta"><div><span>LET'S WORK TOGETHER</span><h2>ОТКРЫТЫ К ДИАЛОГУ.</h2><p>Представляете дистрибьютора или музыкальный сервис? Свяжитесь с нами, чтобы обсудить сотрудничество.</p></div><button className="button button-dark" onClick={()=>go('contact')}>Связаться с нами <ArrowUpRight size={17}/></button></div>
+      <button className="back-link" onClick={() => go('home')}><ArrowLeft size={15}/> На главную</button>
+    </main>}
 
-    <footer className="footer"><div className="footer-main"><div><Brand onClick={()=>go('home')}/><p>Независимость звучит по-разному.<br/>Найди свой голос вместе с нами.</p></div><div className="footer-links"><span>НАВИГАЦИЯ</span><button onClick={()=>go('home')}>Главная</button><button onClick={()=>go('apply')}>Артистам</button><button onClick={()=>go('contact')}>Контакты</button></div><div className="footer-links"><span>КАБИНЕТ</span><button onClick={()=>go('login')}>Вход для артистов</button><button onClick={()=>go('login')}>Администрация</button></div><div className="footer-social"><span>FOLLOW THE SOUND</span><a href="https://instagram.com" target="_blank" rel="noreferrer"><Instagram size={18}/></a></div></div><div className="footer-bottom"><span>© 2026 SONORA DIGITAL. ALL RIGHTS RESERVED.</span><span>INDEPENDENT BY NATURE.</span><button onClick={()=>go('home')}>BACK TO TOP ↑</button></div></footer>
+    {page === 'contact' && <main className="inner-page contact-page"><div className="page-heading"><div className="eyebrow"><span className="eyebrow-line"/> SONORALAB / CONTACT</div><h1>БУДЕМ<br/><em>НА СВЯЗИ.</em></h1><p>По вопросам сотрудничества и другим обращениям.</p></div><div className="contact-card"><div><span>GENERAL INQUIRIES</span><h2>EMAIL ДЛЯ СВЯЗИ СКОРО</h2><p>Почта будет активирована после подключения домена.</p></div><button className="round-link" onClick={()=>go('apply')}><ArrowUpRight/></button></div><button className="back-link" onClick={()=>go('home')}><ArrowLeft size={15}/> На главную</button></main>}
+
+    <footer className="footer"><div className="footer-main"><div><Brand onClick={()=>go('home')}/><p>Независимость звучит по-разному.<br/>Найди свой голос вместе с нами.</p></div><div className="footer-links"><span>НАВИГАЦИЯ</span><button onClick={()=>go('home')}>Главная</button><button onClick={()=>go('partners')}>Партнёры</button><button onClick={()=>go('apply')}>Артистам</button><button onClick={()=>go('contact')}>Контакты</button></div><div className="footer-links"><span>КАБИНЕТ</span><button onClick={()=>go('login')}>Вход для артистов</button><button onClick={()=>go('login')}>Администрация</button></div><div className="footer-social"><span>FOLLOW THE SOUND</span><a href="https://instagram.com" target="_blank" rel="noreferrer"><Instagram size={18}/></a></div></div><div className="footer-bottom"><span>© 2026 SonoraLab. ALL RIGHTS RESERVED.</span><span>INDEPENDENT BY NATURE.</span><button onClick={()=>go('home')}>BACK TO TOP ↑</button></div></footer>
   </div>;
 }
 
