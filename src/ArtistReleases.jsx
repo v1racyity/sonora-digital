@@ -187,7 +187,7 @@ export default function ArtistReleases({ user, profile }) {
     {loading ? <div className="release-empty">Загружаем релизы...</div> : rows.length===0 ? <div className="release-empty"><Disc3 size={28}/><b>ЗДЕСЬ ПОЯВЯТСЯ ТВОИ РЕЛИЗЫ</b><span>Отправь первый релиз через форму выше.</span></div> :
       <div className="release-submission-list">{rows.map(row=><article className="release-submission" key={row.id}>
         {covers[row.id]?.cover ? <img src={covers[row.id].cover} alt="Обложка релиза"/> : <div className="release-cover-placeholder"><Music2/></div>}
-        <div className="release-submission-info"><b>{row.track_title}</b><span>{row.release_type==='single'?'Сингл':row.release_type==='ep'?'EP':'Альбом'} · {row.genre} · {new Date(row.created_at).toLocaleDateString('ru-RU')}</span>{row.admin_comment && <p>Комментарий SONORA: {row.admin_comment}</p>}</div>
+        <div className="release-submission-info"><b>{row.track_title}</b><span>{row.release_type==='single'?'Сингл':row.release_type==='ep'?'EP':'Альбом'} · {row.genre} · {new Date(row.created_at).toLocaleDateString('ru-RU')}</span>{row.release_date && row.release_date > new Date().toISOString().slice(0,10) && <p className="artist-success">ПРЕДСТОЯЩИЙ РЕЛИЗ · {new Date(row.release_date+'T00:00:00').toLocaleDateString('ru-RU')}</p>}{row.admin_comment && <p>Комментарий SONORA: {row.admin_comment}</p>}</div>
         <div className="release-submission-side">
           {audioUrls[row.id] && <audio className="artist-demo-player" controls preload="none" src={audioUrls[row.id]} aria-label={'Демо '+row.track_title}/>}
           <span className={'release-status status-'+row.status}>{labels[row.status] || row.status}</span>
