@@ -19,7 +19,7 @@ function Brand({ onClick }) {
 }
 
 function App() {
-  const [page, setPage] = useState('home');
+  const [page, setPage] = useState(() => new URLSearchParams(window.location.search).get('page') || 'home');
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
   const [form, setForm] = useState(initialForm);
