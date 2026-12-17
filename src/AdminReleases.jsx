@@ -17,6 +17,7 @@ export default function AdminReleases() {
   const [assets, setAssets] = useState({});
   const [comments, setComments] = useState({});
   const [upcs, setUpcs] = useState({});
+  const [releaseDates, setReleaseDates] = useState({});
   const [expanded, setExpanded] = useState(null);
   const [catalogTab, setCatalogTab] = useState('all');
   const [catalogSearch, setCatalogSearch] = useState('');
@@ -45,6 +46,16 @@ export default function AdminReleases() {
     else await load();
     setBusy(false);
   };
+  const saveReleaseDate = async (row) => {
+    const date = releaseDates[row.id] ?? row.release_date ?? '';
+    setBusy(true); setError('');
+    const { error: updateError } = await supabase.from('release_submissions')
+      .update({ release_date: date || null, updated_at: new Date().toISOString() }).eq('id', row.id);
+    if (updateError) setError('Не удалось сохранить дату выхода: ' + updateError.message);
+    else await load();
+    setBusy(false);
+  };
+
   const markDelivered = async (row) => {
     const code = String(upcs[row.id] ?? row.upc ?? '').replace(/\s|-/g, '');
     if (!isValidGTIN(code)) {
@@ -99,6 +110,8 @@ export default function AdminReleases() {
             <div className="release-admin-notes"><small>КОММЕНТАРИЙ АРТИСТА</small><p>{row.notes || 'Нет комментария'}</p></div>
           </div>
           <div className="release-admin-audio">{assets[row.id]?.audio ? <audio controls preload="none" src={assets[row.id].audio}/> : <span>Аудиофайл недоступен</span>}</div>
+          <label className="release-admin-comment">ДАТА ВЫХОДА / ПРЕДСТОЯЩИЙ РЕЛИЗ<input type="date" value={releaseDates[row.id] ?? row.release_date ?? ''} onChange={e => setReleaseDates(old => ({...old, [row.id]:e.target.value}))}/></label>
+          <button className="admin-approve" disabled={busy} onClick={() => saveReleaseDate(row)}>Сохранить дату релиза</button>
           <label className="release-admin-comment">UPC / GTIN ПОСЛЕ ВЫХОДА РЕЛИЗА<input className="release-upc-input" inputMode="numeric" value={upcs[row.id] ?? row.upc ?? ''} onChange={e => setUpcs(old => ({...old, [row.id]:e.target.value}))} placeholder="12, 13 или 14 цифр"/><span>Проверяется длина и контрольная цифра. Это не проверка в базе GS1.</span></label>
           <label className="release-admin-comment">КОММЕНТАРИЙ АДМИНИСТРАЦИИ<textarea rows="3" value={comments[row.id] ?? row.admin_comment ?? ''} onChange={e => setComments(old => ({...old, [row.id]:e.target.value}))} placeholder="Например: исправить обложку или метаданные"/></label>
           <div className="admin-actions release-admin-actions">
