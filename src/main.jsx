@@ -8,6 +8,7 @@ import './liquid-glass.css';
 import './dashboard-redesign.css';
 import './dashboard-premium.css';
 import './artist-calendar.css';
+import './release-details.css';
 import './homepage-sections.css';
 
 createRoot(document.getElementById('root')).render(
