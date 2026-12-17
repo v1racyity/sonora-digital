@@ -196,7 +196,7 @@ export default function AdminPanel({ onHome }) {
     setSelected(null);
   };
 
-  if (!user) return <main className="inner-page admin-page sonora-admin-dashboard">
+  if (!user) return <main className="inner-page admin-page sonora-admin-login-page">
     <section className="admin-login sonora-admin-login">
       <div className="admin-symbol"><ShieldCheck size={27}/></div>
       <div className="eyebrow">SonoraLab / SECURE ADMIN</div>
@@ -213,7 +213,7 @@ export default function AdminPanel({ onHome }) {
   </main>;
 
   const pending = rows.filter(r => !r.status || r.status === 'pending').length;
-  return <main className="inner-page admin-page">
+  return <main className="inner-page admin-page sonora-admin-dashboard"><div className="admin-dashboard-shell">
     <header className="admin-heading sonora-admin-topbar">
       <div><div className="eyebrow">SonoraLab / CONTROL ROOM</div><h1>ЗАЯВКИ <em>АРТИСТОВ.</em></h1><p>Закрытая панель управления лейблом</p></div>
       <button className="admin-logout" onClick={logout}><LogOut size={15}/> Выйти</button>
