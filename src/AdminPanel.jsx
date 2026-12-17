@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
 import AdminReleases from './AdminReleases.jsx';
+import AdminPlaylists from './AdminPlaylists.jsx';
 import AdminExperience from './AdminExperience.jsx';
 import AdminSupport from './AdminSupport.jsx';
 import { AdminVerification } from './VerificationCenter.jsx';
@@ -227,6 +228,7 @@ export default function AdminPanel({ onHome }) {
     <div className="admin-section-tabs">
       <button className={activeSection === "applications" ? "active" : ""} onClick={() => { setActiveSection("applications"); setSelected(null); }}>Заявки артистов</button>
       <button className={activeSection === "releases" ? "active" : ""} onClick={() => { setActiveSection("releases"); setSelected(null); }}>Приём релизов</button>
+      <button className={activeSection === "playlists" ? "active" : ""} onClick={() => { setActiveSection("playlists"); setSelected(null); }}>Плейлисты</button>
       <button className={activeSection === "verification" ? "active" : ""} onClick={() => { setActiveSection("verification"); setSelected(null); loadArtistProfiles(); }}>Верификация</button>
       <button className={activeSection === "experience" ? "active" : ""} onClick={() => { setActiveSection("experience"); setSelected(null); }}>Тексты и уведомления</button>
       <button className={activeSection === "support" ? "active" : ""} onClick={() => { setActiveSection("support"); setSelected(null); }}>Поддержка</button>\n      <button className={activeSection === "bans" ? "active" : ""} onClick={() => { setActiveSection("bans"); setSelected(null); loadBanData(); }}><Ban size={14}/> Баны</button>
@@ -268,7 +270,7 @@ export default function AdminPanel({ onHome }) {
           {row.status === "approved" && <div className="admin-create-artist"><h3>СОЗДАТЬ КАБИНЕТ АРТИСТА</h3><p>Создай пароль и передай его артисту вместе с email: <b>{row.email}</b></p><label>Временный пароль<input type="password" minLength={8} autoComplete="new-password" value={createPassword} onChange={e=>setCreatePassword(e.target.value)} placeholder="Не менее 8 символов"/></label><button className="button button-dark" disabled={createBusy} onClick={()=>createArtist(row)}>{createBusy ? "Создаём..." : "Создать аккаунт"} <Check size={15}/></button>{createMessage && <p className="artist-success">{createMessage}</p>}</div>}
         </div>}
       </article>)}</div>}
-    </> : activeSection === "releases" ? <AdminReleases /> : <>
+    </> : activeSection === "releases" ? <AdminReleases /> : activeSection === "playlists" ? <AdminPlaylists /> : <>
       <AdminVerification />
       <div className="admin-list-head">
         <h2>SONORA VERIFIED</h2>
