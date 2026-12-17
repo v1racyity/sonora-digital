@@ -34,3 +34,8 @@ Authentication and application storage are not connected yet. Connect a separate
 ## Brand and partner page
 
 The public website uses the SonoraLab brand and includes a Partners page. Only confirmed distribution and industry partners should be listed there; pending discussions must not be presented as active partnerships.
+
+
+## Brand and partner page
+
+The public website uses the SonoraLab brand and includes a Partners page. Only confirmed distribution and industry partners should be listed there; pending discussions must not be presented as active partnerships.
