@@ -145,7 +145,7 @@ export default function ArtistReleases({ user, profile }) {
       if (insertError) throw new Error('Файлы загружены, но карточка релиза не сохранилась: ' + insertError.message);
 
       setForm(initial); setCover(null); setAudio(null); setShowForm(false);
-      setNotice('Релиз отправлен команде SONORALAB на рассмотрение.');
+      setNotice('Релиз отправлен команде SonoraLab на рассмотрение.');
       await load();
     } catch (err) {
       const paths = [coverPath,audioPath].filter(Boolean);
@@ -164,7 +164,7 @@ export default function ArtistReleases({ user, profile }) {
     {notice && <p className="artist-success">{notice}</p>}
     {error && <p className="admin-error" role="alert">{error}</p>}
     {showForm && <form className="release-submit-form" onSubmit={submit}>
-      <div className="release-form-top"><div><span>NEW RELEASE</span><h3>НОВЫЙ РЕЛИЗ</h3></div><span>SONORALAB</span></div>
+      <div className="release-form-top"><div><span>NEW RELEASE</span><h3>НОВЫЙ РЕЛИЗ</h3></div><span>SonoraLab</span></div>
       <div className="release-form-grid">
         <label>Название трека *<input required value={form.track_title} onChange={e=>update('track_title',e.target.value)} placeholder="Название релиза"/></label>
         <label>Версия / Remix<input value={form.version} onChange={e=>update('version',e.target.value)} placeholder="Radio Edit, Remix..."/></label>
