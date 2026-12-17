@@ -5,6 +5,7 @@ import './style.css';
 import './responsive.css';
 import './brand.css';
 import './liquid-glass.css';
+import './dashboard-redesign.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
