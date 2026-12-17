@@ -292,23 +292,28 @@ function App() {
       <div className="page-heading">
         <div className="eyebrow"><span className="eyebrow-line"/> SonoraLab / PARTNERS</div>
         <h1>СИЛЬНЫЙ ЗВУК.<br/><em>НАДЁЖНЫЕ СВЯЗИ.</em></h1>
-        <p>Мы развиваем партнёрскую сеть, чтобы помогать музыке наших артистов находить слушателей на цифровых площадках и за их пределами.</p>
+        <p>Мы сотрудничаем с музыкальными дистрибьюторами, которые помогают нашим артистам выпускать музыку и находить свою аудиторию.</p>
       </div>
       <section className="partners-intro">
-        <span className="partners-kicker">OUR PARTNER NETWORK</span>
-        <h2>ПАРТНЁРСТВО, КОТОРОЕ<br/><em>РАСШИРЯЕТ ВОЗМОЖНОСТИ.</em></h2>
-        <p>SonoraLab открыт к сотрудничеству с цифровыми дистрибьюторами, музыкальными сервисами и компаниями, которые помогают независимым артистам развиваться.</p>
+        <span className="partners-kicker">OUR DISTRIBUTION PARTNERS</span>
+        <h2>ВМЕСТЕ <em>РАЗВИВАЕМ</em><br/>НЕЗАВИСИМУЮ МУЗЫКУ.</h2>
+        <p>Знакомьтесь с компаниями, с которыми SonoraLab сотрудничает в сфере цифровой музыкальной дистрибуции.</p>
       </section>
       <div className="partners-status">
         <div className="partners-status-mark"><Globe2 size={23}/></div>
-        <div><span>ТЕКУЩИЙ СТАТУС</span><h3>ПАРТНЁРСКАЯ СЕТЬ ФОРМИРУЕТСЯ</h3><p>Мы ведём переговоры и рассматриваем возможности сотрудничества. Информация о компаниях появится здесь после официального подтверждения партнёрства.</p></div>
+        <div><span>ПАРТНЁРСКАЯ СЕТЬ SONORALAB</span><h3>НАШИ ДИСТРИБУЦИОННЫЕ ПАРТНЁРЫ</h3><p>Партнёры помогают организовывать цифровой выпуск музыки артистов SonoraLab на стриминговых площадках.</p></div>
       </div>
-      <div className="partners-grid">
-        <article><span>01 / DISTRIBUTION</span><h3>ЦИФРОВАЯ ДИСТРИБУЦИЯ</h3><p>Доставка релизов артистов на музыкальные стриминговые платформы и в цифровые магазины.</p></article>
-        <article><span>02 / INDUSTRY</span><h3>ИНДУСТРИАЛЬНЫЕ СВЯЗИ</h3><p>Сотрудничество с профессионалами музыкальной индустрии и профильными сервисами.</p></article>
-        <article><span>03 / DEVELOPMENT</span><h3>РАЗВИТИЕ АРТИСТОВ</h3><p>Поиск возможностей для продвижения, расширения аудитории и новых творческих проектов.</p></article>
+      <div className="partners-list">
+        <article className="partner-card">
+          <div className="partner-card-index">01 / DIGITAL DISTRIBUTION</div>
+          <div className="partner-card-main"><div className="partner-brand freshtunes-brand">Fresh<span>Tunes</span></div><p>Сервис цифровой музыкальной дистрибуции для независимых артистов и лейблов.</p><a href="https://freshtunes.com/" target="_blank" rel="noreferrer">Официальный сайт <ArrowUpRight size={16}/></a></div>
+        </article>
+        <article className="partner-card">
+          <div className="partner-card-index">02 / DIGITAL DISTRIBUTION</div>
+          <div className="partner-card-main"><div className="partner-brand reboot-brand">РЕБУТ</div><p>Независимый сервис музыкальной дистрибуции для артистов.</p><a href="https://rebootdistribution.ru/" target="_blank" rel="noreferrer">Официальный сайт <ArrowUpRight size={16}/></a></div>
+        </article>
       </div>
-      <div className="partners-cta"><div><span>LET'S WORK TOGETHER</span><h2>ОТКРЫТЫ К ДИАЛОГУ.</h2><p>Представляете дистрибьютора или музыкальный сервис? Свяжитесь с нами, чтобы обсудить сотрудничество.</p></div><button className="button button-dark" onClick={()=>go('contact')}>Связаться с нами <ArrowUpRight size={17}/></button></div>
+      <div className="partners-cta"><div><span>LET'S WORK TOGETHER</span><h2>ОТКРЫТЫ К ДИАЛОГУ.</h2><p>Представляете музыкальный сервис или дистрибьютора? Свяжитесь с нами, чтобы обсудить сотрудничество.</p></div><button className="button button-dark" onClick={()=>go('contact')}>Связаться с нами <ArrowUpRight size={17}/></button></div>
       <button className="back-link" onClick={() => go('home')}><ArrowLeft size={15}/> На главную</button>
     </main>}
 
