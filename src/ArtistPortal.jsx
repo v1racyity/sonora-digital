@@ -32,7 +32,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
       return;
     }
     if (!data) {
-      setError('Профиль не найден. Обратись в SONORALAB.');
+      setError('Профиль не найден. Обратись в SonoraLab.');
       return;
     }
     setProfile({ ...emptyProfile, ...data });
@@ -141,7 +141,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
     return <main className="inner-page artist-dashboard">
       <div className="artist-dashboard-head">
         <div>
-          <div className="eyebrow"><span className="eyebrow-line"/> SONORALAB / ARTIST PORTAL</div>
+          <div className="eyebrow"><span className="eyebrow-line"/> SonoraLab / ARTIST PORTAL</div>
           <h1>ТВОЙ <em>КАБИНЕТ.</em></h1>
           <p>{user.email}</p>
         </div>
@@ -149,7 +149,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
       </div>
       <div className="artist-welcome">
         <div className="artist-avatar">{profile.avatar_url ? <img src={profile.avatar_url} alt="Аватар артиста"/> : <UserRound size={27}/>}</div>
-        <div><span>WELCOME TO SONORA</span><h2 className="artist-welcome-name">{profile.artist_name || 'АРТИСТ SONORA'}{profile.is_verified && <span className="sonora-verified" title="Официально подтверждённый артист SONORALAB"><BadgeCheck size={18}/> VERIFIED</span>}</h2><p>Твой профиль в SONORALAB</p></div>
+        <div><span>WELCOME TO SONORA</span><h2 className="artist-welcome-name">{profile.artist_name || 'АРТИСТ SONORA'}{profile.is_verified && <span className="sonora-verified" title="Официально подтверждённый артист SonoraLab"><BadgeCheck size={18}/> VERIFIED</span>}</h2><p>Твой профиль в SonoraLab</p></div>
       </div>
       {message && <p className="artist-success"><Check size={16}/>{message}</p>}
       {error && <p className="admin-error" role="alert">{error}</p>}
@@ -196,14 +196,14 @@ export default function ArtistPortal({ onHome, onAdmin }) {
           </div>}
           {activeTab === 'sonoraid' && <section className="sonora-id-panel">
             <div className="artist-section-title"><h2>SONORA ID</h2><span>OFFICIAL ARTIST PASS</span></div>
-            <p className="sonora-id-intro">Твоя цифровая идентификация в SONORALAB. Данные карточки обновляются вместе с профилем артиста.</p>
+            <p className="sonora-id-intro">Твоя цифровая идентификация в SonoraLab. Данные карточки обновляются вместе с профилем артиста.</p>
             <article className="sonora-id-card">
-              <div className="sonora-id-card-top"><span>SONORALAB</span><span>ARTIST IDENTITY</span></div>
+              <div className="sonora-id-card-top"><span>SonoraLab</span><span>ARTIST IDENTITY</span></div>
               <div className="sonora-id-card-main">
                 <div className="sonora-id-avatar">{profile.avatar_url ? <img src={profile.avatar_url} alt="Аватар артиста"/> : <UserRound size={34}/>}</div>
                 <div className="sonora-id-identity"><span>OFFICIAL ARTIST</span><h3>{profile.artist_name || 'ARTIST NAME'}</h3>{profile.is_verified ? <b className="sonora-id-verified"><BadgeCheck size={14}/> VERIFIED ARTIST</b> : <b className="sonora-id-member">SONORA MEMBER</b>}</div>
               </div>
-              <div className="sonora-id-meta"><div><span>COUNTRY</span><b>{profile.country || 'NOT SET'}</b></div><div><span>GENRE</span><b>{profile.genre || 'NOT SET'}</b></div><div><span>LABEL</span><b>SONORALAB</b></div></div>
+              <div className="sonora-id-meta"><div><span>COUNTRY</span><b>{profile.country || 'NOT SET'}</b></div><div><span>GENRE</span><b>{profile.genre || 'NOT SET'}</b></div><div><span>LABEL</span><b>SonoraLab</b></div></div>
               <div className="sonora-id-card-bottom"><span>YOUR SOUND. YOUR STORY.</span><span>SD / ARTIST</span></div>
             </article>
             <button className="button button-dark submit-button" onClick={() => setActiveTab('profile')}>Редактировать данные профиля <ArrowUpRight size={16}/></button>
@@ -220,9 +220,9 @@ export default function ArtistPortal({ onHome, onAdmin }) {
   return <main className="inner-page login-page">
     <div className="login-card">
       <div className="login-symbol"><AudioLines size={28}/></div>
-      <div className="eyebrow"><span className="eyebrow-line"/> SONORALAB / ARTIST PORTAL</div>
+      <div className="eyebrow"><span className="eyebrow-line"/> SonoraLab / ARTIST PORTAL</div>
       <h1>С ВОЗВРАЩЕНИЕМ.</h1>
-      <p>Вход доступен только артистам с одобренной заявкой SONORALAB.</p>
+      <p>Вход доступен только артистам с одобренной заявкой SonoraLab.</p>
       <form onSubmit={submit}>
         <label>Email<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Почта из одобренной заявки"/></label>
         <label>Пароль<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Твой пароль"/></label>
