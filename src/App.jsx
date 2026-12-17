@@ -61,7 +61,7 @@ function App() {
   if (smartSlug) return <PublicSmartLink slug={smartSlug}/>;
 
   return <div className="app-shell">
-    <div className="announcement"><span className="announcement-dot"/> ПРИЁМ ЗАЯВОК · С 04.12.2026 <span className="announcement-line"/></div>
+    <div className="announcement"><span className="announcement-dot"/> ОТКРЫТ ПРИЁМ ЗАЯВОК <span className="announcement-line"/></div>
     <header className="header">
       <div className="header-inner">
         <Brand onClick={() => go('home')} />
@@ -99,7 +99,7 @@ function App() {
           <div className="art-grain"/>
           <div className="art-top"><span>SD / 001</span><span>SONORA RECORDS</span></div>
           <div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/>
-          <div className="art-disc"><div className="disc-center"><AudioLines size={38}/><small>SONORA<br/>DIGITAL</small></div></div>
+          <div className="art-disc"><div className="disc-center"><AudioLines size={38}/><small>SONORA<br/>LAB</small></div></div>
           <div className="art-vertical">SOUND IS A LANGUAGE</div>
           <div className="art-bottom"><span>INDEPENDENT<br/>BY NATURE</span><span>2026 — ∞</span></div>
         </div>
@@ -119,7 +119,7 @@ function App() {
           <article className="year-recap-stat"><span>2026</span><strong>01</strong><small>ГЛАВА ИСТОРИИ ЛЕЙБЛА</small></article>
           <article className="year-recap-stat"><span>ДАЛЬШЕ — БОЛЬШЕ</span><strong>∞</strong><small>МУЗЫКА, ИДЕИ И НОВЫЕ ИМЕНА</small></article>
         </div>
-        <div className="year-recap-bottom"><span>THANK YOU FOR BEING PART OF THE STORY.</span><span>SonoraLab · NEW YEAR 2027 ✦</span></div>
+        <div className="year-recap-bottom"><span>THANK YOU FOR BEING PART OF THE STORY.</span><span>SonoraLab · THE FIRST CHAPTER ✦</span></div>
       </section>
 
       <section className="sonora-awards section-pad" id="awards">
@@ -260,7 +260,7 @@ function App() {
       <section className="apply-banner section-pad">
         <div className="section-kicker">02 / ДЛЯ АРТИСТОВ</div>
         <div className="apply-banner-content"><div><h2>ТВОЯ МУЗЫКА<br/>НАЧИНАЕТСЯ <em>ЗДЕСЬ.</em></h2><p>Расскажи нам о себе. Возможно, это начало чего-то большого.</p></div><button className="button button-dark" onClick={() => go('apply')}>Отправить заявку <ArrowUpRight size={17}/></button></div>
-        <div className="apply-foot"><span>APPLICATIONS · 04.12.2026</span><span>SonoraLab © 2026</span></div>
+        <div className="apply-foot"><span>APPLICATIONS · OPEN</span><span>SonoraLab © 2026</span></div>
       </section>
     </main>}
 
