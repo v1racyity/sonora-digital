@@ -60,9 +60,7 @@ function App() {
 
   if (smartSlug) return <PublicSmartLink slug={smartSlug}/>;
 
-  return <div className="app-shell new-year-mode">
-    <div className="new-year-ribbon"><span>✦</span><b>SonoraLab</b><strong>NEW YEAR 2027</strong><span>✦</span><small>НОВАЯ ЭРА НАЧИНАЕТСЯ</small></div>
-    <div className="new-year-snow" aria-hidden="true"/>
+  return <div className="app-shell">
     <div className="announcement"><span className="announcement-dot"/> ПРИЁМ ЗАЯВОК · С 04.12.2026 <span className="announcement-line"/></div>
     <header className="header">
       <div className="header-inner">
@@ -268,15 +266,16 @@ function App() {
 
     {page === 'apply' && <main className="inner-page">
       <div className="page-heading"><div className="eyebrow"><span className="eyebrow-line"/> SonoraLab / ARTIST APPLICATION</div><h1>ДАВАЙ<br/><em>ЗНАКОМИТЬСЯ.</em></h1><p>Заполни небольшую анкету — мы внимательно изучим твою музыку и свяжемся с тобой.</p></div>
-      <div className="form-layout"><aside className="form-aside"><span className="aside-number">01 — 04</span><h3>ТВОЙ СЛЕДУЮЩИЙ<br/>ШАГ В МУЗЫКЕ.</h3><p>Мы рассматриваем каждую заявку индивидуально. Пожалуйста, укажи актуальные ссылки на свои работы.</p><div className="form-aside-note"><LockKeyhole size={16}/> Твои данные используются только для рассмотрения заявки.</div></aside>
+      <div className="form-layout"><aside className="form-aside"><span className="aside-number">SONORALAB / ARTIST INTAKE</span><h3>ТВОЯ МУЗЫКА<br/>МОЖЕТ ЗВУЧАТЬ<br/>ШИРЕ.</h3><p>Мы ищем артистов с собственным звучанием, ясным творческим направлением и желанием развиваться. Расскажи нам, над чем ты работаешь.</p><div className="application-checklist"><span>01 <b>Твой артистический профиль</b></span><span>02 <b>Ссылки на музыку</b></span><span>03 <b>Твои планы и цели</b></span></div><div className="form-aside-note"><LockKeyhole size={16}/> Твои данные используются только для рассмотрения заявки.</div></aside>
       {sent ? <div className="success-panel"><div className="success-icon"><Check size={30}/></div><span className="eyebrow">APPLICATION RECEIVED</span><h2>СПАСИБО<br/><em>ЗА ДОВЕРИЕ.</em></h2><p>Твоя заявка успешно отправлена и сохранена. Команда SonoraLab рассмотрит её и свяжется с тобой по указанной почте.</p><button className="button button-dark" onClick={() => go('home')}>На главную <ArrowRight size={17}/></button></div> :
       <form className="application-form" onSubmit={submit}>
-        <div className="form-title"><span>ЗАЯВКА АРТИСТА</span><span>01 / 04</span></div>
-        <label>Сценическое имя<input required value={form.artist} onChange={e=>update('artist',e.target.value)} placeholder="Как тебя знают слушатели"/></label>
+        <div className="form-title"><span>ЗАЯВКА В SONORALAB</span><span>ОБЫЧНО 3–5 МИНУТ</span></div>
+        <p className="application-intro">Расскажи о своём проекте и покажи музыку. Чем полнее анкета, тем точнее мы сможем оценить потенциал сотрудничества.</p>
+        <label>Сценическое имя<input required value={form.artist} onChange={e=>update('artist',e.target.value)} placeholder="Например, draxity"/></label>
         <div className="form-row"><label>Email для связи<input required type="email" value={form.email} onChange={e=>update('email',e.target.value)} placeholder="you@email.com"/></label><label>Страна<input value={form.country} onChange={e=>update('country',e.target.value)} placeholder="Например, Россия"/></label></div>
         <label>Основной жанр<select required value={form.genre} onChange={e=>update('genre',e.target.value)}><option value="">Выбери направление</option><option>Pop</option><option>Hip-Hop / Rap</option><option>Electronic</option><option>Indie / Alternative</option><option>Rock</option><option>R&B / Soul</option><option>Другое</option></select></label>
-        <label>Ссылки на музыку<input required value={form.links} onChange={e=>update('links',e.target.value)} placeholder="Spotify, YouTube, SoundCloud и др."/></label>
-        <label>Расскажи о себе<textarea required rows="4" value={form.about} onChange={e=>update('about',e.target.value)} placeholder="Твоя история, планы и то, что важно знать о тебе..."/></label>
+        <label>Ссылки на музыку<input required value={form.links} onChange={e=>update('links',e.target.value)} placeholder="Ссылки на 1–3 лучших трека или релиза"/></label>
+        <label>Расскажи о себе<textarea required rows="4" value={form.about} onChange={e=>update('about',e.target.value)} placeholder="Как давно ты выпускаешь музыку? Какой у тебя стиль? Чего хочешь достичь вместе с лейблом?"/></label>
         <label className="consent"><input required type="checkbox"/> <span>Я согласен(на) на обработку данных для рассмотрения заявки.</span></label>
         <button className="button button-dark submit-button" type="submit" disabled={submitting}>{submitting ? "Отправляем..." : "Отправить заявку"} <ArrowUpRight size={17}/></button>
         {submitError && <p className="form-disclaimer" role="alert">{submitError}</p>}
