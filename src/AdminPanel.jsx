@@ -18,6 +18,7 @@ export default function AdminPanel({ onHome }) {
   const [loading, setLoading] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [createPassword, setCreatePassword] = useState('');
   const [createBusy, setCreateBusy] = useState(false);
   const [createMessage, setCreateMessage] = useState('');
   const [activeSection, setActiveSection] = useState('applications');
@@ -162,6 +163,10 @@ export default function AdminPanel({ onHome }) {
 
 
   const createArtist = async (application) => {
+    if (!createPassword || createPassword.length < 8) {
+      setError('Пароль должен содержать не менее 8 символов.');
+      return;
+    }
     setCreateBusy(true);
     setError('');
     setCreateMessage('');
@@ -173,7 +178,7 @@ export default function AdminPanel({ onHome }) {
       return;
     }
     const { data, error: createError } = await supabase.functions.invoke('create-artist', {
-      body: { application_id: application.id, redirect_to: window.location.origin + '/?page=login' },
+      body: { application_id: application.id, password: createPassword },
       headers: { Authorization: `Bearer ${accessToken}` }
     });
     if (createError || data?.error) {
@@ -186,15 +191,16 @@ export default function AdminPanel({ onHome }) {
           serverMessage = null;
         }
       }
-      setError(serverMessage || createError?.message || 'Не удалось создать профиль артиста.');
+      setError(serverMessage || createError?.message || 'Не удалось создать аккаунт артиста.');
     } else {
-      setCreateMessage(`Профиль создан. Ссылка для входа отправлена на ${application.email}.`);
+      setCreateMessage(`Аккаунт готов: ${application.email}. Передай артисту этот email и заданный пароль.`);
+      setCreatePassword('');
       await Promise.all([loadApplications(), loadMetrics()]);
     }
     setCreateBusy(false);
   };
 
-    const changeStatus = async (id, status) => {
+  const changeStatus = async (id, status) => {
     setBusy(true);
     setError('');
     const { error: updateError } = await supabase.from('artist_applications').update({ status }).eq('id', id);
@@ -292,7 +298,7 @@ export default function AdminPanel({ onHome }) {
         <button className="admin-application-main" onClick={()=>setSelected(selected?.id===row.id?null:row)}><span className="admin-artist">{row.artist_name || "Без имени"}</span><span className="admin-email">{row.email}</span><span className={"admin-status "+(row.status||"pending")}>{statusLabel(row.status)}</span></button>
         {selected?.id===row.id && <div className="admin-detail"><div><small>СТРАНА</small><p>{row.country || "Не указана"}</p></div><div><small>ЖАНР</small><p>{row.genre || "Не указан"}</p></div><div><small>ССЫЛКИ НА МУЗЫКУ</small><p className="admin-wrap">{row.music_links || "Не указаны"}</p></div><div><small>ОБ АРТИСТЕ</small><p className="admin-wrap">{row.about || "Нет описания"}</p></div>
           <div className="admin-actions"><button className="admin-approve" disabled={busy} onClick={()=>changeStatus(row.id,"approved")}><Check size={15}/> Принять</button><button className="admin-reject" disabled={busy} onClick={()=>changeStatus(row.id,"rejected")}><X size={15}/> Отклонить</button></div>
-          {row.status === "approved" && <div className="admin-create-artist"><h3>КАБИНЕТ АРТИСТА</h3><p>После одобрения профиль создаётся автоматически, а ссылка для входа отправляется на <b>{row.email}</b>.</p><button className="button button-dark" disabled={createBusy} onClick={()=>createArtist(row)}>{createBusy ? "Создаём профиль..." : "Повторить создание / отправить ссылку"} <Check size={15}/></button>{createMessage && <p className="artist-success">{createMessage}</p>}</div>}
+          {row.status === "approved" && <div className="admin-create-artist"><h3>СОЗДАТЬ КАБИНЕТ АРТИСТА</h3><p>Задай пароль и передай его артисту вместе с email: <b>{row.email}</b>.</p><label>Пароль артиста<input type="password" minLength={8} autoComplete="new-password" value={createPassword} onChange={e=>setCreatePassword(e.target.value)} placeholder="Не менее 8 символов"/></label><button className="button button-dark" disabled={createBusy || createPassword.length < 8} onClick={()=>createArtist(row)}>{createBusy ? "Создаём аккаунт..." : "Создать аккаунт / обновить пароль"} <Check size={15}/></button>{createMessage && <p className="artist-success">{createMessage}</p>}</div>}
         </div>}
       </article>)}</div>}
     </> : activeSection === "releases" ? <AdminReleases /> : activeSection === "playlists" ? <AdminPlaylists /> : <>
