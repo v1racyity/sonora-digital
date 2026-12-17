@@ -60,7 +60,7 @@ export function ArtistVerification({ user, profile, onRefreshProfile }) {
           ? 'Не выполнены требования для подачи заявки. Проверь профиль и наличие доставленного релиза.'
           : 'Не удалось отправить заявку: ' + insertError.message);
     } else {
-      setNotice('Заявка отправлена. Администрация SONORA DIGITAL рассмотрит её.');
+      setNotice('Заявка отправлена. Администрация SONORALAB рассмотрит её.');
       await load();
     }
     setSending(false);
@@ -71,7 +71,7 @@ export function ArtistVerification({ user, profile, onRefreshProfile }) {
       <div><span className="workspace-kicker">SONORA VERIFIED</span><h2>ПОЛУЧИТЬ ВЕРИФИКАЦИЮ</h2></div>
       <button className="community-icon-button" onClick={() => { load(); onRefreshProfile?.(); }} disabled={loading} aria-label="Обновить"><RefreshCw size={15}/></button>
     </div>
-    <p className="verification-description">Выполни требования и отправь заявку. Финальное решение всегда принимает администрация SONORA DIGITAL.</p>
+    <p className="verification-description">Выполни требования и отправь заявку. Финальное решение всегда принимает администрация SONORALAB.</p>
     {error && <p className="admin-error" role="alert">{error}</p>}
     {notice && <p className="artist-success"><CheckCircle2 size={16}/>{notice}</p>}
     {profile?.is_verified ? <div className="verification-state verification-approved"><BadgeCheck size={25}/><div><b>Твой профиль подтверждён</b><span>У тебя уже есть официальная отметка SONORA VERIFIED.</span></div></div> : null}
