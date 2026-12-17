@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{font-family:'Inter',sans-serif;color:#17252a;background:#fff;--sonora-ink:#17252a;--sonora-muted:#68777b;--sonora-teal:#16b8b0;--sonora-teal-dark:#079b96;--sonora-soft:#e9fbf9;--sonora-line:#dce9e8;--sonora-white:#fff}
+body,.app-shell,main{background:#fff;color:var(--sonora-ink)}
+.brand-mark{color:var(--sonora-teal-dark);border-color:#a7deda;background:#f0fffd}.brand-word{font-family:'Manrope',sans-serif;color:var(--sonora-ink)}.brand-word span{color:var(--sonora-teal-dark)}
+.announcement{background:#f1fbfa;color:#3d6868;border-bottom:1px solid #d9efed}.announcement-dot{background:var(--sonora-teal);box-shadow:0 0 0 4px #d8f6f3}
+.header{background:rgba(255,255,255,.96);border-bottom:1px solid var(--sonora-line);box-shadow:0 4px 20px rgba(16,74,72,.035)}
+.nav-link,.login-link{color:#617174}.nav-link.active,.nav-link:hover,.login-link:hover{color:var(--sonora-teal-dark)}
+.header-cta,.button-dark{background:var(--sonora-teal);color:#062f2e;border:1px solid var(--sonora-teal);font-weight:700}.header-cta:hover,.button-dark:hover{background:var(--sonora-teal-dark);color:#fff}
+.hero h1,.page-heading h1,.intro-content h2,.apply-banner h2,.form-aside h3,.statement>p{font-family:'Manrope',sans-serif}
+.hero h1 em,.page-heading h1 em,.intro-content h2 span,.apply-banner h2 em,.success-panel h2 em,.partner-content h2 em,.news-heading h2 em,.faq-heading h2 em{color:var(--sonora-teal-dark)}
+.eyebrow,.section-kicker,.aside-number,.form-title{color:var(--sonora-teal-dark)}.eyebrow-line,.announcement-line{background:var(--sonora-teal)}
+.hero-art{background:radial-gradient(circle at 50% 40%,#d8f8f5,#a6e9e3 55%,#4fc8bf);color:#0c5552;box-shadow:0 24px 70px rgba(12,150,143,.12)}
+.art-top,.art-bottom,.art-vertical{color:#236e69}.art-orbit{border-color:rgba(9,113,108,.22)}.art-disc{background:repeating-radial-gradient(circle at center,#123f40 0px,#123f40 2px,#1d6663 3px,#164e4c 5px);box-shadow:0 25px 65px rgba(9,74,72,.2)}.disc-center{background:#eafffd;color:#087d78}
+.ticker{background:#effaf9;border-top:1px solid #e1f1ef;border-bottom:1px solid #e1f1ef}.ticker-track{color:#3d6868}.ticker-track i{color:var(--sonora-teal-dark)}
+.intro-section,.partner-section,.news-section,.faq-section,.apply-banner,.inner-page{background:#fff}
+.principles{border-color:var(--sonora-line)}.principles article>svg{color:var(--sonora-teal-dark)}
+.statement{background:#102f31;color:#f4fffe}.statement>p em,.statement-bottom svg{color:#52d5cc}.statement-top,.statement-bottom{color:#b9d9d6}
+.round-link{border-color:#a8d7d3;color:var(--sonora-teal-dark)}.round-link:hover{background:var(--sonora-teal);color:#073c39}
+.form-aside,.application-form{border-color:var(--sonora-line)}.application-form input,.application-form textarea,.application-form select,.login-card input{border-color:#cbdedd;color:var(--sonora-ink)}
+.application-form input:focus,.application-form textarea:focus,.application-form select:focus,.login-card input:focus{border-color:var(--sonora-teal-dark)}
+.application-form input::placeholder,.application-form textarea::placeholder{color:#9aa9aa}.form-aside-note svg{color:var(--sonora-teal-dark)}
+.footer{background:#f0f8f7}.footer-links>span,.footer-social>span{color:var(--sonora-teal-dark)}
+.application-intro{font-size:12px;line-height:1.8;color:var(--sonora-muted);margin:-12px 0 28px;max-width:560px}
+.application-checklist{display:grid;gap:13px;margin-top:32px;padding:18px;background:#f2fbfa;border:1px solid #dcefed}
+.application-checklist span{display:flex;gap:12px;align-items:center;color:var(--sonora-teal-dark);font-size:10px;font-weight:800;letter-spacing:.5px}
+.application-checklist b{color:#385355;font-weight:600;letter-spacing:0}.application-form .consent input{accent-color:var(--sonora-teal-dark)}.submit-button{min-width:220px}
+@media(max-width:900px){.nav{background:#fff;border:1px solid var(--sonora-line);box-shadow:0 18px 36px rgba(16,74,72,.12)}.nav-link{color:#506568}.header-actions{background:#fff}}
+@media(max-width:600px){.hero h1,.page-heading h1{letter-spacing:-2px}.application-checklist{margin-top:22px}}
