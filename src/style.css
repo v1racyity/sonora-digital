@@ -2,7 +2,7 @@
 @media(max-width:850px){.header-inner{padding:0 22px}.nav{gap:18px}.header-actions{gap:13px}.hero{padding:50px 24px;gap:20px;min-height:560px}.hero h1{font-size:clamp(52px,8vw,72px)}.hero-art{min-height:410px}.art-disc{width:220px;height:220px}.art-orbit{width:360px;height:360px}.orbit-two{width:290px;height:290px}.hero-index{left:25px}.section-pad{padding-left:24px;padding-right:24px}.intro-section{padding-top:85px;padding-bottom:85px}.intro-content{gap:25px}.intro-aside{max-width:280px}.form-layout{gap:40px}.footer{padding-left:24px;padding-right:24px}.statement{padding-left:24px;padding-right:24px}}
 @media(max-width:650px){.announcement{font-size:8px;letter-spacing:1px}.header{height:70px}.brand-word{font-size:12px}.nav{display:none;position:absolute;top:70px;left:0;right:0;background:#f7f6f2;padding:18px 24px 25px;border-bottom:1px solid #e4ded6;flex-direction:column;align-items:flex-start;gap:7px}.nav.nav-open{display:flex}.nav-link{padding:10px 0}.header-actions{margin-left:auto;margin-right:17px}.login-link{font-size:10px}.header-cta{padding:11px 12px;font-size:9px;gap:5px}.mobile-menu{display:block;padding:5px;color:#292421}.hero{display:flex;flex-direction:column;padding:48px 22px 55px;gap:35px}.hero-copy{padding:0}.hero h1{font-size:clamp(54px,13vw,76px);letter-spacing:-3px;margin:30px 0 20px}.hero-text{font-size:12px;max-width:360px}.hero-buttons{gap:17px;flex-wrap:wrap}.button{padding:15px 16px;font-size:10px;gap:12px}.hero-note{margin-top:35px}.hero-art{min-height:380px}.art-disc{width:215px;height:215px}.art-orbit{width:340px;height:340px}.orbit-two{width:275px;height:275px}.hero-index{display:none}.ticker-track{justify-content:flex-start;gap:23px;font-size:8px}.section-pad{padding-left:22px;padding-right:22px}.intro-section{padding-top:75px;padding-bottom:75px}.intro-content{display:block;margin-top:28px}.intro-content h2,.apply-banner h2{font-size:clamp(34px,9vw,52px);letter-spacing:-1.7px}.intro-aside{margin-top:27px;max-width:100%}.intro-aside p{font-size:11px}.principles{grid-template-columns:1fr;gap:28px;margin-top:50px}.principles article{padding-top:0}.principles h3{margin:13px 0 7px}.principles p{max-width:100%}.statement{padding:27px 22px}.statement>p{font-size:clamp(52px,13vw,82px);letter-spacing:-3px;margin:72px 0 65px}.statement-top,.statement-bottom{font-size:7px}.apply-banner{padding-top:75px}.apply-banner-content{display:block;margin-top:28px}.apply-banner-content p{font-size:11px;line-height:1.7}.apply-banner-content .button{margin-top:25px}.apply-foot{margin-top:55px;font-size:7px}.footer{padding:42px 22px 18px}.footer-main{grid-template-columns:1fr 1fr;gap:35px 20px;padding-bottom:35px}.footer-main>div:first-child{grid-column:1/-1}.footer-bottom{flex-wrap:wrap;gap:13px;font-size:7px}.footer-bottom span:nth-child(2){display:none}.inner-page{padding:58px 22px 75px}.page-heading h1{font-size:clamp(47px,12vw,68px);letter-spacing:-3px}.page-heading>p{font-size:12px}.form-layout{grid-template-columns:1fr;gap:35px;margin-top:45px}.form-aside h3{font-size:21px;margin:20px 0 10px}.form-aside-note{margin-top:20px}.form-row{grid-template-columns:1fr;gap:0}.application-form{padding-top:18px}.login-card{padding:34px 25px}.login-card h1{font-size:27px}.contact-card h2{font-size:18px;overflow-wrap:anywhere}.success-panel{padding:30px 24px}.success-panel h2{font-size:36px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-/* SONORA DIGITAL — secure admin panel */
+/* SonoraLab — secure admin panel */
 .admin-page{min-height:650px}.admin-login{max-width:460px;margin:10px auto;background:#eeebe5;padding:42px}
 .admin-symbol{width:52px;height:52px;border:1px solid #c9b9ad;border-radius:50%;display:grid;place-items:center;color:#926e60;margin-bottom:26px}
 .admin-login h1,.admin-heading h1{font:800 clamp(30px,5vw,52px)/1.05 Manrope,sans-serif;letter-spacing:-2px;margin:25px 0 12px}
@@ -26,7 +26,7 @@
 @media(max-width:600px){.admin-login{padding:30px 23px}.admin-heading{align-items:flex-start;flex-direction:column}.admin-stats{gap:8px;margin:28px 0 35px}.admin-stats>div{padding:13px}.admin-stats span{font-size:9px}.admin-stats b{font-size:23px}.admin-application-main{grid-template-columns:1fr auto;gap:8px}.admin-email{grid-column:1;grid-row:2}.admin-status{grid-column:2;grid-row:1/3}.admin-actions button{flex:1;justify-content:center;padding:12px 8px}}
 
 
-/* SONORA DIGITAL — artist portal */
+/* SonoraLab — artist portal */
 .artist-dashboard{min-height:680px}
 .artist-dashboard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
 .artist-dashboard-head h1{font:800 clamp(34px,6vw,58px)/1.05 Manrope,sans-serif;letter-spacing:-2px;margin:25px 0 10px}
@@ -51,7 +51,7 @@
 @media(max-width:700px){.artist-grid{grid-template-columns:1fr;gap:18px}.artist-dashboard-head{flex-direction:column}.artist-profile-form,.artist-releases{padding:21px}.artist-welcome{padding:19px}}
 
 
-/* SONORA DIGITAL — artist support and news */
+/* SonoraLab — artist support and news */
 .artist-community{margin-top:34px}
 .artist-community-tabs{display:flex;gap:8px;border-bottom:1px solid #d9d2ca;margin-bottom:22px}
 .artist-community-tabs button{display:flex;align-items:center;gap:9px;padding:14px 18px;border:0;border-bottom:2px solid transparent;background:transparent;color:#817a74;font-size:11px}
@@ -100,7 +100,7 @@
 @media(max-width:700px){.community-support{grid-template-columns:1fr}.community-chat{min-height:320px}.community-list,.community-chat,.community-news{padding:17px}.artist-community-tabs button{padding:12px 13px;font-size:10px}}
 
 
-/* SONORA DIGITAL — complete artist workspace */
+/* SonoraLab — complete artist workspace */
 .artist-dashboard-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:28px}
 .artist-dashboard-head h1{font:800 clamp(38px,6vw,66px)/1 Manrope,sans-serif;letter-spacing:-3px;margin:27px 0 12px}
 .artist-dashboard-head h1 em{font-style:normal;color:#9b7163}
@@ -170,7 +170,7 @@
  .artist-profile-form .submit-button{max-width:none}
 }
 
-/* SONORA DIGITAL — admin release intake */
+/* SonoraLab — admin release intake */
 .admin-section-tabs{display:flex;gap:8px;margin:28px 0 30px;border-bottom:1px solid #d9d2ca}
 .admin-section-tabs button{border:0;border-bottom:2px solid transparent;background:transparent;padding:14px 18px;color:#817a74;font-size:10px}
 .admin-section-tabs button.active{border-color:#987365;color:#292421;font-weight:700}
@@ -189,7 +189,7 @@
 .admin-review,.admin-fix{display:flex;align-items:center;gap:8px;border:0;padding:12px 14px;font-size:10px;background:#e4ddd4;color:#66574e}
 .admin-fix{background:#f0e5d7;color:#8a613c}
 @media(max-width:600px){.admin-section-tabs button{padding:12px 10px;font-size:9px}.release-admin-main{grid-template-columns:1fr auto}.release-admin-main .admin-email{grid-column:1;grid-row:2}.release-admin-status{grid-column:2;grid-row:1/3}.release-admin-grid{grid-template-columns:1fr}.release-admin-notes{grid-column:auto}.admin-release-cover{width:100%;height:auto;max-height:300px;object-fit:contain}.release-admin-actions button{flex:1;justify-content:center}}
-/* SONORA DIGITAL — artist portal navigation update */
+/* SonoraLab — artist portal navigation update */
 .artist-workspace-layout{display:grid;grid-template-columns:62px minmax(0,1fr);gap:18px;align-items:start;margin-top:24px}
 .artist-side-nav{position:sticky;top:18px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:9px 6px;background:#eeebe5;border:1px solid #e2ddd6}
 .artist-side-nav>button,.artist-more-button{width:48px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:transparent;color:#817a74}
@@ -212,7 +212,7 @@
 }
 
 
-/* SONORA DIGITAL 0.3 — smooth interface */
+/* SonoraLab 0.3 — smooth interface */
 html{scroll-behavior:smooth}
 body{-webkit-font-smoothing:antialiased}
 button,a,.button,.round-link,.brand,.nav-link,.login-link,.header-cta,.artist-side-nav>button,.artist-more-button,.admin-section-tabs button,.artist-community-tabs button,.community-icon-button,.community-ticket{transition:color .22s ease,background-color .22s ease,border-color .22s ease,box-shadow .25s ease,transform .25s ease,opacity .22s ease}
@@ -233,7 +233,7 @@ main{animation:sonora-page-in .42s ease both}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 
-/* SONORA DIGITAL 0.4 — artist experience */
+/* SonoraLab 0.4 — artist experience */
 .artist-avatar{overflow:hidden;flex:0 0 auto}
 .artist-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .release-submission-side{display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex:0 0 auto}
@@ -247,7 +247,7 @@ main{animation:sonora-page-in .42s ease both}
 }
 
 
-/* SONORA DIGITAL 0.5 — SONORA VERIFIED */
+/* SonoraLab 0.5 — SONORA VERIFIED */
 .artist-welcome-name{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
 .sonora-verified{display:inline-flex;align-items:center;gap:5px;color:#2677b8;font-size:9px;font-weight:700;letter-spacing:1px;white-space:nowrap}
 .verification-intro{margin:-12px 0 22px;color:#817a74;font-size:12px;line-height:1.6}
@@ -263,7 +263,7 @@ main{animation:sonora-page-in .42s ease both}
 @media(max-width:600px){.verification-row{align-items:flex-start;flex-wrap:wrap}.verification-artist-info{flex-basis:calc(100% - 5px)}.verification-row .verification-grant,.verification-row .verification-remove{margin-left:auto}}
 
 
-/* SONORA DIGITAL 0.5 — ARTIST EXPERIENCE */
+/* SonoraLab 0.5 — ARTIST EXPERIENCE */
 .artist-feature-panel{background:#eeebe5;padding:25px;min-width:0}
 .artist-feature-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #d9d2ca;padding-bottom:17px;margin-bottom:20px}
 .artist-feature-heading h2{font:800 21px Manrope,sans-serif;margin:8px 0 0;letter-spacing:-.5px}
@@ -445,7 +445,7 @@ main{animation:sonora-page-in .42s ease both}
 @media(max-width:480px){.smart-cover-picker{align-items:flex-start}.smart-cover-preview{width:76px;height:76px;flex-basis:76px}}
 
 
-/* SONORA DIGITAL — Smart Links news */
+/* SonoraLab — Smart Links news */
 .news-section { background: #f5f3ef; }
 .news-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin:28px 0 42px; }
 .news-heading h2 { margin:18px 0 0; font-size:clamp(38px,6vw,76px); line-height:.98; letter-spacing:-.055em; }
