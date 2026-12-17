@@ -206,11 +206,6 @@ export default function AdminPanel({ onHome }) {
     const { error: updateError } = await supabase.from('artist_applications').update({ status }).eq('id', id);
     if (updateError) {
       setError('Не удалось изменить статус. Проверьте SQL-политики Supabase.');
-    } else if (status === 'approved') {
-      const application = rows.find(row => row.id === id);
-      if (application) await createArtist(application);
-      await loadApplications();
-      setSelected(null);
     } else {
       await loadApplications();
       setSelected(null);
