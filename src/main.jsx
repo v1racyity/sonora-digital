@@ -6,6 +6,7 @@ import './responsive.css';
 import './brand.css';
 import './liquid-glass.css';
 import './dashboard-redesign.css';
+import './dashboard-premium.css';
 import './homepage-sections.css';
 
 createRoot(document.getElementById('root')).render(
