@@ -496,22 +496,3 @@ main{animation:sonora-page-in .42s ease both}
 .partners-cta p{margin:0;max-width:520px}
 .partners-cta .button{flex:0 0 auto}
 @media(max-width:650px){.partners-intro{margin-top:48px;padding:27px 0}.partners-status{gap:14px;padding:27px 0}.partners-grid{grid-template-columns:1fr;gap:25px;padding:30px 0}.partners-grid article{padding-top:15px}.partners-grid h3{margin:13px 0 7px}.partners-cta{padding:24px;align-items:flex-start;flex-direction:column;gap:18px}.partners-cta .button{width:100%}}
-
-/* SonoraLab partner page */
-.partners-intro{margin-top:76px;padding:34px 0;border-top:1px solid #dcd6ce;border-bottom:1px solid #dcd6ce}
-.partners-kicker,.partners-status>div>span,.partners-grid article>span,.partners-cta>div>span{font-size:9px;letter-spacing:1.6px;color:#a27a6a;font-weight:700}
-.partners-intro h2{font:800 clamp(27px,4.2vw,48px)/1.12 Manrope,sans-serif;letter-spacing:-1.8px;margin:22px 0}
-.partners-intro h2 em{font-style:normal;color:#9b7163}
-.partners-intro>p,.partners-status p,.partners-grid p,.partners-cta p{font-size:12px;line-height:1.9;color:#817a74;max-width:620px}
-.partners-status{display:flex;align-items:flex-start;gap:22px;padding:34px 0;border-bottom:1px solid #dcd6ce}
-.partners-status-mark{width:52px;height:52px;flex:0 0 52px;border:1px solid #d8cec5;border-radius:50%;display:grid;place-items:center;color:#987566}
-.partners-status h3{font:700 clamp(17px,2.4vw,25px) Manrope,sans-serif;margin:12px 0}
-.partners-status p{margin:0}
-.partners-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:42px 0}
-.partners-grid article{border-top:1px solid #dcd6ce;padding-top:18px}
-.partners-grid h3{font:700 16px/1.35 Manrope,sans-serif;margin:22px 0 10px}
-.partners-cta{margin-top:12px;padding:32px;background:#eeeae4;display:flex;align-items:center;justify-content:space-between;gap:28px}
-.partners-cta h2{font:800 clamp(22px,3vw,34px) Manrope,sans-serif;margin:12px 0}
-.partners-cta p{margin:0;max-width:520px}
-.partners-cta .button{flex:0 0 auto}
-@media(max-width:650px){.partners-intro{margin-top:48px;padding:27px 0}.partners-status{gap:14px;padding:27px 0}.partners-grid{grid-template-columns:1fr;gap:25px;padding:30px 0}.partners-grid article{padding-top:15px}.partners-grid h3{margin:13px 0 7px}.partners-cta{padding:24px;align-items:flex-start;flex-direction:column;gap:18px}.partners-cta .button{width:100%}}
