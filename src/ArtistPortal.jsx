@@ -15,7 +15,6 @@ const emptyProfile = { artist_name: '', country: '', genre: '', music_links: '',
 
 export default function ArtistPortal({ onHome, onAdmin }) {
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(emptyProfile);
   const [loading, setLoading] = useState(false);
@@ -55,7 +54,12 @@ export default function ArtistPortal({ onHome, onAdmin }) {
       await loadProfile(current);
     });
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (active && !session) setUser(null);
+      if (!active) return;
+      if (!session) setUser(null);
+      else if (session.user && session.user.app_metadata?.role !== 'admin') {
+        setUser(session.user);
+        loadProfile(session.user);
+      }
     });
     return () => { active = false; listener.subscription.unsubscribe(); };
   }, []);
@@ -65,22 +69,20 @@ export default function ArtistPortal({ onHome, onAdmin }) {
     setLoading(true);
     setError('');
     setMessage('');
-    const { data, error: authError } = await supabase.auth.signInWithPassword({
-      email: email.trim().toLowerCase(),
-      password,
+    const normalizedEmail = email.trim().toLowerCase();
+    const { error: authError } = await supabase.auth.signInWithOtp({
+      email: normalizedEmail,
+      options: {
+        shouldCreateUser: false,
+        emailRedirectTo: window.location.origin + '/?page=login',
+      },
     });
-    if (authError) setError('Не удалось войти. Проверь email и пароль.');
-    else if (data.user?.app_metadata?.role === 'admin') {
-      await supabase.auth.signOut();
-      setError('Это аккаунт администратора. Используй вкладку «Администратор».');
-    } else {
-      setUser(data.user);
-      await loadProfile(data.user);
-    }
+    if (authError) setError('Не удалось отправить ссылку. Убедись, что заявка одобрена, и попробуй ещё раз.');
+    else setMessage('Ссылка для входа отправлена на почту. Проверь входящие и папку «Спам».');
     setLoading(false);
   };
 
-  const saveProfile = async (event) => {
+    const saveProfile = async (event) => {
     event.preventDefault();
     if (!user?.id || saving) return;
     setSaving(true);
@@ -135,7 +137,6 @@ export default function ArtistPortal({ onHome, onAdmin }) {
   const logout = async () => {
     await supabase.auth.signOut();
     setUser(null);
-    setPassword('');
     setProfile(emptyProfile);
     setMessage('');
     setError('');
@@ -235,11 +236,10 @@ export default function ArtistPortal({ onHome, onAdmin }) {
       <div className="login-symbol"><AudioLines size={28}/></div>
       <div className="eyebrow"><span className="eyebrow-line"/> SonoraLab / ARTIST PORTAL</div>
       <h1>С ВОЗВРАЩЕНИЕМ.</h1>
-      <p>Вход доступен только артистам с одобренной заявкой SonoraLab.</p>
+      <p>Введи email из одобренной заявки — мы отправим одноразовую ссылку для входа. Пароль не нужен.</p>
       <form onSubmit={submit}>
-        <label>Email<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Почта из одобренной заявки"/></label>
-        <label>Пароль<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Твой пароль"/></label>
-        <button className="button button-dark submit-button" disabled={loading}>{loading ? 'Подождите...' : 'Войти'} <ArrowUpRight size={17}/></button>
+        <label>Email из одобренной заявки<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="artist@email.com"/></label>
+        <button className="button button-dark submit-button" disabled={loading}>{loading ? 'Отправляем ссылку...' : 'Получить ссылку для входа'} <ArrowUpRight size={17}/></button>
       </form>
       {message && <p className="artist-success">{message}</p>}
       {error && <p className="admin-error" role="alert">{error}</p>}
