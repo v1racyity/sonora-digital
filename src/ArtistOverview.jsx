@@ -3,9 +3,8 @@ import { supabase } from './supabase.js';
 import { ArrowUpRight, CalendarDays, CheckCircle2, Clock3, Disc3, FilePlus2, RefreshCw, Sparkles } from 'lucide-react';
 
 const statusNames = {
-  pending: 'На проверке', review: 'На проверке', approved: 'Одобрен',
-  accepted: 'Одобрен', processing: 'В работе', scheduled: 'Запланирован',
-  delivered: 'Доставлен', rejected: 'Нужны исправления'
+  submitted: 'Отправлен', in_review: 'На проверке', needs_changes: 'Нужны исправления',
+  approved: 'Одобрен', delivered: 'Доставлен', rejected: 'Отклонён'
 };
 const dateLabel = value => value ? new Date(value + (value.length === 10 ? 'T12:00:00' : '')).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Дата не назначена';
 
