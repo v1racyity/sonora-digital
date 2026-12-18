@@ -35,8 +35,8 @@ export default function AdminDistribution(){
   else if(tab==='finance'){table='royalty_statements';payload={user_id:form.user_id,release_id:form.release_id||null,period_start:form.period_start,period_end:form.period_end,source:form.source||'Импорт отчёта',currency:(form.currency||'RUB').toUpperCase(),gross_amount:Number(form.gross_amount||0),deductions:Number(form.deductions||0),net_amount:Number(form.net_amount||0),report_reference:form.report_reference||null,notes:form.notes||null};}
   else if(tab==='contracts'){table='artist_contracts';payload={user_id:form.user_id,title:form.title?.trim(),contract_type:form.contract_type||'distribution',status:form.status||'draft',storage_path:form.storage_path||null,notes:form.notes||null};}
   else {setError('Записи проверок создаются системой проверки релизов.');setBusy(false);return;}
-  const {error:e}=await supabase.from(table).insert(payload);
-  if(e)setError('Не удалось сохранить: '+e.message);else{setNotice('Запись добавлена.');setForm({});await load();}
+  const {error:insertError}=await supabase.from(table).insert(payload);
+  if(insertError)setError('Не удалось сохранить: '+insertError.message);else{setNotice('Запись добавлена.');setForm({});await load();}
   setBusy(false);
  };
  const updateStatus=async(row,status)=>{
