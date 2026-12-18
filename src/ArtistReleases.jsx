@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, useMemo } from 'react';
 import { supabase } from './supabase.js';
+import './release-submit.css';
 import { ArrowUpRight, Disc3, Upload, Music2, RefreshCw, FileAudio, Image as ImageIcon, Copy, CheckCircle2 } from 'lucide-react';
 
 const initial = { track_title:'', version:'', featuring:'', genre:'', language:'', release_type:'single', release_date:'', isrc:'', notes:'' };
