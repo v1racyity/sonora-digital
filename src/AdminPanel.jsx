@@ -299,10 +299,10 @@ export default function AdminPanel({ onHome }) {
     </> : activeSection === "releases" ? <AdminReleases /> : activeSection === "playlists" ? <AdminPlaylists /> : <>
       <AdminVerification />
       <div className="admin-list-head">
-        <h2>SONORA VERIFIED</h2>
+        <h2>СИСТЕМА «НОТКА»</h2>
         <button onClick={loadArtistProfiles} disabled={artistLoading}><RefreshCw size={15}/> Обновить</button>
       </div>
-      <p className="verification-intro">Выдавай официальный значок подтверждённым артистам SonoraLab. Решение принимает только администрация.</p>
+      <p className="verification-intro">Выдавай или снимай официальный знак «Нотка». Управление доступно только администраторам SonoraLab.</p>
       {error && <p className="admin-error" role="alert">{error}</p>}
       {artistLoading ? <p className="admin-empty">Загружаем артистов...</p> : artistRows.length === 0 ? <p className="admin-empty">Артисты не найдены.</p> :
         <div className="verification-list">{artistRows.map(artist => <article className="verification-row" key={artist.user_id}>
@@ -311,9 +311,9 @@ export default function AdminPanel({ onHome }) {
             <b>{artist.artist_name || 'Артист SONORA'}</b>
             <span>{[artist.country, artist.genre].filter(Boolean).join(' · ') || 'Информация не указана'}</span>
           </div>
-          {artist.is_verified && <span className="sonora-verified"><BadgeCheck size={15}/> VERIFIED</span>}
+          {artist.is_verified && <span className="sonora-verified"><Music2 size={15}/> НОТКА</span>}
           <button className={artist.is_verified ? "verification-remove" : "verification-grant"} disabled={busy} onClick={() => toggleArtistVerification(artist)}>
-            {artist.is_verified ? 'Снять значок' : 'Выдать VERIFIED'}
+            {artist.is_verified ? 'Снять значок' : 'Выдать «Нотку»'}
           </button>
         </article>)}</div>}
     </>}
