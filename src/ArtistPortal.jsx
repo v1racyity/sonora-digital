@@ -9,7 +9,7 @@ import ArtistExperience from './ArtistExperience.jsx';
 import ArtistAnalytics from './ArtistAnalytics.jsx';
 import ArtistSmartLinks from './SmartLinks.jsx';
 import { ArtistVerification } from './VerificationCenter.jsx';
-import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, UserRound, MoreVertical, Disc3, Album, UserRoundPen, MessageCircle, Newspaper, BadgeCheck, FileText, BarChart3, Bell, Award, Library, Link2, Wallet, CalendarDays } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, UserRound, MoreVertical, Disc3, Album, UserRoundPen, MessageCircle, Newspaper, Music2, FileText, BarChart3, Bell, Award, Library, Link2, Wallet, CalendarDays } from 'lucide-react';
 
 const emptyProfile = { artist_name: '', country: '', genre: '', music_links: '', about: '', avatar_url: '', instagram_url: '', spotify_url: '', youtube_url: '', is_verified: false };
 
@@ -158,7 +158,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
       </div>
       <div className="artist-welcome sonora-artist-hero">
         <div className="artist-avatar">{profile.avatar_url ? <img src={profile.avatar_url} alt="Аватар артиста"/> : <UserRound size={27}/>}</div>
-        <div><span>WELCOME TO SONORA</span><h2 className="artist-welcome-name">{profile.artist_name || 'АРТИСТ SONORA'}{profile.is_verified && <span className="sonora-verified" title="Официально подтверждённый артист SonoraLab"><BadgeCheck size={18}/> VERIFIED</span>}</h2><p>Твой профиль в SonoraLab</p></div>
+        <div><span>WELCOME TO SONORA</span><h2 className="artist-welcome-name">{profile.artist_name || 'АРТИСТ SONORA'}{profile.is_verified && <span className="sonora-verified" title="Официально подтверждённый артист SonoraLab"><Music2 size={18}/> НОТКА</span>}</h2><p>Твой профиль в SonoraLab</p></div>
       </div>
       {message && <p className="artist-success"><Check size={16}/>{message}</p>}
       {error && <p className="admin-error" role="alert">{error}</p>}
@@ -179,8 +179,8 @@ export default function ArtistPortal({ onHome, onAdmin }) {
               <button className={activeTab === 'notifications' ? 'active' : ''} onClick={() => {setActiveTab('notifications');setMoreOpen(false);}}><Bell size={16}/> Уведомления</button>
               <button className={activeTab === 'discography' ? 'active' : ''} onClick={() => {setActiveTab('discography');setMoreOpen(false);}}><Library size={16}/> Дискография</button>
               <button className={activeTab === 'achievements' ? 'active' : ''} onClick={() => {setActiveTab('achievements');setMoreOpen(false);}}><Award size={16}/> Достижения</button>
-              <button className={activeTab === 'sonoraid' ? 'active' : ''} onClick={() => {setActiveTab('sonoraid');setMoreOpen(false);}}><BadgeCheck size={16}/> SONORA ID</button>
-              <button className={activeTab === 'verification' ? 'active' : ''} onClick={() => {setActiveTab('verification');setMoreOpen(false);}}><BadgeCheck size={16}/> Верификация</button>
+              <button className={activeTab === 'sonoraid' ? 'active' : ''} onClick={() => {setActiveTab('sonoraid');setMoreOpen(false);}}><Music2 size={16}/> SONORA ID</button>
+              <button className={activeTab === 'verification' ? 'active' : ''} onClick={() => {setActiveTab('verification');setMoreOpen(false);}}><Music2 size={16}/> Верификация</button>
               <button className={activeTab === 'support' ? 'active' : ''} onClick={() => {setActiveTab('support');setMoreOpen(false);}}><MessageCircle size={16}/> Поддержка</button>
               <button className={activeTab === 'news' ? 'active' : ''} onClick={() => {setActiveTab('news');setMoreOpen(false);}}><Newspaper size={16}/> Новости</button>
             </div>}
@@ -217,7 +217,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
               <div className="sonora-id-card-top"><span>SonoraLab</span><span>ARTIST IDENTITY</span></div>
               <div className="sonora-id-card-main">
                 <div className="sonora-id-avatar">{profile.avatar_url ? <img src={profile.avatar_url} alt="Аватар артиста"/> : <UserRound size={34}/>}</div>
-                <div className="sonora-id-identity"><span>OFFICIAL ARTIST</span><h3>{profile.artist_name || 'ARTIST NAME'}</h3>{profile.is_verified ? <b className="sonora-id-verified"><BadgeCheck size={14}/> VERIFIED ARTIST</b> : <b className="sonora-id-member">SONORA MEMBER</b>}</div>
+                <div className="sonora-id-identity"><span>OFFICIAL ARTIST</span><h3>{profile.artist_name || 'ARTIST NAME'}</h3>{profile.is_verified ? <b className="sonora-id-verified"><Music2 size={14}/> АРТИСТ С «НОТКОЙ»</b> : <b className="sonora-id-member">SONORA MEMBER</b>}</div>
               </div>
               <div className="sonora-id-meta"><div><span>COUNTRY</span><b>{profile.country || 'NOT SET'}</b></div><div><span>GENRE</span><b>{profile.genre || 'NOT SET'}</b></div><div><span>LABEL</span><b>SonoraLab</b></div></div>
               <div className="sonora-id-card-bottom"><span>YOUR SOUND. YOUR STORY.</span><span>SD / ARTIST</span></div>
