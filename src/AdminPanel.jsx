@@ -5,7 +5,7 @@ import AdminPlaylists from './AdminPlaylists.jsx';
 import AdminExperience from './AdminExperience.jsx';
 import AdminSupport from './AdminSupport.jsx';
 import { AdminVerification } from './VerificationCenter.jsx';
-import { ArrowLeft, Check, X, RefreshCw, LogOut, ShieldCheck, Clock3, Users, BadgeCheck, Ban, ShieldOff } from 'lucide-react';
+import { ArrowLeft, Check, X, RefreshCw, LogOut, ShieldCheck, Clock3, Users, BadgeCheck, Ban, ShieldOff, Music2 } from 'lucide-react';
 
 const statusLabel = (status) => status === 'approved' ? 'Одобрена' : status === 'rejected' ? 'Отклонена' : 'Ожидает';
 
