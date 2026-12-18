@@ -9,6 +9,7 @@ import './dashboard-redesign.css';
 import './dashboard-premium.css';
 import './artist-calendar.css';
 import './artist-overview.css';
+import './admin-overview.css';
 import './release-details.css';
 import './artist-albums.css';
 import './homepage-sections.css';
