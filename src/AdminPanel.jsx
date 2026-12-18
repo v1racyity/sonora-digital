@@ -4,6 +4,7 @@ import AdminReleases from './AdminReleases.jsx';
 import AdminPlaylists from './AdminPlaylists.jsx';
 import AdminExperience from './AdminExperience.jsx';
 import AdminSupport from './AdminSupport.jsx';
+import AdminDistribution from './AdminDistribution.jsx';
 import { AdminVerification } from './VerificationCenter.jsx';
 import { ArrowLeft, Check, X, RefreshCw, LogOut, ShieldCheck, Clock3, Users, BadgeCheck, Ban, ShieldOff, Music2 } from 'lucide-react';
 
@@ -256,7 +257,8 @@ export default function AdminPanel({ onHome }) {
       <button className={activeSection === "playlists" ? "active" : ""} onClick={() => { setActiveSection("playlists"); setSelected(null); }}>Плейлисты</button>
       <button className={activeSection === "verification" ? "active" : ""} onClick={() => { setActiveSection("verification"); setSelected(null); loadArtistProfiles(); }}>Верификация</button>
       <button className={activeSection === "experience" ? "active" : ""} onClick={() => { setActiveSection("experience"); setSelected(null); }}>Тексты и уведомления</button>
-      <button className={activeSection === "support" ? "active" : ""} onClick={() => { setActiveSection("support"); setSelected(null); }}>Поддержка</button>\n      <button className={activeSection === "bans" ? "active" : ""} onClick={() => { setActiveSection("bans"); setSelected(null); loadBanData(); }}><Ban size={14}/> Баны</button>
+      <button className={activeSection === "support" ? "active" : ""} onClick={() => { setActiveSection("support"); setSelected(null); }}>Поддержка</button>
+      <button className={activeSection === "distribution" ? "active" : ""} onClick={() => { setActiveSection("distribution"); setSelected(null); }}>Distribution System</button>\n      <button className={activeSection === "bans" ? "active" : ""} onClick={() => { setActiveSection("bans"); setSelected(null); loadBanData(); }}><Ban size={14}/> Баны</button>
     </aside>
     <section className="admin-content sonora-admin-content">
     {activeSection === "bans" ? <>
