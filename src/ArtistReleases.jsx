@@ -3,7 +3,7 @@ import { supabase } from './supabase.js';
 import './release-submit.css';
 import { ArrowUpRight, Disc3, Upload, Music2, RefreshCw, FileAudio, Image as ImageIcon, Copy, CheckCircle2 } from 'lucide-react';
 
-const initial = { track_title:'', version:'', featuring:'', genre:'', language:'', release_type:'single', release_date:'', isrc:'', notes:'' };
+const initial = { track_title:'', version:'', featuring:'', genre:'', language:'', release_type:'single', release_date:'', original_release_date:'', release_year:String(new Date().getFullYear()), upc:'', isrc:'', notes:'', moderator_comment:'' };
 const labels = {
   submitted:'Отправлен', in_review:'На проверке', needs_changes:'Нужны правки',
   approved:'Одобрен', delivered:'Доставлен', rejected:'Отклонён'
@@ -47,7 +47,7 @@ function audioContentType(file) {
 export default function ArtistReleases({ user, profile }) {
   const [form,setForm] = useState(initial);
   const [cover,setCover] = useState(null);
-  const [audio,setAudio] = useState(null);
+  const [audio,setAudio] = useState(null);\n  const [tracks,setTracks] = useState([]);\n  const [coverAiUsed,setCoverAiUsed] = useState(false);
   const [rows,setRows] = useState([]);
   const [covers,setCovers] = useState({});
   const [audioUrls,setAudioUrls] = useState({});
@@ -104,64 +104,45 @@ export default function ArtistReleases({ user, profile }) {
   }, [user.id]);
 
   const update = (key,value)=>setForm(old=>({...old,[key]:value}));
+  const addTrackFiles = (fileList) => {
+    const incoming = Array.from(fileList || []);
+    const next = incoming.map(file => ({id:crypto.randomUUID(),file,filename:file.name,title:file.name.replace(/\\.[^/.]+$/,''),artist:profile.artist_name||'',version:'',author:'',composer:'',track_type:'Original',language:form.language||'',lyrics:'',explicit:false,isrc:'',preview_start:'',ai_usage:[]}));
+    setTracks(old=>[...old,...next]); setAudio(next[0]?.file||audio);
+  };
+  const updateTrack = (id,key,value) => setTracks(old=>old.map(track=>track.id===id?{...track,[key]:value}:track));
+  const removeTrack = (id) => setTracks(old=>old.filter(track=>track.id!==id));
+  const validateCoverDimensions = (file) => new Promise(resolve=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{URL.revokeObjectURL(url);resolve(img.width===3000&&img.height===3000);};img.onerror=()=>{URL.revokeObjectURL(url);resolve(false);};img.src=url;});
 
   const submit = async (e) => {
-    e.preventDefault();
-    setError(''); setNotice('');
-    if (sending) return;
-    if (!cover || !audio) { setError('Добавь обложку и аудиофайл, чтобы отправить релиз.'); return; }
-    if (!cover.type.startsWith('image/')) { setError('Обложка должна быть изображением JPG, PNG или WebP.'); return; }
-    if (cover.size > 15*1024*1024) { setError('Размер обложки не должен превышать 15 МБ.'); return; }
-    if (!isSupportedAudio(audio)) { setError('Поддерживаются WAV, FLAC, MP3 и M4A.'); return; }
-    if (audio.size > 90*1024*1024) { setError('Размер аудиофайла не должен превышать 90 МБ.'); return; }
-
-    setSending(true);
-    let coverPath = null;
-    let audioPath = null;
-    try {
-      const base = user.id + '/' + crypto.randomUUID();
-      coverPath = base + '-cover.' + ext(cover,'jpg');
-      audioPath = base + '-audio.' + ext(audio,'wav');
-
-      const coverUpload = await supabase.storage.from('sonora-releases').upload(coverPath,cover,{ upsert:false });
-      if (coverUpload.error) throw new Error('Не удалось загрузить обложку: ' + coverUpload.error.message);
-
-      const audioUpload = await supabase.storage.from('sonora-releases').upload(audioPath,audio,{
-        upsert:false,
-        contentType:audioContentType(audio)
-      });
-      if (audioUpload.error) throw new Error('Не удалось загрузить аудио: ' + audioUpload.error.message);
-
-      const { error: insertError } = await supabase.from('release_submissions').insert({
-        user_id:user.id,
-        artist_name:profile.artist_name || 'Artist',
-        primary_artist:profile.artist_name || 'Artist',
-        track_title:form.track_title.trim(),
-        version:form.version.trim() || null,
-        featuring:form.featuring.trim() || null,
-        genre:form.genre.trim(),
-        language:form.language.trim() || null,
-        release_type:form.release_type,
-        release_date:form.release_date || null,
-        isrc:form.isrc.trim() || null,
-        notes:form.notes.trim() || null,
-        cover_path:coverPath,
-        audio_path:audioPath
-      });
-      if (insertError) throw new Error('Файлы загружены, но карточка релиза не сохранилась: ' + insertError.message);
-
-      setForm(initial); setCover(null); setAudio(null); setShowForm(false);
-      setNotice('Релиз отправлен команде SonoraLab на рассмотрение.');
-      await load();
-    } catch (err) {
-      const paths = [coverPath,audioPath].filter(Boolean);
-      if (paths.length) await supabase.storage.from('sonora-releases').remove(paths);
-      setError(err.message || 'Не удалось отправить релиз.');
-    } finally {
-      setSending(false);
-    }
+    e.preventDefault(); setError(''); setNotice('');
+    if(sending)return;
+    if(!cover||tracks.length===0){setError('Добавь обложку и хотя бы один WAV-трек.');return;}
+    if(form.release_type==='single'&&tracks.length!==1){setError('Для сингла нужен ровно один трек.');return;}
+    if(form.release_type!=='single'&&tracks.length<2){setError('Для EP и альбома добавь минимум два трека.');return;}
+    if(cover.size>10*1024*1024){setError('Обложка не должна превышать 10 МБ.');return;}
+    if(!await validateCoverDimensions(cover)){setError('Обложка должна быть строго 3000 × 3000 пикселей.');return;}
+    for(const track of tracks){if(!/\\.wav$/i.test(track.file?.name||'')||track.file.size>50*1024*1024){setError('Каждый аудиофайл должен быть WAV и не превышать 50 МБ.');return;}if(!track.title.trim()||!track.artist.trim()){setError('Укажи название трека и исполнителя для каждой дорожки.');return;}}
+    if(!form.track_title.trim()||!form.genre.trim()||!form.release_date||!form.release_year){setError('Заполни название релиза, жанр, год и дату релиза.');return;}
+    setSending(true);const uploaded=[];
+    try{
+      const base=user.id+'/'+crypto.randomUUID(),coverPath=base+'-cover.'+ext(cover,'jpg');
+      const coverUpload=await supabase.storage.from('sonora-releases').upload(coverPath,cover,{upsert:false});
+      if(coverUpload.error)throw new Error('Не удалось загрузить обложку: '+coverUpload.error.message);uploaded.push(coverPath);
+      const storedTracks=[];
+      for(let i=0;i<tracks.length;i++){
+        const track=tracks[i],path=base+'-track-'+String(i+1).padStart(2,'0')+'.wav';
+        const up=await supabase.storage.from('sonora-releases').upload(path,track.file,{upsert:false,contentType:'audio/wav'});
+        if(up.error)throw new Error('Ошибка загрузки трека «'+track.title+'»: '+up.error.message);uploaded.push(path);
+        const {file,...metadata}=track;storedTracks.push({...metadata,audio_path:path,track_number:i+1});
+      }
+      const first=storedTracks[0];
+      const payload={user_id:user.id,artist_name:profile.artist_name||'Artist',primary_artist:[...new Set(storedTracks.map(t=>t.artist).filter(Boolean))].join(', '),track_title:form.track_title.trim(),version:form.version.trim()||null,featuring:form.featuring.trim()||null,genre:form.genre.trim(),language:form.language.trim()||first.language||null,release_type:form.release_type,release_date:form.release_date,original_release_date:form.original_release_date||null,release_year:Number(form.release_year),upc:form.upc.trim()||null,isrc:first.isrc||null,notes:form.notes.trim()||null,moderator_comment:form.moderator_comment.trim()||null,cover_path:coverPath,audio_path:first.audio_path,tracklist:storedTracks,cover_ai_used:coverAiUsed,ai_used:coverAiUsed||storedTracks.some(t=>(t.ai_usage||[]).length>0),ai_components:[...(coverAiUsed?['cover']:[]),...new Set(storedTracks.flatMap(t=>t.ai_usage||[]))]};
+      const {error:insertError}=await supabase.from('release_submissions').insert(payload);
+      if(insertError)throw new Error('Файлы загружены, но карточка релиза не сохранилась: '+insertError.message);
+      setForm(initial);setCover(null);setAudio(null);setTracks([]);setCoverAiUsed(false);setShowForm(false);setNotice('Релиз отправлен команде SonoraLab на рассмотрение.');await load();
+    }catch(err){if(uploaded.length)await supabase.storage.from('sonora-releases').remove(uploaded);setError(err.message||'Не удалось отправить релиз.');}
+    finally{setSending(false);}
   };
-
   return <section className="artist-release-workspace">
     <div className="artist-workspace-heading">
       <div><span className="workspace-kicker">03 / RELEASE MANAGEMENT</span><h2>МОИ РЕЛИЗЫ</h2><p>Отправляй музыку и следи за её статусом.</p></div>
