@@ -13,7 +13,7 @@ export default function AdminOverview({onNavigate}){
   const [artists,apps,releases,tickets,checks]=await Promise.all([
    supabase.from('artist_profiles').select('user_id',{count:'exact',head:true}),
    supabase.from('artist_applications').select('id,status',{count:'exact'}),
-   supabase.from('release_submissions').select('id,artist_name,track_title,status,release_date,created_at').order('created_at',{ascending:false}).limit(12),
+   supabase.from('release_submissions').select('id,artist_name,track_title,status,release_date,created_at',{count:'exact'}).order('created_at',{ascending:false}).limit(100),
    supabase.from('support_tickets').select('id,status',{count:'exact'}).neq('status','resolved'),
    supabase.from('release_validation_checks').select('id,status').in('status',['warning','failed','manual_review'])
   ]);
@@ -22,7 +22,7 @@ export default function AdminOverview({onNavigate}){
   setData({
    artists:artists.count||0,applications:apps.count||0,
    pending:(apps.data||[]).filter(x=>x.status==='pending').length,
-   releases:releases.data?.length||0,
+   releases:releases.count||0,
    review:(releases.data||[]).filter(x=>['submitted','in_review'].includes(x.status)).length,
    attention:(releases.data||[]).filter(x=>x.status==='needs_changes'||x.status==='rejected').length+(checks.data||[]).length,
    tickets:tickets.count||0,checks:checks.data?.length||0,recent:releases.data||[]
