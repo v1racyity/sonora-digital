@@ -86,3 +86,112 @@
  .sonora-admin-metrics>div>svg{width:30px!important;height:30px!important}
  .sonora-admin-metrics>div>b{font-size:25px!important}
 }
+
+
+/* SONORALAB — MOBILE FIXED BOTTOM ARTIST NAVIGATION */
+@media (max-width: 760px) {
+  .sonora-artist-dashboard {
+    padding-bottom: calc(112px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .sonora-artist-workspace {
+    padding-bottom: 8px;
+  }
+
+  .sonora-artist-sidebar {
+    position: fixed !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+    top: auto !important;
+    z-index: 100 !important;
+    width: auto !important;
+    min-height: 68px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-around !important;
+    gap: 4px !important;
+    padding: 7px !important;
+    overflow: visible !important;
+    border: 1px solid #d8e9e6 !important;
+    border-radius: 19px !important;
+    background: rgba(255, 255, 255, .96) !important;
+    box-shadow: 0 12px 38px rgba(12, 53, 52, .18) !important;
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  .sonora-artist-sidebar > button,
+  .sonora-artist-sidebar .artist-more-wrap,
+  .sonora-artist-sidebar .artist-more-button {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 52px !important;
+    padding: 5px 2px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    border-radius: 12px !important;
+  }
+
+  .sonora-artist-sidebar > button span,
+  .sonora-artist-sidebar .artist-more-button span {
+    display: block !important;
+    font-size: 9px !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+  }
+
+  .sonora-artist-sidebar svg {
+    width: 19px !important;
+    height: 19px !important;
+  }
+
+  .sonora-artist-sidebar > button.active,
+  .sonora-artist-sidebar .artist-more-button.active {
+    background: #e4f8f5 !important;
+    color: #087f79 !important;
+    box-shadow: none !important;
+  }
+
+  .sonora-artist-sidebar .artist-more-wrap {
+    position: static !important;
+  }
+
+  .sonora-artist-sidebar .artist-more-menu {
+    position: fixed !important;
+    top: auto !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: calc(88px + env(safe-area-inset-bottom)) !important;
+    z-index: 110 !important;
+    max-height: min(62vh, 470px) !important;
+    overflow-y: auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    margin: 0 !important;
+    padding: 10px !important;
+    border: 1px solid #d8e9e6 !important;
+    border-radius: 16px !important;
+    background: rgba(255, 255, 255, .98) !important;
+    box-shadow: 0 14px 42px rgba(12, 53, 52, .2) !important;
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  .sonora-artist-sidebar .artist-more-menu button {
+    min-height: 43px !important;
+    padding: 8px !important;
+    border-radius: 9px !important;
+    font-size: 10px !important;
+  }
+
+  .sonora-artist-dashboard > .back-link {
+    margin-bottom: 12px !important;
+  }
+}
