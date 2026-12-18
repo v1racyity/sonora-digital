@@ -59,7 +59,7 @@ export default function ArtistOverview({ user, profile, onNavigate }) {
       <article className="artist-overview-card artist-overview-next">
         <span className="workspace-kicker">NEXT RELEASE</span>
         <div className="artist-overview-card-icon"><CalendarDays size={20}/></div>
-        {upcoming ? <><h3>{upcoming.track_title}</h3><p>{dateLabel(upcoming.release_date)}</p><span className="release-status status-{upcoming.status}">{statusNames[upcoming.status] || upcoming.status}</span></> : <><h3>Пока нет ближайшего релиза</h3><p>Добавь дату выхода при отправке следующей работы.</p></>}
+        {upcoming ? <><h3>{upcoming.track_title}</h3><p>{dateLabel(upcoming.release_date)}</p><span className={"release-status status-" + upcoming.status}>{statusNames[upcoming.status] || upcoming.status}</span></> : <><h3>Пока нет ближайшего релиза</h3><p>Добавь дату выхода при отправке следующей работы.</p></>}
         <button className="text-link" onClick={() => onNavigate('calendar')}>Открыть календарь <ArrowUpRight size={15}/></button>
       </article>
       <article className="artist-overview-card">
