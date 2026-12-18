@@ -108,7 +108,7 @@ export default function ArtistReleases({ user, profile }) {
   const update = (key,value)=>setForm(old=>({...old,[key]:value}));
   const addTrackFiles = (fileList) => {
     const incoming = Array.from(fileList || []);
-    const next = incoming.map(file => ({id:crypto.randomUUID(),file,filename:file.name,title:file.name.replace(/\\.[^/.]+$/,''),artist:profile.artist_name||'',version:'',author:'',composer:'',track_type:'Original',language:form.language||'',lyrics:'',explicit:false,isrc:'',preview_start:'',ai_usage:[]}));
+    const next = incoming.map(file => ({id:crypto.randomUUID(),file,filename:file.name,title:file.name.replace(/\.[^/.]+$/,''),artist:profile.artist_name||'',version:'',author:'',composer:'',track_type:'Original',language:form.language||'',lyrics:'',explicit:false,isrc:'',preview_start:'',ai_usage:[]}));
     setTracks(old=>[...old,...next]); setAudio(next[0]?.file||audio);
   };
   const updateTrack = (id,key,value) => setTracks(old=>old.map(track=>track.id===id?{...track,[key]:value}:track));
@@ -123,7 +123,7 @@ export default function ArtistReleases({ user, profile }) {
     if(form.release_type!=='single'&&tracks.length<2){setError('Для EP и альбома добавь минимум два трека.');return;}
     if(cover.size>10*1024*1024){setError('Обложка не должна превышать 10 МБ.');return;}
     if(!await validateCoverDimensions(cover)){setError('Обложка должна быть строго 3000 × 3000 пикселей.');return;}
-    for(const track of tracks){if(!/\\.wav$/i.test(track.file?.name||'')||track.file.size>50*1024*1024){setError('Каждый аудиофайл должен быть WAV и не превышать 50 МБ.');return;}if(!track.title.trim()||!track.artist.trim()){setError('Укажи название трека и исполнителя для каждой дорожки.');return;}}
+    for(const track of tracks){if(!/\.wav$/i.test(track.file?.name||'')||track.file.size>50*1024*1024){setError('Каждый аудиофайл должен быть WAV и не превышать 50 МБ.');return;}if(!track.title.trim()||!track.artist.trim()){setError('Укажи название трека и исполнителя для каждой дорожки.');return;}}
     if(!form.track_title.trim()||!form.genre.trim()||!form.release_date||!form.release_year){setError('Заполни название релиза, жанр, год и дату релиза.');return;}
     setSending(true);const uploaded=[];
     try{
