@@ -170,24 +170,36 @@ export default function ArtistReleases({ user, profile }) {
     {notice && <p className="artist-success">{notice}</p>}
     {error && <p className="admin-error" role="alert">{error}</p>}
     {showForm && <form className="release-submit-form" onSubmit={submit}>
-      <div className="release-form-top"><div><span>NEW RELEASE</span><h3>НОВЫЙ РЕЛИЗ</h3></div><span>SonoraLab</span></div>
-      <div className="release-form-grid">
-        <label>Название трека *<input required value={form.track_title} onChange={e=>update('track_title',e.target.value)} placeholder="Название релиза"/></label>
-        <label>Версия / Remix<input value={form.version} onChange={e=>update('version',e.target.value)} placeholder="Radio Edit, Remix..."/></label>
-        <label>Жанр *<input required value={form.genre} onChange={e=>update('genre',e.target.value)} placeholder="Pop, Hip-Hop, Electronic..."/></label>
-        <label>Featuring<input value={form.featuring} onChange={e=>update('featuring',e.target.value)} placeholder="Имя приглашённого артиста"/></label>
-        <label>Язык трека<input value={form.language} onChange={e=>update('language',e.target.value)} placeholder="Русский, English..."/></label>
-        <label>Тип релиза<select value={form.release_type} onChange={e=>update('release_type',e.target.value)}><option value="single">Сингл</option><option value="ep">EP</option><option value="album">Альбом</option></select></label>
-        <label>Желаемая дата релиза<input type="date" value={form.release_date} onChange={e=>update('release_date',e.target.value)}/></label>
-        <label>ISRC (если есть)<input value={form.isrc} onChange={e=>update('isrc',e.target.value)} placeholder="Необязательно"/></label>
+      <div className="release-form-top">
+        <div><span>NEW RELEASE / SONORALAB</span><h3>НОВЫЙ РЕЛИЗ</h3><p>Заполни информацию о музыке и прикрепи исходные файлы.</p></div>
+        <span className="release-form-brand">SONORA<br/>RELEASE HUB</span>
       </div>
-      <label className="release-notes-label">Комментарий для команды<textarea rows="3" value={form.notes} onChange={e=>update('notes',e.target.value)} placeholder="Дополнительная информация о релизе"/></label>
-      <div className="release-file-grid">
-        <label className="release-file-input"><ImageIcon size={22}/><b>ОБЛОЖКА *</b><span>{cover ? cover.name : 'JPG / PNG / WebP · до 15 МБ'}</span>{coverPreview && <img className="release-upload-cover-preview" src={coverPreview} alt="Предпросмотр обложки"/>}<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setCover(e.target.files?.[0] || null)}/></label>
-        <label className="release-file-input"><FileAudio size={22}/><b>АУДИОФАЙЛ *</b><span>{audio ? audio.name : 'WAV / FLAC / MP3 / M4A · до 90 МБ'}</span>{audioPreview && <audio className="release-upload-audio-preview" controls preload="metadata" src={audioPreview}/>}<input type="file" accept="audio/*,.wav,.flac,.mp3,.m4a" onChange={e=>setAudio(e.target.files?.[0] || null)}/></label>
+      <div className="release-form-section">
+        <div className="release-form-section-title"><span>01</span><div><b>ИНФОРМАЦИЯ О РЕЛИЗЕ</b><small>Основные данные для музыкальных площадок</small></div></div>
+        <div className="release-form-grid">
+          <label className="release-field-wide">Название трека *<input required value={form.track_title} onChange={e=>update('track_title',e.target.value)} placeholder="Например, Ночной город"/></label>
+          <label>Версия / Remix<input value={form.version} onChange={e=>update('version',e.target.value)} placeholder="Original, Radio Edit, Remix"/></label>
+          <label>Featuring<input value={form.featuring} onChange={e=>update('featuring',e.target.value)} placeholder="Имя приглашённого артиста"/></label>
+          <label>Жанр *<select required value={form.genre} onChange={e=>update('genre',e.target.value)}><option value="">Выбери жанр</option><option>Pop</option><option>Hip-Hop / Rap</option><option>Electronic</option><option>R&B</option><option>Rock</option><option>Alternative</option><option>Dance</option><option>House</option><option>Techno</option><option>Phonk</option><option>Drill</option><option>Indie</option><option>Jazz</option><option>Другой</option></select></label>
+          <label>Язык трека<select value={form.language} onChange={e=>update('language',e.target.value)}><option value="">Выбери язык</option><option>Русский</option><option>English</option><option>Українська</option><option>Instrumental</option><option>Другой</option></select></label>
+          <label>Тип релиза<select value={form.release_type} onChange={e=>update('release_type',e.target.value)}><option value="single">Сингл</option><option value="ep">EP</option><option value="album">Альбом</option></select></label>
+          <label>Желаемая дата релиза<input type="date" value={form.release_date} onChange={e=>update('release_date',e.target.value)}/></label>
+          <label>ISRC <span className="release-optional">(если уже есть)</span><input value={form.isrc} onChange={e=>update('isrc',e.target.value)} placeholder="Код ISRC — необязательно"/></label>
+        </div>
+        <label className="release-notes-label">Комментарий для команды<textarea rows="3" value={form.notes} onChange={e=>update('notes',e.target.value)} placeholder="Дополнительная информация, пожелания или детали релиза..."/></label>
       </div>
-      <p className="release-file-hint">Загруженные файлы доступны только тебе и команде лейбла. Отправка не означает автоматическую публикацию.</p>
-      <button className="button button-dark submit-button" disabled={sending}>{sending?'Загружаем файлы и отправляем...':'Отправить на проверку'} <ArrowUpRight size={16}/></button>
+      <div className="release-form-section release-assets-section">
+        <div className="release-form-section-title"><span>02</span><div><b>ФАЙЛЫ РЕЛИЗА</b><small>Добавь обложку и мастер-файл аудио</small></div></div>
+        <div className="release-file-grid">
+          <label className={'release-file-input ' + (cover ? 'has-file' : '')}><ImageIcon size={22}/><b>ОБЛОЖКА *</b><span>{cover ? cover.name : 'JPG / PNG / WebP · до 15 МБ'}</span>{coverPreview && <img className="release-upload-cover-preview" src={coverPreview} alt="Предпросмотр обложки"/>}<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setCover(e.target.files?.[0] || null)}/></label>
+          <label className={'release-file-input ' + (audio ? 'has-file' : '')}><FileAudio size={22}/><b>АУДИОФАЙЛ *</b><span>{audio ? audio.name : 'WAV / FLAC / MP3 / M4A · до 90 МБ'}</span>{audioPreview && <audio className="release-upload-audio-preview" controls preload="metadata" src={audioPreview}/>}<input type="file" accept="audio/*,.wav,.flac,.mp3,.m4a" onChange={e=>setAudio(e.target.files?.[0] || null)}/></label>
+        </div>
+        <p className="release-file-hint">Файлы будут доступны только тебе и команде SonoraLab. Отправка не означает автоматическую публикацию.</p>
+      </div>
+      <div className="release-form-submit">
+        <div className="release-form-section-title"><span>03</span><div><b>ОТПРАВКА НА ПРОВЕРКУ</b><small>Команда SonoraLab проверит данные и материалы</small></div></div>
+        <button className="button button-dark submit-button" disabled={sending}>{sending?'Загружаем файлы и отправляем...':'Отправить релиз на проверку'} <ArrowUpRight size={16}/></button>
+      </div>
     </form>}
     <div className="release-list-head"><h3>ИСТОРИЯ РЕЛИЗОВ</h3><button onClick={load} disabled={loading}><RefreshCw size={14}/> Обновить</button></div>
     {loading ? <div className="release-empty">Загружаем релизы...</div> : rows.length===0 ? <div className="release-empty"><Disc3 size={28}/><b>ЗДЕСЬ ПОЯВЯТСЯ ТВОИ РЕЛИЗЫ</b><span>Отправь первый релиз через форму выше.</span></div> :
