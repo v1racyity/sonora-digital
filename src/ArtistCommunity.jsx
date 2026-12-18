@@ -93,7 +93,7 @@ export default function ArtistCommunity({ user, initialSection = 'support' }) {
         created_at: '2026-12-05T12:00:00.000Z',
         version: '0.4'
       };
-      setNews([newYearPart1Post, verificationOpenPost, smoothPost, experiencePost, verifiedPost, updatePost, launchPost, ...(data || []).filter(post => ![newYearPart1Post.id, launchPost.id, updatePost.id, verifiedPost.id, experiencePost.id, smoothPost.id, verificationOpenPost.id].includes(post.id))]);
+      setNews([newYearPart1Post, verificationOpenPost, smoothPost, experiencePost, verifiedPost, updatePost, launchPost, ...(data || []).filter(post => ![newYearPart1Post.id, launchPost.id, updatePost.id, verifiedPost.id, experiencePost.id, smoothPost.id, verificationOpenPost.id].includes(post.id))].sort((a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()));
     }
   }, []);
 
