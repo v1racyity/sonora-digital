@@ -261,7 +261,9 @@ export default function AdminPanel({ onHome }) {
       <button className={activeSection === "verification" ? "active" : ""} onClick={() => { setActiveSection("verification"); setSelected(null); loadArtistProfiles(); }}>Верификация</button>
       <button className={activeSection === "experience" ? "active" : ""} onClick={() => { setActiveSection("experience"); setSelected(null); }}>Тексты и уведомления</button>
       <button className={activeSection === "support" ? "active" : ""} onClick={() => { setActiveSection("support"); setSelected(null); }}>Поддержка</button>
-      <button className={activeSection === "distribution" ? "active" : ""} onClick={() => { setActiveSection("distribution"); setSelected(null); }}>Distribution System</button>\n      <button className={activeSection === "bans" ? "active" : ""} onClick={() => { setActiveSection("bans"); setSelected(null); loadBanData(); }}><Ban size={14}/> Баны</button>
+      <button className={activeSection === "distribution" ? "active" : ""} onClick={() => { setActiveSection("distribution"); setSelected(null); }}>Distribution System</button>
+      <button className={activeSection === "activity" ? "active" : ""} onClick={() => { setActiveSection("activity"); setSelected(null); }}>Журнал событий</button>
+      <button className={activeSection === "bans" ? "active" : ""} onClick={() => { setActiveSection("bans"); setSelected(null); loadBanData(); }}><Ban size={14}/> Баны</button>
     </aside>
     <section className="admin-content sonora-admin-content">
     {activeSection === "overview" ? <AdminOverview onNavigate={setActiveSection}/> : activeSection === "activity" ? <AdminActivityLog /> : activeSection === "bans" ? <>
