@@ -47,7 +47,9 @@ function audioContentType(file) {
 export default function ArtistReleases({ user, profile }) {
   const [form,setForm] = useState(initial);
   const [cover,setCover] = useState(null);
-  const [audio,setAudio] = useState(null);\n  const [tracks,setTracks] = useState([]);\n  const [coverAiUsed,setCoverAiUsed] = useState(false);
+  const [audio,setAudio] = useState(null);
+  const [tracks,setTracks] = useState([]);
+  const [coverAiUsed,setCoverAiUsed] = useState(false);
   const [rows,setRows] = useState([]);
   const [covers,setCovers] = useState({});
   const [audioUrls,setAudioUrls] = useState({});
@@ -151,36 +153,52 @@ export default function ArtistReleases({ user, profile }) {
     {notice && <p className="artist-success">{notice}</p>}
     {error && <p className="admin-error" role="alert">{error}</p>}
     {showForm && <form className="release-submit-form" onSubmit={submit}>
-      <div className="release-form-top">
-        <div><span>NEW RELEASE / SONORALAB</span><h3>НОВЫЙ РЕЛИЗ</h3><p>Заполни информацию о музыке и прикрепи исходные файлы.</p></div>
-        <span className="release-form-brand">SONORA<br/>RELEASE HUB</span>
-      </div>
+      <div className="release-form-top"><div><span>NEW RELEASE / SONORALAB</span><h3>НОВЫЙ РЕЛИЗ</h3><p>Полная подготовка релиза к дистрибуции.</p></div><span className="release-form-brand">SONORA<br/>RELEASE HUB</span></div>
       <div className="release-form-section">
-        <div className="release-form-section-title"><span>01</span><div><b>ИНФОРМАЦИЯ О РЕЛИЗЕ</b><small>Основные данные для музыкальных площадок</small></div></div>
+        <div className="release-form-section-title"><span>01</span><div><b>ОСНОВНАЯ ИНФОРМАЦИЯ</b><small>Общие сведения о релизе</small></div></div>
         <div className="release-form-grid">
-          <label className="release-field-wide">Название трека *<input required value={form.track_title} onChange={e=>update('track_title',e.target.value)} placeholder="Например, Ночной город"/></label>
-          <label>Версия / Remix<input value={form.version} onChange={e=>update('version',e.target.value)} placeholder="Original, Radio Edit, Remix"/></label>
-          <label>Featuring<input value={form.featuring} onChange={e=>update('featuring',e.target.value)} placeholder="Имя приглашённого артиста"/></label>
-          <label>Жанр *<select required value={form.genre} onChange={e=>update('genre',e.target.value)}><option value="">Выбери жанр</option><option>Pop</option><option>Hip-Hop / Rap</option><option>Electronic</option><option>R&B</option><option>Rock</option><option>Alternative</option><option>Dance</option><option>House</option><option>Techno</option><option>Phonk</option><option>Drill</option><option>Indie</option><option>Jazz</option><option>Другой</option></select></label>
-          <label>Язык трека<select value={form.language} onChange={e=>update('language',e.target.value)}><option value="">Выбери язык</option><option>Русский</option><option>English</option><option>Українська</option><option>Instrumental</option><option>Другой</option></select></label>
-          <label>Тип релиза<select value={form.release_type} onChange={e=>update('release_type',e.target.value)}><option value="single">Сингл</option><option value="ep">EP</option><option value="album">Альбом</option></select></label>
-          <label>Желаемая дата релиза<input type="date" value={form.release_date} onChange={e=>update('release_date',e.target.value)}/></label>
-          <label>ISRC <span className="release-optional">(если уже есть)</span><input value={form.isrc} onChange={e=>update('isrc',e.target.value)} placeholder="Код ISRC — необязательно"/></label>
+          <label className="release-field-wide">Формат релиза *<select required value={form.release_type} onChange={e=>update('release_type',e.target.value)}><option value="single">Сингл — 1 трек</option><option value="ep">EP — от 2 треков</option><option value="album">Альбом — от 2 треков</option></select></label>
+          <label className="release-field-wide">Название релиза *<input required value={form.track_title} onChange={e=>update('track_title',e.target.value)} placeholder="Название релиза"/></label>
+          <label>Основной артист<input value={profile.artist_name||''} readOnly/></label>
+          <label>Featuring<input value={form.featuring} onChange={e=>update('featuring',e.target.value)} placeholder="Приглашённые артисты"/></label>
+          <label>Жанр *<select required value={form.genre} onChange={e=>update('genre',e.target.value)}><option value="">Выберите жанр</option>{['Hip Hop/Rap','Pop','Electronic','R&B','Rock','Alternative','Dance','House','Techno','Trap','Drill','Phonk','Afrobeats','Reggaeton','Latin','Pop Rock','Indie Pop','Indie Rock','Metal','Punk','Jazz','Blues','Soul','Funk','Country','Folk','Classical','Soundtrack','Ambient','Lo-Fi','Children Music','Spoken Word','Другой'].map(x=><option key={x}>{x}</option>)}</select></label>
+          <label>Год релиза *<select required value={form.release_year} onChange={e=>update('release_year',e.target.value)}>{Array.from({length:15},(_,i)=>String(new Date().getFullYear()-i)).map(y=><option key={y}>{y}</option>)}</select></label>
+          <label>Дата релиза *<input required type="date" value={form.release_date} onChange={e=>update('release_date',e.target.value)}/></label>
+          <label>Оригинальная дата релиза<input type="date" value={form.original_release_date} onChange={e=>update('original_release_date',e.target.value)}/></label>
+          <label>UPC <span className="release-optional">если уже есть</span><input value={form.upc} onChange={e=>update('upc',e.target.value)} placeholder="UPC / EAN"/></label>
+          <label>Язык по умолчанию<select value={form.language} onChange={e=>update('language',e.target.value)}><option value="">Выберите язык</option><option>Русский</option><option>English</option><option>Українська</option><option>Instrumental</option><option>Другой</option></select></label>
         </div>
-        <label className="release-notes-label">Комментарий для команды<textarea rows="3" value={form.notes} onChange={e=>update('notes',e.target.value)} placeholder="Дополнительная информация, пожелания или детали релиза..."/></label>
+        <label className="release-notes-label">Комментарий модератору<textarea rows="3" value={form.moderator_comment} onChange={e=>update('moderator_comment',e.target.value)} placeholder="Пожелания, особенности релиза, информация для команды SonoraLab..."/></label>
       </div>
       <div className="release-form-section release-assets-section">
-        <div className="release-form-section-title"><span>02</span><div><b>ФАЙЛЫ РЕЛИЗА</b><small>Добавь обложку и мастер-файл аудио</small></div></div>
-        <div className="release-file-grid">
-          <label className={'release-file-input ' + (cover ? 'has-file' : '')}><ImageIcon size={22}/><b>ОБЛОЖКА *</b><span>{cover ? cover.name : 'JPG / PNG / WebP · до 15 МБ'}</span>{coverPreview && <img className="release-upload-cover-preview" src={coverPreview} alt="Предпросмотр обложки"/>}<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setCover(e.target.files?.[0] || null)}/></label>
-          <label className={'release-file-input ' + (audio ? 'has-file' : '')}><FileAudio size={22}/><b>АУДИОФАЙЛ *</b><span>{audio ? audio.name : 'WAV / FLAC / MP3 / M4A · до 90 МБ'}</span>{audioPreview && <audio className="release-upload-audio-preview" controls preload="metadata" src={audioPreview}/>}<input type="file" accept="audio/*,.wav,.flac,.mp3,.m4a" onChange={e=>setAudio(e.target.files?.[0] || null)}/></label>
-        </div>
-        <p className="release-file-hint">Файлы будут доступны только тебе и команде SonoraLab. Отправка не означает автоматическую публикацию.</p>
+        <div className="release-form-section-title"><span>02</span><div><b>ОБЛОЖКА РЕЛИЗА</b><small>3000 × 3000 px · JPG / PNG / WebP · до 10 МБ</small></div></div>
+        <div className="release-file-grid"><label className={'release-file-input '+(cover?'has-file':'')}><ImageIcon size={22}/><b>ЗАГРУЗИТЬ ОБЛОЖКУ *</b><span>{cover?cover.name:'Нажми, чтобы выбрать изображение'}</span>{coverPreview&&<img className="release-upload-cover-preview" src={coverPreview} alt="Предпросмотр обложки"/>}<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setCover(e.target.files?.[0]||null)}/></label></div>
+        <label className="release-ai-check"><input type="checkbox" checked={coverAiUsed} onChange={e=>setCoverAiUsed(e.target.checked)}/> <span><b>Использование ИИ при создании обложки</b><small>Отметь, если изображение или его элементы созданы с помощью ИИ.</small></span></label>
       </div>
-      <div className="release-form-submit">
-        <div className="release-form-section-title"><span>03</span><div><b>ОТПРАВКА НА ПРОВЕРКУ</b><small>Команда SonoraLab проверит данные и материалы</small></div></div>
-        <button className="button button-dark submit-button" disabled={sending}>{sending?'Загружаем файлы и отправляем...':'Отправить релиз на проверку'} <ArrowUpRight size={16}/></button>
+      <div className="release-form-section">
+        <div className="release-form-section-title"><span>03</span><div><b>ТРЕК-ЛИСТ</b><small>{form.release_type==='single'?'Для сингла нужен один WAV-файл':'Добавь WAV-файлы всех треков в правильном порядке'}</small></div></div>
+        <label className="release-track-add"><FileAudio size={20}/><b>Добавить аудиофайлы</b><small>WAV · до 50 МБ на каждый трек</small><input type="file" accept=".wav,audio/wav,audio/x-wav,audio/wave,audio/vnd.wave" multiple onChange={e=>{addTrackFiles(e.target.files);e.target.value='';}}/></label>
+        {tracks.length===0&&<p className="release-file-hint">Пока нет треков. Добавь один WAV для сингла или несколько для EP / альбома.</p>}
+        <div className="release-track-editor-list">{tracks.map((track,index)=><article className="release-track-editor" key={track.id}>
+          <div className="release-track-editor-head"><b>TRACK {String(index+1).padStart(2,'0')}</b><span>{track.filename}</span><button type="button" onClick={()=>removeTrack(track.id)}>Удалить</button></div>
+          <div className="release-form-grid">
+            <label>Название трека *<input required value={track.title} onChange={e=>updateTrack(track.id,'title',e.target.value)}/></label>
+            <label>Исполнитель *<input required value={track.artist} onChange={e=>updateTrack(track.id,'artist',e.target.value)}/></label>
+            <label>Версия / Remix<input value={track.version} onChange={e=>updateTrack(track.id,'version',e.target.value)} placeholder="Original / Radio Edit"/></label>
+            <label>Тип записи<select value={track.track_type} onChange={e=>updateTrack(track.id,'track_type',e.target.value)}><option>Original</option><option>Remix</option><option>Live</option><option>Instrumental</option><option>Acoustic</option></select></label>
+            <label>Автор текста<input value={track.author} onChange={e=>updateTrack(track.id,'author',e.target.value)} placeholder="Имя автора"/></label>
+            <label>Композитор<input value={track.composer} onChange={e=>updateTrack(track.id,'composer',e.target.value)} placeholder="Имя композитора"/></label>
+            <label>Язык трека<select value={track.language} onChange={e=>updateTrack(track.id,'language',e.target.value)}><option value="">Не указан</option><option>Русский</option><option>English</option><option>Українська</option><option>Instrumental</option><option>Другой</option></select></label>
+            <label>ISRC<input value={track.isrc} onChange={e=>updateTrack(track.id,'isrc',e.target.value)} placeholder="Если уже присвоен"/></label>
+            <label>Начало превью (сек.)<input type="number" min="0" value={track.preview_start} onChange={e=>updateTrack(track.id,'preview_start',e.target.value)}/></label>
+          </div>
+          <label className="release-notes-label">Текст песни / Lyrics<textarea rows="3" value={track.lyrics} onChange={e=>updateTrack(track.id,'lyrics',e.target.value)} placeholder="Текст песни или оставь пустым для инструментала"/></label>
+          <label className="release-ai-check"><input type="checkbox" checked={track.explicit} onChange={e=>updateTrack(track.id,'explicit',e.target.checked)}/> <span><b>Explicit content</b><small>В треке присутствует ненормативная лексика или взрослый контент.</small></span></label>
+          <div className="release-ai-usage"><b>Использование ИИ в треке</b>{[['vocal','Вокал'],['music','Музыка / бит'],['lyrics','Текст'],['other','Другое']].map(([key,label])=><label key={key}><input type="checkbox" checked={track.ai_usage.includes(key)} onChange={e=>updateTrack(track.id,'ai_usage',e.target.checked?[...track.ai_usage,key]:track.ai_usage.filter(x=>x!==key))}/>{label}</label>)}</div>
+        </article>)}</div>
       </div>
+      <div className="release-form-section"><div className="release-form-section-title"><span>04</span><div><b>ДОПОЛНИТЕЛЬНАЯ ИНФОРМАЦИЯ</b><small>Материалы для команды и модерации</small></div></div><label className="release-notes-label">Комментарий к релизу<textarea rows="3" value={form.notes} onChange={e=>update('notes',e.target.value)} placeholder="Дополнительные сведения, ссылки, пожелания..."/></label></div>
+      <div className="release-form-submit"><div className="release-form-section-title"><span>05</span><div><b>ОТПРАВКА НА МОДЕРАЦИЮ</b><small>Проверь данные и отправь релиз команде SonoraLab</small></div></div><button className="button button-dark submit-button" disabled={sending}>{sending?'Загружаем файлы и отправляем...':'Отправить релиз на модерацию'} <ArrowUpRight size={16}/></button></div>
     </form>}
     <div className="release-list-head"><h3>ИСТОРИЯ РЕЛИЗОВ</h3><button onClick={load} disabled={loading}><RefreshCw size={14}/> Обновить</button></div>
     {loading ? <div className="release-empty">Загружаем релизы...</div> : rows.length===0 ? <div className="release-empty"><Disc3 size={28}/><b>ЗДЕСЬ ПОЯВЯТСЯ ТВОИ РЕЛИЗЫ</b><span>Отправь первый релиз через форму выше.</span></div> :
