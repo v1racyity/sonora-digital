@@ -101,3 +101,23 @@
  .release-upload-cover-preview{width:76px;height:76px}
 }
 @media(max-width:380px){.release-file-grid{grid-template-columns:1fr}.release-submit-form .release-file-input{min-height:120px}}
+
+/* AetherLab-style full release metadata editor, restyled for SonoraLab */
+.release-ai-check{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:12px!important;padding:14px 16px;border:1px solid rgba(98,228,212,.2);border-radius:14px;background:rgba(98,228,212,.045)}
+.release-ai-check input,.release-ai-usage input{width:17px!important;min-width:17px!important;min-height:17px!important;height:17px;margin:2px 0 0;accent-color:#62e4d4}
+.release-ai-check span{display:flex;flex-direction:column;gap:4px}
+.release-ai-check b,.release-ai-usage>b{font-size:12px;color:#eaf7f4}
+.release-ai-check small{font-size:11px;color:#91aaa5;line-height:1.5}
+.release-track-add{position:relative;display:flex!important;align-items:center;justify-content:center;gap:8px!important;min-height:100px;padding:20px;border:1px dashed rgba(98,228,212,.45);border-radius:16px;background:rgba(98,228,212,.055);color:#62e4d4!important;cursor:pointer;text-align:center}
+.release-track-add small{color:#8fa5a1;font-size:11px}
+.release-track-add input{position:absolute!important;inset:0;opacity:0;cursor:pointer}
+.release-track-editor-list{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.release-track-editor{padding:17px;border:1px solid rgba(98,228,212,.2);border-radius:17px;background:rgba(255,255,255,.025)}
+.release-track-editor-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.release-track-editor-head>b{color:#62e4d4;font-size:11px;letter-spacing:1.5px}
+.release-track-editor-head>span{flex:1;min-width:120px;overflow-wrap:anywhere;color:#a7bab6;font-size:11px}
+.release-track-editor-head>button{padding:7px 10px;border:1px solid rgba(255,120,120,.25);border-radius:9px;background:rgba(255,100,100,.07);color:#ffb4ad;font-size:11px}
+.release-ai-usage{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px;border-radius:12px;background:rgba(255,255,255,.025)}
+.release-ai-usage>b{width:100%}
+.release-ai-usage label{display:flex!important;flex-direction:row!important;align-items:center;gap:6px!important;margin:0!important;font-size:11px!important}
+@media(max-width:640px){.release-track-editor{padding:13px}.release-track-editor .release-form-grid{grid-template-columns:1fr}.release-ai-usage{gap:8px}.release-track-add{min-height:86px}}
