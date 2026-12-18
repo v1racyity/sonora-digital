@@ -287,7 +287,7 @@ export default function AdminPanel({ onHome }) {
           <span className={ban.lifted_at ? 'admin-status approved' : 'admin-status rejected'}>{ban.lifted_at ? 'СНЯТ' : 'ВЫДАН'}</span>
         </article>)}</div>
       </>}
-    </> : activeSection === "support" ? <AdminSupport user={user} /> : activeSection === "experience" ? <AdminExperience /> : activeSection === "applications" ? <>
+    </> : activeSection === "distribution" ? <AdminDistribution /> : activeSection === "support" ? <AdminSupport user={user} /> : activeSection === "experience" ? <AdminExperience /> : activeSection === "applications" ? <>
     <div className="admin-list-head"><h2>ВХОДЯЩИЕ ЗАЯВКИ</h2><button onClick={loadApplications} disabled={loading}><RefreshCw size={15}/> Обновить</button></div>
     {error && <p className="admin-error" role="alert">{error}</p>}
     {loading ? <p className="admin-empty">Загружаем заявки...</p> : rows.length === 0 ? <p className="admin-empty">Заявок пока нет.</p> :
