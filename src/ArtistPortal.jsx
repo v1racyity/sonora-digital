@@ -4,6 +4,7 @@ import ArtistCommunity from './ArtistCommunity.jsx';
 import ArtistReleases from './ArtistReleases.jsx';
 import ArtistAlbums from './ArtistAlbums.jsx';
 import ArtistCalendar from './ArtistCalendar.jsx';
+import ArtistOverview from './ArtistOverview.jsx';
 import ArtistPlaylists from './ArtistPlaylists.jsx';
 import ArtistExperience from './ArtistExperience.jsx';
 import ArtistAnalytics from './ArtistAnalytics.jsx';
@@ -23,7 +24,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
-  const [activeTab, setActiveTab] = useState('releases');
+  const [activeTab, setActiveTab] = useState('overview');
   const [moreOpen, setMoreOpen] = useState(false);
 
   const loadProfile = async (currentUser) => {
@@ -169,8 +170,9 @@ export default function ArtistPortal({ onHome, onAdmin }) {
           <button className={activeTab === 'albums' ? 'active' : ''} onClick={() => {setActiveTab('albums');setMoreOpen(false);}}><Album size={17}/><span>Альбомы</span></button>
           <button className={activeTab === 'profile' ? 'active' : ''} onClick={() => {setActiveTab('profile');setMoreOpen(false);}}><UserRoundPen size={17}/><span>Профиль</span></button>
           <div className="artist-more-wrap">
-            <button className={'artist-more-button ' + (['support','news','lyrics','stats','finance','notifications','discography','achievements','verification','smartlinks','playlists','calendar','distribution'].includes(activeTab) ? 'active' : '')} onClick={() => setMoreOpen(v=>!v)} aria-label="Дополнительные разделы" aria-expanded={moreOpen}><MoreVertical size={19}/><span>Ещё</span></button>
+            <button className={'artist-more-button ' + (['overview','support','news','lyrics','stats','finance','notifications','discography','achievements','verification','smartlinks','playlists','calendar','distribution'].includes(activeTab) ? 'active' : '')} onClick={() => setMoreOpen(v=>!v)} aria-label="Дополнительные разделы" aria-expanded={moreOpen}><MoreVertical size={19}/><span>Ещё</span></button>
             {moreOpen && <div className="artist-more-menu">
+              <button className={activeTab === 'overview' ? 'active' : ''} onClick={() => {setActiveTab('overview');setMoreOpen(false);}}><Sparkles size={16}/> Обзор кабинета</button>
               <button className={activeTab === 'smartlinks' ? 'active' : ''} onClick={() => {setActiveTab('smartlinks');setMoreOpen(false);}}><Link2 size={16}/> Смарт-ссылки</button>
               <button className={activeTab === 'playlists' ? 'active' : ''} onClick={() => {setActiveTab('playlists');setMoreOpen(false);}}><Library size={16}/> Плейлисты</button>
               <button className={activeTab === 'calendar' ? 'active' : ''} onClick={() => {setActiveTab('calendar');setMoreOpen(false);}}><CalendarDays size={16}/> Календарь релизов</button>
@@ -189,6 +191,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
           </div>
         </aside>
         <div className="artist-tab-content sonora-artist-content">
+          {activeTab === 'overview' && <ArtistOverview user={user} profile={profile} onNavigate={setActiveTab}/>}
           {activeTab === 'releases' && <ArtistReleases user={user} profile={profile}/>}
           {activeTab === 'albums' && <ArtistAlbums user={user} profile={profile}/>}
           {activeTab === 'stats' && <ArtistAnalytics user={user} section="stats"/>}
