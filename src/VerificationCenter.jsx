@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { supabase } from './supabase.js';
-import { BadgeCheck, CheckCircle2, Clock3, RefreshCw, Send, ShieldCheck, XCircle } from 'lucide-react';
+import { Music2, CheckCircle2, Clock3, RefreshCw, Send, ShieldCheck, XCircle } from 'lucide-react';
 
 const requirements = [
   { key: 'artist_name', label: 'Указано сценическое имя' },
@@ -68,13 +68,13 @@ export function ArtistVerification({ user, profile, onRefreshProfile }) {
 
   return <section className="artist-feature-panel verification-center">
     <div className="artist-feature-heading">
-      <div><span className="workspace-kicker">SONORA VERIFIED</span><h2>ПОЛУЧИТЬ ВЕРИФИКАЦИЮ</h2></div>
+      <div><span className="workspace-kicker">SONORALAB · НОТКА</span><h2>ПОЛУЧИТЬ «НОТКУ»</h2></div>
       <button className="community-icon-button" onClick={() => { load(); onRefreshProfile?.(); }} disabled={loading} aria-label="Обновить"><RefreshCw size={15}/></button>
     </div>
     <p className="verification-description">Выполни требования и отправь заявку. Финальное решение всегда принимает администрация SonoraLab.</p>
     {error && <p className="admin-error" role="alert">{error}</p>}
     {notice && <p className="artist-success"><CheckCircle2 size={16}/>{notice}</p>}
-    {profile?.is_verified ? <div className="verification-state verification-approved"><BadgeCheck size={25}/><div><b>Твой профиль подтверждён</b><span>У тебя уже есть официальная отметка SONORA VERIFIED.</span></div></div> : null}
+    {profile?.is_verified ? <div className="verification-state verification-approved"><Music2 size={25}/><div><b>Твой профиль подтверждён</b><span>У тебя уже есть официальная отметка SONORALAB · НОТКА.</span></div></div> : null}
     {latest && !profile?.is_verified && <div className={'verification-state verification-' + latest.status}>
       {latest.status === 'approved' ? <CheckCircle2 size={22}/> : latest.status === 'rejected' ? <XCircle size={22}/> : <Clock3 size={22}/>}
       <div><b>{statusText[latest.status] || 'Заявка'}</b><span>{latest.status === 'pending' ? 'Администрация проверяет твой профиль. Повторно отправлять заявку не нужно.' : latest.status === 'rejected' ? (latest.review_note || 'Можно исправить профиль и подать заявку повторно.') : 'Решение принято администрацией.'}</span></div>
@@ -90,7 +90,7 @@ export function ArtistVerification({ user, profile, onRefreshProfile }) {
       </div>
       <div className="verification-actions">
         <button className="button button-dark" onClick={submit} disabled={!eligible || pending || sending || loading}>
-          <Send size={15}/>{sending ? 'Отправляем...' : pending ? 'Заявка на рассмотрении' : latest?.status === 'rejected' ? 'Подать повторно' : 'Подать заявку на Verified'}
+          <Send size={15}/>{sending ? 'Отправляем...' : pending ? 'Заявка на рассмотрении' : latest?.status === 'rejected' ? 'Подать повторно' : 'Подать заявку на «Нотку»'}
         </button>
         {!eligible && <p>Заполни профиль и добавь хотя бы один релиз, доставленный на музыкальные площадки. После этого кнопка подачи станет доступна.</p>}
       </div>
@@ -146,7 +146,7 @@ export function AdminVerification() {
   const history = requests.filter(request => request.status !== 'pending');
 
   return <section className="admin-verification-queue">
-    <div className="admin-list-head"><h2>ЗАЯВКИ НА VERIFIED</h2><button onClick={load} disabled={loading}><RefreshCw size={15}/> Обновить</button></div>
+    <div className="admin-list-head"><h2>ЗАЯВКИ НА «НОТКУ»</h2><button onClick={load} disabled={loading}><RefreshCw size={15}/> Обновить</button></div>
     <p className="verification-intro">Проверь профиль и релизы артиста. При одобрении система автоматически выдаст существующую галочку VERIFIED.</p>
     {error && <p className="admin-error" role="alert">{error}</p>}
     {notice && <p className="artist-success">{notice}</p>}
