@@ -7,9 +7,10 @@ import ArtistCalendar from './ArtistCalendar.jsx';
 import ArtistPlaylists from './ArtistPlaylists.jsx';
 import ArtistExperience from './ArtistExperience.jsx';
 import ArtistAnalytics from './ArtistAnalytics.jsx';
+import ArtistDistribution from './ArtistDistribution.jsx';
 import ArtistSmartLinks from './SmartLinks.jsx';
 import { ArtistVerification } from './VerificationCenter.jsx';
-import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, UserRound, MoreVertical, Disc3, Album, UserRoundPen, MessageCircle, Newspaper, Music2, FileText, BarChart3, Bell, Award, Library, Link2, Wallet, CalendarDays } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, UserRound, MoreVertical, Disc3, Album, UserRoundPen, MessageCircle, Newspaper, Music2, FileText, BarChart3, Bell, Award, Library, Link2, Wallet, CalendarDays, Radio } from 'lucide-react';
 
 const emptyProfile = { artist_name: '', country: '', genre: '', music_links: '', about: '', avatar_url: '', instagram_url: '', spotify_url: '', youtube_url: '', is_verified: false };
 
@@ -168,7 +169,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
           <button className={activeTab === 'albums' ? 'active' : ''} onClick={() => {setActiveTab('albums');setMoreOpen(false);}}><Album size={17}/><span>Альбомы</span></button>
           <button className={activeTab === 'profile' ? 'active' : ''} onClick={() => {setActiveTab('profile');setMoreOpen(false);}}><UserRoundPen size={17}/><span>Профиль</span></button>
           <div className="artist-more-wrap">
-            <button className={'artist-more-button ' + (['support','news','lyrics','stats','finance','notifications','discography','achievements','verification','smartlinks','playlists','calendar'].includes(activeTab) ? 'active' : '')} onClick={() => setMoreOpen(v=>!v)} aria-label="Дополнительные разделы" aria-expanded={moreOpen}><MoreVertical size={19}/><span>Ещё</span></button>
+            <button className={'artist-more-button ' + (['support','news','lyrics','stats','finance','notifications','discography','achievements','verification','smartlinks','playlists','calendar','distribution'].includes(activeTab) ? 'active' : '')} onClick={() => setMoreOpen(v=>!v)} aria-label="Дополнительные разделы" aria-expanded={moreOpen}><MoreVertical size={19}/><span>Ещё</span></button>
             {moreOpen && <div className="artist-more-menu">
               <button className={activeTab === 'smartlinks' ? 'active' : ''} onClick={() => {setActiveTab('smartlinks');setMoreOpen(false);}}><Link2 size={16}/> Смарт-ссылки</button>
               <button className={activeTab === 'playlists' ? 'active' : ''} onClick={() => {setActiveTab('playlists');setMoreOpen(false);}}><Library size={16}/> Плейлисты</button>
@@ -176,6 +177,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
               <button className={activeTab === 'lyrics' ? 'active' : ''} onClick={() => {setActiveTab('lyrics');setMoreOpen(false);}}><FileText size={16}/> Тексты песен</button>
               <button className={activeTab === 'stats' ? 'active' : ''} onClick={() => {setActiveTab('stats');setMoreOpen(false);}}><BarChart3 size={16}/> Статистика</button>
               <button className={activeTab === 'finance' ? 'active' : ''} onClick={() => {setActiveTab('finance');setMoreOpen(false);}}><Wallet size={16}/> Финансы</button>
+              <button className={activeTab === 'distribution' ? 'active' : ''} onClick={() => {setActiveTab('distribution');setMoreOpen(false);}}><Radio size={16}/> Дистрибуция</button>
               <button className={activeTab === 'notifications' ? 'active' : ''} onClick={() => {setActiveTab('notifications');setMoreOpen(false);}}><Bell size={16}/> Уведомления</button>
               <button className={activeTab === 'discography' ? 'active' : ''} onClick={() => {setActiveTab('discography');setMoreOpen(false);}}><Library size={16}/> Дискография</button>
               <button className={activeTab === 'achievements' ? 'active' : ''} onClick={() => {setActiveTab('achievements');setMoreOpen(false);}}><Award size={16}/> Достижения</button>
@@ -191,6 +193,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
           {activeTab === 'albums' && <ArtistAlbums user={user} profile={profile}/>}
           {activeTab === 'stats' && <ArtistAnalytics user={user} section="stats"/>}
           {activeTab === 'finance' && <ArtistAnalytics user={user} section="finance"/>}
+          {activeTab === 'distribution' && <ArtistDistribution user={user}/>}
           {['lyrics','notifications','discography','achievements'].includes(activeTab) && <ArtistExperience user={user} section={activeTab}/>}
           {activeTab === 'verification' && <ArtistVerification user={user} profile={profile} onRefreshProfile={() => loadProfile(user)}/>}
           {activeTab === 'profile' && <div className="artist-profile-panel">
