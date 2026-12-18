@@ -5,7 +5,7 @@ import { ArrowUpRight, Disc3, Upload, Music2, RefreshCw, FileAudio, Image as Ima
 
 const initial = { track_title:'', version:'', featuring:'', genre:'', language:'', release_type:'single', release_date:'', original_release_date:'', release_year:String(new Date().getFullYear()), upc:'', isrc:'', notes:'', moderator_comment:'' };
 const labels = {
-  submitted:'Отправлен', in_review:'На проверке', needs_changes:'Нужны правки',
+  draft:'Черновик', submitted:'Отправлен', in_review:'На проверке', needs_changes:'Нужны правки',
   approved:'Одобрен', delivered:'Доставлен', rejected:'Отклонён'
 };
 
