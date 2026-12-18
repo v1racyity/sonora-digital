@@ -5,6 +5,8 @@ import AdminPlaylists from './AdminPlaylists.jsx';
 import AdminExperience from './AdminExperience.jsx';
 import AdminSupport from './AdminSupport.jsx';
 import AdminDistribution from './AdminDistribution.jsx';
+import AdminOverview from './AdminOverview.jsx';
+import AdminActivityLog from './AdminActivityLog.jsx';
 import { AdminVerification } from './VerificationCenter.jsx';
 import { ArrowLeft, Check, X, RefreshCw, LogOut, ShieldCheck, Clock3, Users, BadgeCheck, Ban, ShieldOff, Music2 } from 'lucide-react';
 
@@ -22,7 +24,7 @@ export default function AdminPanel({ onHome }) {
   const [createPassword, setCreatePassword] = useState('');
   const [createBusy, setCreateBusy] = useState(false);
   const [createMessage, setCreateMessage] = useState('');
-  const [activeSection, setActiveSection] = useState('applications');
+  const [activeSection, setActiveSection] = useState('overview');
   const [metrics, setMetrics] = useState({ artists: 0, releases: 0 });
   const [artistRows, setArtistRows] = useState([]);
   const [artistLoading, setArtistLoading] = useState(false);
@@ -252,6 +254,7 @@ export default function AdminPanel({ onHome }) {
     </section>
     <div className="admin-dashboard-body">
     <aside className="admin-section-tabs sonora-admin-sidebar">
+      <button className={activeSection === "overview" ? "active" : ""} onClick={() => { setActiveSection("overview"); setSelected(null); }}>Обзор</button>
       <button className={activeSection === "applications" ? "active" : ""} onClick={() => { setActiveSection("applications"); setSelected(null); }}>Заявки артистов</button>
       <button className={activeSection === "releases" ? "active" : ""} onClick={() => { setActiveSection("releases"); setSelected(null); }}>Приём релизов</button>
       <button className={activeSection === "playlists" ? "active" : ""} onClick={() => { setActiveSection("playlists"); setSelected(null); }}>Плейлисты</button>
@@ -261,7 +264,7 @@ export default function AdminPanel({ onHome }) {
       <button className={activeSection === "distribution" ? "active" : ""} onClick={() => { setActiveSection("distribution"); setSelected(null); }}>Distribution System</button>\n      <button className={activeSection === "bans" ? "active" : ""} onClick={() => { setActiveSection("bans"); setSelected(null); loadBanData(); }}><Ban size={14}/> Баны</button>
     </aside>
     <section className="admin-content sonora-admin-content">
-    {activeSection === "bans" ? <>
+    {activeSection === "overview" ? <AdminOverview onNavigate={setActiveSection}/> : activeSection === "activity" ? <AdminActivityLog /> : activeSection === "bans" ? <>
       <div className="admin-list-head"><h2>УПРАВЛЕНИЕ БЛОКИРОВКАМИ</h2><button onClick={loadBanData} disabled={banLoading}><RefreshCw size={15}/> Обновить</button></div>
       <p className="verification-intro">Блокировка отключает возможность входа в аккаунт. Выдавай её только при наличии обоснованной причины.</p>
       {error && <p className="admin-error" role="alert">{error}</p>}
