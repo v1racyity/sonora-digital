@@ -99,7 +99,7 @@ export default function ArtistKaraoke({ user, profile }) {
       setTitle(project.title); setArtist(project.artist); setLyrics(project.lyrics || '');
       setTimes(Array.isArray(project.line_times) ? project.line_times : []);
       setDuration(Number(project.duration_seconds) || 0);
-      setAudioFile(new File([blob], project.title.replace(/[^\\p{L}\\p{N}_-]+/gu, '-') + '.wav', { type: 'audio/wav' }));
+      setAudioFile(new File([blob], 'karaoke-project.wav', { type: 'audio/wav' }));
       setAudioPath(project.audio_path); setSelectedProjectId(project.id);
       setActiveLine(0); setSelectedLine(-1); setCurrentTime(0); setMode('edit');
       setNotice('Проект открыт.');
