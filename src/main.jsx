@@ -13,6 +13,7 @@ import './admin-overview.css';
 import './release-details.css';
 import './artist-albums.css';
 import './homepage-sections.css';
+import './karaoke-studio.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
