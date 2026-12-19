@@ -81,7 +81,6 @@ export default function ArtistKaraoke({ user, profile }) {
       if (error) throw error;
       setSelectedProjectId(data.id);
       setAudioPath(data.audio_path);
-      setAudioFile(null);
       setProjects((old) => [data, ...old.filter((item) => item.id !== data.id)]);
       setNotice('Проект сохранён в твоём кабинете SonoraLab.');
     } catch (error) {
