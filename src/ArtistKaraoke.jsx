@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { supabase } from './supabase.js';
 import { AudioLines, Check, ChevronDown, CirclePlay, Download, FileAudio, FileText, Pause, RotateCcw, SkipBack, SkipForward, Upload, WandSparkles } from 'lucide-react';
 
 const formatClock = (value) => {
@@ -34,10 +35,87 @@ export default function ArtistKaraoke({ user, profile }) {
   const [playing, setPlaying] = useState(false);
   const [importName, setImportName] = useState('');
   const [notice, setNotice] = useState('');
+  const [projects, setProjects] = useState([]);
+  const [projectsLoading, setProjectsLoading] = useState(true);
+  const [savingProject, setSavingProject] = useState(false);
+  const [selectedProjectId, setSelectedProjectId] = useState(null);
+  const [audioPath, setAudioPath] = useState('');
   const audioRef = useRef(null);
   const linesRef = useRef(null);
   const lineItems = useMemo(() => lyrics.split(/\r?\n/).map((line) => line.trim()).filter(Boolean), [lyrics]);
   const syncedCount = times.filter((time) => time !== null && time !== undefined).length;
+
+  const loadProjects = async () => {
+    if (!user?.id) return;
+    setProjectsLoading(true);
+    const { data, error } = await supabase.from('karaoke_projects')
+      .select('id,title,artist,lyrics,line_times,audio_path,duration_seconds,updated_at')
+      .eq('user_id', user.id).order('updated_at', { ascending: false });
+    if (error) setNotice('Не удалось загрузить сохранённые проекты: ' + error.message);
+    else setProjects(data || []);
+    setProjectsLoading(false);
+  };
+
+  useEffect(() => { loadProjects(); }, [user?.id]);
+
+  const saveProject = async () => {
+    if (!user?.id) return setNotice('Войди в кабинет артиста, чтобы сохранять проекты.');
+    if (!title.trim() || !artist.trim() || !lineItems.length) return setNotice('Заполни название, имя артиста и текст песни.');
+    if (!audioFile && !audioPath) return setNotice('Добавь WAV-аудиофайл перед сохранением.');
+    setSavingProject(true);
+    setNotice('');
+    const id = selectedProjectId || crypto.randomUUID();
+    let path = audioPath;
+    try {
+      if (audioFile) {
+        path = user.id + '/' + id + '.wav';
+        const { error: uploadError } = await supabase.storage.from('sonora-karaoke')
+          .upload(path, audioFile, { upsert: true, contentType: 'audio/wav' });
+        if (uploadError) throw uploadError;
+      }
+      const { data, error } = await supabase.from('karaoke_projects').upsert({
+        id, user_id: user.id, title: title.trim(), artist: artist.trim(),
+        lyrics, line_times: times, audio_path: path, duration_seconds: duration,
+        updated_at: new Date().toISOString()
+      }, { onConflict: 'id' }).select('id,title,artist,lyrics,line_times,audio_path,duration_seconds,updated_at').single();
+      if (error) throw error;
+      setSelectedProjectId(data.id);
+      setAudioPath(data.audio_path);
+      setAudioFile(null);
+      setProjects((old) => [data, ...old.filter((item) => item.id !== data.id)]);
+      setNotice('Проект сохранён в твоём кабинете SonoraLab.');
+    } catch (error) {
+      setNotice('Не удалось сохранить проект: ' + (error.message || 'ошибка Supabase'));
+    } finally { setSavingProject(false); }
+  };
+
+  const openProject = async (project) => {
+    setNotice('Загружаем проект…');
+    try {
+      const { data, error } = await supabase.storage.from('sonora-karaoke').createSignedUrl(project.audio_path, 3600);
+      if (error) throw error;
+      const response = await fetch(data.signedUrl);
+      if (!response.ok) throw new Error('Не удалось скачать аудио.');
+      const blob = await response.blob();
+      setTitle(project.title); setArtist(project.artist); setLyrics(project.lyrics || '');
+      setTimes(Array.isArray(project.line_times) ? project.line_times : []);
+      setDuration(Number(project.duration_seconds) || 0);
+      setAudioFile(new File([blob], project.title.replace(/[^\\p{L}\\p{N}_-]+/gu, '-') + '.wav', { type: 'audio/wav' }));
+      setAudioPath(project.audio_path); setSelectedProjectId(project.id);
+      setActiveLine(0); setSelectedLine(-1); setCurrentTime(0); setMode('edit');
+      setNotice('Проект открыт.');
+    } catch (error) { setNotice('Не удалось открыть проект: ' + (error.message || 'ошибка загрузки')); }
+  };
+
+  const deleteProject = async (project) => {
+    if (!window.confirm('Удалить проект «' + project.title + '»?')) return;
+    const { error } = await supabase.from('karaoke_projects').delete().eq('id', project.id).eq('user_id', user.id);
+    if (error) return setNotice('Не удалось удалить проект: ' + error.message);
+    await supabase.storage.from('sonora-karaoke').remove([project.audio_path]);
+    setProjects((old) => old.filter((item) => item.id !== project.id));
+    if (selectedProjectId === project.id) { setSelectedProjectId(null); setAudioPath(''); }
+    setNotice('Проект удалён.');
+  };
 
   useEffect(() => {
     if (!audioFile) { setAudioUrl(''); return undefined; }
@@ -90,7 +168,7 @@ export default function ArtistKaraoke({ user, profile }) {
   const startSync = () => {
     if (!audioFile) return setNotice('Добавь WAV-аудиофайл.');
     if (!title.trim() || !artist.trim() || !lineItems.length) return setNotice('Заполни название, имя артиста и текст песни.');
-    setTimes(lineItems.map(() => null)); setActiveLine(0); setSelectedLine(-1); setMode('edit'); setNotice('');
+    setTimes(lineItems.map(() => null)); setActiveLine(0); setSelectedLine(-1); setSelectedProjectId(null); setAudioPath(''); setMode('edit'); setNotice('');
     if (audioRef.current) { audioRef.current.currentTime = 0; audioRef.current.pause(); }
   };
   const exportTTML = () => {
@@ -119,13 +197,22 @@ export default function ArtistKaraoke({ user, profile }) {
 
   return <section className="sonora-karaoke">
     <div className="karaoke-heading"><div><span className="karaoke-eyebrow"><AudioLines size={15}/> SONORALAB / CREATOR TOOLS</span><h2>KARAOKE <em>STUDIO.</em></h2><p>Создавай синхронизированные тексты песен и готовь TTML-файлы для музыкальных площадок.</p></div><span className="karaoke-stamp">SONORA<br/>STUDIO / 01</span></div>
+    <div className="karaoke-saved-projects">
+      <div className="karaoke-card-heading"><span>МОИ ПРОЕКТЫ</span><span>{projects.length} СОХРАНЕНО</span></div>
+      {projectsLoading ? <p>Загружаем проекты…</p> : projects.length === 0 ? <p>Пока нет сохранённых проектов. Создай первый и нажми «Сохранить проект».</p> :
+        <div className="karaoke-project-list">{projects.map((project) => <div className="karaoke-project-row" key={project.id}>
+          <button onClick={() => openProject(project)}><b>{project.title}</b><span>{project.artist} · {new Date(project.updated_at).toLocaleDateString('ru-RU')}</span></button>
+          <button onClick={() => deleteProject(project)} aria-label={'Удалить проект ' + project.title}>Удалить</button>
+        </div>)}</div>}
+      <button className="karaoke-primary" onClick={saveProject} disabled={savingProject}>{savingProject ? 'Сохраняем…' : selectedProjectId ? 'Сохранить изменения' : 'Сохранить проект'}</button>
+    </div>
     <div className="karaoke-mode-switch"><button className={mode === 'edit' ? 'active' : ''} onClick={() => setMode('edit')}><WandSparkles size={16}/> Создать караоке</button><button className={mode === 'preview' ? 'active' : ''} onClick={() => setMode('preview')}><CirclePlay size={16}/> Предпросмотр</button></div>
     <div className="karaoke-editor-grid">
       <div className="karaoke-setup-card">
         <div className="karaoke-card-heading"><span>01 / TRACK DETAILS</span><span>ИНФОРМАЦИЯ</span></div>
         <label>Название трека<input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Название песни"/></label>
         <label>Имя артиста<input value={artist} onChange={(e) => setArtist(e.target.value)} onBlur={() => {}} placeholder="Имя артиста"/></label>
-        <div className="karaoke-upload"><input id="sonora-karaoke-audio" type="file" accept=".wav,audio/wav,audio/x-wav" onChange={(e) => { const file = e.target.files?.[0]; if (!file) return; if (!/^audio\/(wav|x-wav)$/.test(file.type) && !file.name.toLowerCase().endsWith('.wav')) { setNotice('Поддерживаются только WAV-файлы.'); e.target.value = ''; return; } if (file.size > 50 * 1024 * 1024) { setNotice('Размер аудио не должен превышать 50 МБ.'); e.target.value = ''; return; } setAudioFile(file); setNotice(''); }}/><label htmlFor="sonora-karaoke-audio"><FileAudio size={19}/><span><b>{audioFile ? audioFile.name : 'Загрузить аудиофайл'}</b><small>WAV · до 50 МБ</small></span><Upload size={17}/></label></div>
+        <div className="karaoke-upload"><input id="sonora-karaoke-audio" type="file" accept=".wav,audio/wav,audio/x-wav" onChange={(e) => { const file = e.target.files?.[0]; if (!file) return; if (!/^audio\/(wav|x-wav)$/.test(file.type) && !file.name.toLowerCase().endsWith('.wav')) { setNotice('Поддерживаются только WAV-файлы.'); e.target.value = ''; return; } if (file.size > 50 * 1024 * 1024) { setNotice('Размер аудио не должен превышать 50 МБ.'); e.target.value = ''; return; } setAudioFile(file); setAudioPath(''); setNotice(''); }}/><label htmlFor="sonora-karaoke-audio"><FileAudio size={19}/><span><b>{audioFile ? audioFile.name : 'Загрузить аудиофайл'}</b><small>WAV · до 50 МБ</small></span><Upload size={17}/></label></div>
         <label>Текст песни<textarea rows="9" value={lyrics} onChange={(e) => setLyrics(e.target.value)} placeholder="Каждую строку начинай с новой строки..."/></label>
         <button className="karaoke-primary" onClick={startSync}>Начать синхронизацию <ChevronDown size={16}/></button>
         <div className="karaoke-import"><label htmlFor="sonora-ttml-import"><FileText size={16}/> Импортировать TTML</label><input id="sonora-ttml-import" type="file" accept=".ttml,.xml" onChange={(e) => importTTML(e.target.files?.[0])}/>{importName && <small>{importName}</small>}</div>
