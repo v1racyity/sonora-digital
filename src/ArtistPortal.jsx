@@ -234,7 +234,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
           </section>}
           {activeTab === 'smartlinks' && <ArtistSmartLinks user={user} profile={profile}/>}
           {activeTab === 'playlists' && <ArtistPlaylists/>}
-          {activeTab === 'karaoke' && <ArtistKaraoke user={user} profile={profile}/ >}
+          {activeTab === 'karaoke' && <ArtistKaraoke user={user} profile={profile}/>}
           {activeTab === 'calendar' && <ArtistCalendar user={user}/>}
           {activeTab === 'support' && <ArtistCommunity user={user} initialSection="support" key="support"/>}
           {activeTab === 'news' && <ArtistCommunity user={user} initialSection="news" key="news"/>}
