@@ -172,3 +172,79 @@ input,textarea,select{color:var(--sl-text)}
  .admin-detail{padding:17px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* Homepage sections inspired by the ZVONKO Digital reference — SonoraLab identity */
+.smartlink-showcase{
+  display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(34px,6vw,82px);
+  padding-top:clamp(64px,9vw,118px);padding-bottom:clamp(64px,9vw,118px);
+  border-top:1px solid var(--sl-line);border-bottom:1px solid var(--sl-line);
+}
+.smartlink-preview{min-width:0;padding:16px;border:1px solid var(--sl-line);border-radius:20px;background:var(--sl-panel);box-shadow:0 24px 70px #0003}
+.smartlink-preview-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 5px 16px;color:var(--sl-muted);font-size:10px}
+.smartlink-window-dots{color:var(--sl-teal);letter-spacing:2px}
+.smartlink-preview-body{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px;align-items:center;padding:clamp(18px,3vw,34px);border:1px solid var(--sl-line);border-radius:13px;background:#191c1d}
+.smartlink-cover{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(145deg,#55d4ca,#176c68);color:#102a29;font-weight:800;font-size:12px;letter-spacing:2px;text-align:center}
+.smartlink-preview-info{min-width:0}.smartlink-label{color:var(--sl-teal);font-size:9px;font-weight:800;letter-spacing:1.5px}
+.smartlink-preview-info h3{margin:12px 0;color:var(--sl-text);font:800 clamp(20px,3vw,32px)/1.12 Manrope,sans-serif;letter-spacing:-1px}
+.smartlink-preview-info p{margin:0;color:var(--sl-muted);font-size:12px;line-height:1.7}
+.smartlink-platforms{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+.smartlink-platforms span{padding:7px 9px;border:1px solid var(--sl-line);border-radius:5px;color:var(--sl-text);font-size:8px;letter-spacing:.6px}
+.smartlink-copy h2{margin:24px 0 18px;color:var(--sl-text);font:800 clamp(38px,5.5vw,68px)/1 Manrope,sans-serif;letter-spacing:-.055em}
+.smartlink-copy h2 em{color:var(--sl-teal);font-style:normal}
+.smartlink-copy>p{max-width:480px;margin:0 0 27px;color:var(--sl-muted);font-size:15px;line-height:1.75}
+.partner-section{padding-top:clamp(70px,9vw,112px);padding-bottom:clamp(70px,9vw,112px)}
+.partner-content{align-items:flex-end}
+.partner-content h2{color:var(--sl-text);font:800 clamp(40px,6vw,74px)/.98 Manrope,sans-serif;letter-spacing:-.055em}
+.partner-content h2 em{color:var(--sl-teal);font-style:normal}
+.partner-copy p{color:var(--sl-muted);font-size:15px;line-height:1.75}
+.partner-names{border-color:var(--sl-line);color:var(--sl-muted)}
+.home-partner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:38px}
+.home-partner-card,.home-partner-more{min-width:0;min-height:230px;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(20px,3vw,30px);border:1px solid var(--sl-line);border-radius:16px;background:var(--sl-panel);color:var(--sl-text)}
+.home-partner-card>span,.home-partner-more>span{color:var(--sl-teal);font-size:9px;font-weight:800;letter-spacing:1.4px}
+.home-partner-card strong{display:block;margin:30px 0 12px;color:var(--sl-text);font:800 clamp(24px,3vw,36px)/1 Manrope,sans-serif;letter-spacing:-1px}
+.home-partner-card .home-freshtunes{color:#8edfd8}.home-partner-card .home-reboot{letter-spacing:2px}
+.home-partner-card p{margin:0 0 20px;color:var(--sl-muted);font-size:12px;line-height:1.6}
+.home-partner-card a{display:inline-flex;align-items:center;gap:8px;margin-top:auto;color:var(--sl-teal);font-size:11px;text-decoration:none}
+.home-partner-more{justify-content:space-between;background:linear-gradient(145deg,#173b3b,#202526)}
+.home-partner-more h3{margin:22px 0;color:var(--sl-text);font:800 clamp(22px,3vw,34px)/1.05 Manrope,sans-serif;letter-spacing:-1px}
+.home-partner-more h3 em{color:var(--sl-teal);font-style:normal}
+.home-partner-more button{display:inline-flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:var(--sl-teal);font-size:11px;font-weight:700}
+.news-section,.faq-section{padding-top:clamp(70px,9vw,112px);padding-bottom:clamp(70px,9vw,112px)}
+.news-heading h2,.faq-heading h2{color:var(--sl-text)}
+.news-feature{border:1px solid var(--sl-line);border-radius:18px;background:var(--sl-panel);color:var(--sl-text);padding:clamp(22px,4vw,46px)}
+.news-feature p,.news-feature li{color:var(--sl-muted)}
+.news-feature h3 em{color:var(--sl-teal)}
+.faq-list{display:grid;gap:12px}
+.faq-item{border:1px solid var(--sl-line);border-radius:15px;background:var(--sl-panel);overflow:hidden}
+.faq-question{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(18px,3vw,27px);border:0;background:transparent;color:var(--sl-text);text-align:left;font-size:clamp(15px,2vw,20px);font-weight:600;line-height:1.4}
+.faq-question>span{display:flex;align-items:flex-start;gap:17px}
+.faq-question small{flex:0 0 auto;color:var(--sl-teal);font-size:10px;letter-spacing:1px;padding-top:5px}
+.faq-question>svg{flex:0 0 auto;color:var(--sl-muted);transition:transform .2s}
+.faq-item-open .faq-question>svg{transform:rotate(180deg);color:var(--sl-teal)}
+.faq-answer{padding:0 clamp(18px,3vw,27px) 22px 55px}
+.faq-answer p{max-width:760px;margin:0;color:var(--sl-muted);font-size:13px;line-height:1.75}
+.footer{padding-top:clamp(45px,7vw,78px)}
+.footer-brand-column .footer-motto{display:inline-block;margin-top:22px;color:var(--sl-teal);font-size:9px;font-weight:800;letter-spacing:1.5px}
+.footer-links button{font-size:12px;line-height:1.5}
+.footer-social a{display:grid;place-items:center;width:44px;height:44px;border-radius:9px;background:var(--sl-teal);color:#102827}
+.footer-social a:hover{background:#75ddd4}
+@media(max-width:760px){
+ .smartlink-showcase{grid-template-columns:1fr;gap:28px;padding-top:60px;padding-bottom:60px}
+ .smartlink-preview{padding:10px;border-radius:15px}
+ .smartlink-preview-body{gap:13px;padding:14px}
+ .smartlink-preview-info h3{font-size:21px}
+ .smartlink-preview-info p{font-size:10px}
+ .smartlink-platforms{gap:5px;margin-top:12px}
+ .smartlink-platforms span{font-size:7px;padding:6px}
+ .home-partner-grid{grid-template-columns:1fr;gap:11px;margin-top:26px}
+ .home-partner-card,.home-partner-more{min-height:190px}
+ .faq-answer{padding-left:52px}
+}
+@media(max-width:420px){
+ .smartlink-preview-body{grid-template-columns:.72fr 1.28fr}
+ .smartlink-cover{font-size:9px}
+ .smartlink-cover svg{width:30px}
+ .faq-question>span{gap:10px}
+ .faq-answer{padding-left:42px}
+}
