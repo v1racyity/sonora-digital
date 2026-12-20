@@ -14,6 +14,7 @@ import './release-details.css';
 import './artist-albums.css';
 import './homepage-sections.css';
 import './karaoke-studio.css';
+import './sonora-zvonko-redesign.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
