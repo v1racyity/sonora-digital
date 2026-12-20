@@ -248,3 +248,35 @@ input,textarea,select{color:var(--sl-text)}
  .faq-question>span{gap:10px}
  .faq-answer{padding-left:42px}
 }
+
+
+/* FINAL OVERRIDES — enforce the graphite ZVONKO-inspired palette over legacy light styles */
+:root{color-scheme:dark!important;background:#1e2021!important;color:#d9e0e7!important}
+html,body,#root,.app-shell,main{background-color:#1e2021!important;color:#d9e0e7!important}
+body{background:#1e2021!important;color:#d9e0e7!important}
+.header,.header-inner,.nav,.nav-open{background-color:#1e2021!important;color:#d9e0e7!important;border-color:#3b4244!important}
+.announcement{background:#252a2b!important;color:#d9e0e7!important}
+.hero,.intro-section,.year-recap,.sonora-awards,.sonora-hall,.sonora-plans,.smartlink-showcase,.partner-section,.news-section,.faq-section,.apply-banner,.contact-section{background-color:#1e2021!important;color:#d9e0e7!important}
+.hero h1,.intro-content h2,.year-recap h2,.sonora-awards h2,.sonora-hall h2,.sonora-plans h2,.smartlink-copy h2,.partner-content h2,.news-heading h2,.faq-heading h2,.page-heading h1{color:#d9e0e7!important}
+.hero h1 em,.intro-content h2 span,.year-recap h2 em,.sonora-awards h2 em,.sonora-hall h2 em,.sonora-plans h2 em,.smartlink-copy h2 em,.partner-content h2 em{color:#4fc6bd!important}
+.hero-text,.intro-aside p,.principles p,.year-recap-intro,.sonora-awards-lead,.sonora-hall-lead,.sonora-plans-lead,.smartlink-copy>p,.partner-copy p,.page-heading>p{color:#aab4bd!important}
+.hero-note,.hero-note b{color:#cbd4da!important}
+.ticker{background:#252a2b!important;border-color:#3b4244!important}
+.ticker-track{color:#d9e0e7!important}
+.button-dark,.header-cta{background:#4fc6bd!important;color:#142322!important;border:1px solid #4fc6bd!important}
+.text-link,.nav-link,.login-link{color:#c3ccd2!important}
+.nav-link.active,.nav-link:hover,.login-link:hover{color:#4fc6bd!important}
+.hero-art{background:radial-gradient(ellipse at 50% 48%,#36bdb4 0%,#238d88 35%,#1b4848 70%,#1b2526 100%)!important}
+.year-recap-stat,.sonora-award-card,.sonora-hall-grid article,.sonora-plan-card,.smartlink-preview,.home-partner-card,.home-partner-more,.faq-item,.news-feature{background:#202324!important;border:1px solid #3b4244!important;color:#d9e0e7!important}
+.year-recap-stat strong,.sonora-award-card h3,.sonora-hall-grid strong,.sonora-plan-card h3,.faq-question{color:#d9e0e7!important}
+.year-recap-stat span,.year-recap-stat small,.sonora-award-card p,.sonora-hall-grid small,.sonora-plan-description,.sonora-plan-card li,.faq-answer p{color:#aab4bd!important}
+.footer{background:#191c1d!important;color:#d9e0e7!important;border-color:#3b4244!important}
+.footer-main>div:first-child p,.footer-links button,.footer-bottom{color:#aab4bd!important}
+.footer-links>span,.footer-social>span,.footer-bottom button{color:#4fc6bd!important}
+@media(max-width:650px){
+ .header,.nav{background:#1e2021!important}
+ .hero{background:#1e2021!important}
+ .hero h1{color:#d9e0e7!important}
+ .hero-text{color:#aab4bd!important}
+ .header-cta,.button-dark{background:#4fc6bd!important;color:#142322!important}
+}
