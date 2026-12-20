@@ -208,11 +208,27 @@ function App() {
         <div className="sonora-plans-trial"><span>✦</span><div><b>ОТКРЫТ ДОСТУП КО ВСЕМ ВОЗМОЖНОСТЯМ</b><p>SONORA ARTIST и SONORA PRO доступны бесплатно до 1 января 2027 года. Условия и стоимость подписок будут объявлены отдельно.</p></div><span>2026 — 2027</span></div>
       </section>
 
+      <section className="smartlink-showcase section-pad" id="smart-links">
+        <div className="smartlink-preview">
+          <div className="smartlink-preview-bar"><span className="smartlink-window-dots">● ● ●</span><span>sonoralab.link / release</span><span>↗</span></div>
+          <div className="smartlink-preview-body">
+            <div className="smartlink-cover"><AudioLines size={42}/><span>SONORA<br/>RELEASE</span></div>
+            <div className="smartlink-preview-info"><span className="smartlink-label">SONORALAB SMART LINK</span><h3>Одна ссылка.<br/>Вся твоя музыка.</h3><p>Собери площадки в одном месте и делись релизом со слушателями.</p><div className="smartlink-platforms"><span>Я.МУЗЫКА</span><span>VK</span><span>APPLE</span><span>SPOTIFY</span></div></div>
+          </div>
+        </div>
+        <div className="smartlink-copy"><span className="eyebrow"><span className="eyebrow-line"/> SONORALAB / SMART LINKS</span><h2>ТВОЙ РЕЛИЗ.<br/><em>ОДНА ССЫЛКА.</em></h2><p>Создавай персональные страницы релизов, объединяй ссылки на стриминговые площадки и делись музыкой в социальных сетях. Инструмент доступен в кабинете артиста.</p><button className="button button-dark" onClick={() => go('login')}>Открыть кабинет <ArrowUpRight size={17}/></button></div>
+      </section>
+
       <section className="partner-section section-pad" id="partners">
         <div className="section-kicker">02 / DISTRIBUTION NETWORK</div>
         <div className="partner-content">
-          <div><span className="eyebrow"><span className="eyebrow-line"/> GLOBAL DISTRIBUTION</span><h2>ТВОЯ МУЗЫКА<br/>ЗВУЧИТ <em>ШИРЕ.</em></h2></div>
-          <div className="partner-copy"><p>SonoraLab развивает партнёрскую сеть и открыта к сотрудничеству с цифровыми дистрибьюторами, чтобы помогать артистам выпускать музыку и находить слушателей на музыкальных площадках.</p><div className="partner-names"><span>ПАРТНЁРСКАЯ СЕТЬ ФОРМИРУЕТСЯ</span><span>НОВОСТИ — ПОСЛЕ ПОДТВЕРЖДЕНИЯ</span></div></div>
+          <div><span className="eyebrow"><span className="eyebrow-line"/> OUR PARTNERS</span><h2>СИЛЬНЕЕ<br/><em>ВМЕСТЕ.</em></h2></div>
+          <div className="partner-copy"><p>Мы сотрудничаем с музыкальными дистрибьюторами, которые помогают артистам SonoraLab выпускать музыку и находить свою аудиторию. Партнёрства указываем только после подтверждения.</p><div className="partner-names"><span>ЦИФРОВАЯ ДИСТРИБУЦИЯ</span><span>ПРОВЕРЕННЫЕ ПАРТНЁРСТВА</span></div></div>
+        </div>
+        <div className="home-partner-grid">
+          <article className="home-partner-card"><span>01 / DISTRIBUTION</span><strong className="home-freshtunes">FreshTunes</strong><p>Цифровая музыкальная дистрибуция.</p><a href="https://freshtunes.com/" target="_blank" rel="noreferrer">Официальный сайт <ArrowUpRight size={15}/></a></article>
+          <article className="home-partner-card"><span>02 / DISTRIBUTION</span><strong className="home-reboot">РЕБУТ</strong><p>Музыкальная дистрибуция для артистов.</p><a href="https://rebootdistribution.ru/" target="_blank" rel="noreferrer">Официальный сайт <ArrowUpRight size={15}/></a></article>
+          <article className="home-partner-more"><span>SONORALAB / NETWORK</span><h3>ОТКРЫТЫ<br/>К НОВЫМ<br/><em>СВЯЗЯМ.</em></h3><button onClick={() => go('partners')}>Все партнёры <ArrowUpRight size={16}/></button></article>
         </div>
       </section>
 
@@ -326,7 +342,7 @@ function App() {
 
     {page === 'contact' && <main className="inner-page contact-page"><div className="page-heading"><div className="eyebrow"><span className="eyebrow-line"/> SonoraLab / CONTACT</div><h1>БУДЕМ<br/><em>НА СВЯЗИ.</em></h1><p>По вопросам сотрудничества и другим обращениям.</p></div><div className="contact-card"><div><span>GENERAL INQUIRIES</span><h2>EMAIL ДЛЯ СВЯЗИ СКОРО</h2><p>Почта будет активирована после подключения домена.</p></div><button className="round-link" onClick={()=>go('apply')}><ArrowUpRight/></button></div><button className="back-link" onClick={()=>go('home')}><ArrowLeft size={15}/> На главную</button></main>}
 
-    <footer className="footer"><div className="footer-main"><div><Brand onClick={()=>go('home')}/><p>Независимость звучит по-разному.<br/>Найди свой голос вместе с нами.</p></div><div className="footer-links"><span>НАВИГАЦИЯ</span><button onClick={()=>go('home')}>Главная</button><button onClick={()=>go('partners')}>Партнёры</button><button onClick={()=>go('apply')}>Артистам</button><button onClick={()=>go('contact')}>Контакты</button></div><div className="footer-links"><span>КАБИНЕТ</span><button onClick={()=>go('login')}>Вход для артистов</button><button onClick={()=>go('login')}>Администрация</button></div><div className="footer-social"><span>FOLLOW THE SOUND</span><a href="https://instagram.com" target="_blank" rel="noreferrer"><Instagram size={18}/></a></div></div><div className="footer-bottom"><span>© 2026 SonoraLab. ALL RIGHTS RESERVED.</span><span>INDEPENDENT BY NATURE.</span><button onClick={()=>go('home')}>BACK TO TOP ↑</button></div></footer>
+    <footer className="footer"><div className="footer-main"><div className="footer-brand-column"><Brand onClick={()=>go('home')}/><p>Независимый музыкальный лейбл.<br/>Помогаем твоему звуку находить слушателей.</p><span className="footer-motto">INDEPENDENT BY NATURE.</span></div><div className="footer-links"><span>МЕНЮ</span><button onClick={()=>go('home')}>Главная</button><button onClick={()=>go('partners')}>Партнёры</button><button onClick={()=>go('apply')}>Артистам</button><button onClick={()=>go('contact')}>Контакты</button></div><div className="footer-links"><span>ПЛАТФОРМА</span><button onClick={()=>go('login')}>Кабинет артиста</button><button onClick={()=>{go('home');setTimeout(()=>document.getElementById('news')?.scrollIntoView({behavior:'smooth'}),50);}}>Новости</button><button onClick={()=>{go('home');setTimeout(()=>document.getElementById('faq')?.scrollIntoView({behavior:'smooth'}),50);}}>FAQ</button><button onClick={()=>{go('home');setTimeout(()=>document.getElementById('smart-links')?.scrollIntoView({behavior:'smooth'}),50);}}>Смарт-ссылки</button></div><div className="footer-social"><span>FOLLOW THE SOUND</span><a href="https://t.me/SonoraDigitalmusic" target="_blank" rel="noreferrer" aria-label="Telegram SonoraLab"><Send size={18}/></a></div></div><div className="footer-bottom"><span>© 2026 SonoraLab. ALL RIGHTS RESERVED.</span><span>СОЗДАНО ДЛЯ МУЗЫКИ.</span><button onClick={()=>go('home')}>НАВЕРХ ↑</button></div></footer>
   </div>;
 }
 
