@@ -6,6 +6,7 @@ import AdminExperience from './AdminExperience.jsx';
 import AdminSupport from './AdminSupport.jsx';
 import AdminDistribution from './AdminDistribution.jsx';
 import AdminOverview from './AdminOverview.jsx';
+import AdminSonoraMusic from './AdminSonoraMusic.jsx';
 import AdminActivityLog from './AdminActivityLog.jsx';
 import { AdminVerification } from './VerificationCenter.jsx';
 import { ArrowLeft, Check, X, RefreshCw, LogOut, ShieldCheck, Clock3, Users, BadgeCheck, Ban, ShieldOff, Music2 } from 'lucide-react';
@@ -262,11 +263,12 @@ export default function AdminPanel({ onHome }) {
       <button className={activeSection === "experience" ? "active" : ""} onClick={() => { setActiveSection("experience"); setSelected(null); }}>Тексты и уведомления</button>
       <button className={activeSection === "support" ? "active" : ""} onClick={() => { setActiveSection("support"); setSelected(null); }}>Поддержка</button>
       <button className={activeSection === "distribution" ? "active" : ""} onClick={() => { setActiveSection("distribution"); setSelected(null); }}>Distribution System</button>
+      <button className={activeSection === "sonoraMusic" ? "active" : ""} onClick={() => { setActiveSection("sonoraMusic"); setSelected(null); }}>SONORA MUSIC</button>
       <button className={activeSection === "activity" ? "active" : ""} onClick={() => { setActiveSection("activity"); setSelected(null); }}>Журнал событий</button>
       <button className={activeSection === "bans" ? "active" : ""} onClick={() => { setActiveSection("bans"); setSelected(null); loadBanData(); }}><Ban size={14}/> Баны</button>
     </aside>
     <section className="admin-content sonora-admin-content">
-    {activeSection === "overview" ? <AdminOverview onNavigate={setActiveSection}/> : activeSection === "activity" ? <AdminActivityLog /> : activeSection === "bans" ? <>
+    {activeSection === "sonoraMusic" ? <AdminSonoraMusic /> : activeSection === "overview" ? <AdminOverview onNavigate={setActiveSection}/> : activeSection === "activity" ? <AdminActivityLog /> : activeSection === "bans" ? <>
       <div className="admin-list-head"><h2>УПРАВЛЕНИЕ БЛОКИРОВКАМИ</h2><button onClick={loadBanData} disabled={banLoading}><RefreshCw size={15}/> Обновить</button></div>
       <p className="verification-intro">Блокировка отключает возможность входа в аккаунт. Выдавай её только при наличии обоснованной причины.</p>
       {error && <p className="admin-error" role="alert">{error}</p>}
