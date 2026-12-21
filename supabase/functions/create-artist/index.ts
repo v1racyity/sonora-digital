@@ -61,11 +61,9 @@ const handler = withSupabase({ auth: "user" }, async (req, ctx) => {
       });
       if (artistError) { await rollback(); return json({ error: "Не удалось создать профиль артиста: " + artistError.message }, 500); }
 
-      const { error: roleError } = await admin.from("user_roles").insert({ user_id: userId, role: "artist" });
-      if (roleError) { await rollback(); return json({ error: "Не удалось назначить роль артиста: " + roleError.message }, 500); }
+      // The auth.users trigger creates user_roles and profiles automatically.
+      // Do not insert them again: user_roles has one row per user_id.
 
-      const { error: legacyError } = await admin.from("profiles").insert({ id: userId, artist_name: application.artist_name });
-      if (legacyError) { await rollback(); return json({ error: "Не удалось создать базовый профиль: " + legacyError.message }, 500); }
     }
 
     return json({ success: true, email, artist_name: application.artist_name, user_id: userId, account_created: !isExisting, password_updated: isExisting, invitation_sent: false });
