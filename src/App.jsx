@@ -228,6 +228,7 @@ function App() {
         <div className="home-partner-grid">
           <article className="home-partner-card"><span>01 / DISTRIBUTION</span><strong className="home-freshtunes">FreshTunes</strong><p>Цифровая музыкальная дистрибуция.</p><a href="https://freshtunes.com/" target="_blank" rel="noreferrer">Официальный сайт <ArrowUpRight size={15}/></a></article>
           <article className="home-partner-card"><span>02 / DISTRIBUTION</span><strong className="home-reboot">РЕБУТ</strong><p>Музыкальная дистрибуция для артистов.</p><a href="https://rebootdistribution.ru/" target="_blank" rel="noreferrer">Официальный сайт <ArrowUpRight size={15}/></a></article>
+          <article className="home-partner-card"><span>03 / PLATFORM PARTNER</span><strong className="home-aetherlab">AetherLab</strong><p>Музыкальная платформа. SonoraLab представлен в AetherLab в роли лейбла.</p><button onClick={() => go('partners')}>Подробнее <ArrowUpRight size={15}/></button></article>
           <article className="home-partner-more"><span>SONORALAB / NETWORK</span><h3>ОТКРЫТЫ<br/>К НОВЫМ<br/><em>СВЯЗЯМ.</em></h3><button onClick={() => go('partners')}>Все партнёры <ArrowUpRight size={16}/></button></article>
         </div>
       </section>
@@ -315,12 +316,12 @@ function App() {
       <div className="page-heading">
         <div className="eyebrow"><span className="eyebrow-line"/> SonoraLab / PARTNERS</div>
         <h1>СИЛЬНЫЙ ЗВУК.<br/><em>НАДЁЖНЫЕ СВЯЗИ.</em></h1>
-        <p>Мы сотрудничаем с музыкальными дистрибьюторами, которые помогают нашим артистам выпускать музыку и находить свою аудиторию.</p>
+        <p>Мы развиваем сеть музыкальных дистрибьюторов и платформенных партнёров, которые помогают SonoraLab и нашим артистам расти.</p>
       </div>
       <section className="partners-intro">
         <span className="partners-kicker">OUR DISTRIBUTION PARTNERS</span>
         <h2>ВМЕСТЕ <em>РАЗВИВАЕМ</em><br/>НЕЗАВИСИМУЮ МУЗЫКУ.</h2>
-        <p>Знакомьтесь с компаниями, с которыми SonoraLab сотрудничает в сфере цифровой музыкальной дистрибуции.</p>
+        <p>Знакомьтесь с компаниями и музыкальными платформами, с которыми SonoraLab развивает профессиональные связи.</p>
       </section>
       <div className="partners-status">
         <div className="partners-status-mark"><Globe2 size={23}/></div>
@@ -334,6 +335,10 @@ function App() {
         <article className="partner-card">
           <div className="partner-card-index">02 / DIGITAL DISTRIBUTION</div>
           <div className="partner-card-main"><div className="partner-brand reboot-brand">РЕБУТ</div><p>Независимый сервис музыкальной дистрибуции для артистов.</p><a href="https://rebootdistribution.ru/" target="_blank" rel="noreferrer">Официальный сайт <ArrowUpRight size={16}/></a></div>
+        </article>
+        <article className="partner-card">
+          <div className="partner-card-index">03 / PLATFORM PARTNER</div>
+          <div className="partner-card-main"><div className="partner-brand aetherlab-brand">AetherLab</div><p>Музыкальная платформа, на которой SonoraLab получил роль лейбла. Партнёрство открывает возможности для профессионального взаимодействия и развития музыкальных проектов.</p></div>
         </article>
       </div>
       <div className="partners-cta"><div><span>LET'S WORK TOGETHER</span><h2>ОТКРЫТЫ К ДИАЛОГУ.</h2><p>Представляете музыкальный сервис или дистрибьютора? Свяжитесь с нами, чтобы обсудить сотрудничество.</p></div><button className="button button-dark" onClick={()=>go('contact')}>Связаться с нами <ArrowUpRight size={17}/></button></div>
