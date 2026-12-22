@@ -16,6 +16,7 @@ import './homepage-sections.css';
 import './karaoke-studio.css';
 import './sonora-complete-redesign.css';
 import './sonora-artist-v2.css';
+import './sonora-artist-studio.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
