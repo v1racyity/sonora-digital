@@ -112,3 +112,8 @@
   .sl-profile-copy { flex:1 1 160px; }
   .sl-panel { padding:14px 10px !important; }
 }
+
+
+.sl-top-logout{display:inline-flex!important;align-items:center;gap:7px;padding:9px 12px!important;border:1px solid #dce9e5!important;border-radius:9px;background:#fff!important;color:#42635e!important;font-size:10px;font-weight:800;cursor:pointer}
+.sl-top-logout:hover{border-color:#0fa99d!important;color:#087e74!important;background:#effbf8!important}
+@media(max-width:520px){.sl-top-logout{padding:8px!important}.sl-top-logout span{display:none}}
