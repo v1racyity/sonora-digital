@@ -1,0 +1,62 @@
+/* SonoraLab Artist Studio — complete workspace layout */
+.sl-studio{min-height:100vh;background:#f3f6f5;color:#102b2b;display:grid;grid-template-columns:264px minmax(0,1fr);font-family:inherit}
+.sl-rail{position:sticky;top:0;height:100vh;overflow:auto;background:#071c1c;color:#e9f7f4;padding:25px 17px 18px;display:flex;flex-direction:column;z-index:20}
+.sl-brand{display:flex;align-items:center;gap:12px;border:0;background:none;color:#f4fffd;text-align:left;padding:4px 8px 27px;font-weight:850;letter-spacing:.12em;font-size:15px}
+.sl-brand-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#12b6a8;color:#062c2b}
+.sl-brand small{display:block;font-size:9px;letter-spacing:.22em;color:#8ab5b0;margin-top:4px}
+.sl-rail-label,.sl-nav-caption{font-size:9px;letter-spacing:.2em;color:#6f9993;font-weight:800}
+.sl-rail-label{padding:0 11px 13px}
+.sl-nav{display:flex;flex-direction:column;gap:22px}
+.sl-nav-group{display:flex;flex-direction:column;gap:4px}
+.sl-nav-caption{padding:0 11px 7px}
+.sl-nav-item{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:11px;background:transparent;color:#a8c4c0;text-align:left;font:600 13px inherit;cursor:pointer;transition:.18s}
+.sl-nav-item:hover{background:#123432;color:white}
+.sl-nav-item.active{background:#123f3b;color:#6ce1d5}
+.sl-nav-item i{margin-left:auto;width:5px;height:5px;border-radius:50%;background:#4fe0d0}
+.sl-rail-bottom{margin-top:auto;padding-top:22px}
+.sl-help{padding:15px;border:1px solid #1c4945;background:#0c2927;border-radius:14px;display:flex;flex-direction:column;gap:6px}
+.sl-help-icon{color:#5dd9ce}.sl-help b{font-size:12px;color:#f1fffc}.sl-help small{font-size:10px;color:#86aaa5}
+.sl-help button{display:flex;align-items:center;gap:5px;align-self:flex-start;border:0;background:none;color:#65ded3;padding:8px 0 0;font-size:10px;font-weight:750}
+.sl-logout{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:12px;border:0;background:none;color:#9bb9b4;text-align:left;font-size:12px;cursor:pointer}
+.sl-main{min-width:0}
+.sl-topbar{height:66px;padding:0 clamp(20px,4vw,56px);background:#fff;border-bottom:1px solid #e3ece9;display:flex;align-items:center;justify-content:space-between;color:#71908b;font-size:9px;font-weight:850;letter-spacing:.17em}
+.sl-live-dot{display:inline-block;width:7px;height:7px;margin-right:9px;border-radius:50%;background:#13b7a8;box-shadow:0 0 0 4px #e0f8f4}
+.sl-top-divider{padding:0 8px;color:#b3c5c1}
+.sl-top-actions{display:flex;align-items:center;gap:12px}
+.sl-top-actions>button{border:0;background:none;color:#315b56;cursor:pointer}
+.sl-user-chip{display:flex;align-items:center;gap:9px!important;padding:6px 10px!important;border:1px solid #e5eeeb!important;border-radius:30px;font-size:11px;font-weight:700}
+.sl-mini-avatar{width:27px;height:27px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#d9f1ed;color:#087d74}
+.sl-mini-avatar img,.sl-profile-avatar img{width:100%;height:100%;object-fit:cover}
+.sl-content{max-width:1500px;margin:auto;padding:34px clamp(20px,4vw,56px) 22px}
+.sl-page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:25px}
+.sl-overline{font-size:9px;letter-spacing:.2em;font-weight:850;color:#0c978c}
+.sl-page-heading h1{margin:9px 0 5px;font-size:clamp(29px,4vw,47px);letter-spacing:-.055em;line-height:1.04;color:#102b2b}
+.sl-page-heading p{margin:0;color:#80938f;font-size:13px}
+.sl-heading-meta{padding:12px 15px;border:1px solid #dce9e5;background:#fff;border-radius:12px;min-width:140px}
+.sl-heading-meta span{display:block;font-size:8px;letter-spacing:.16em;color:#9aaba7;font-weight:800}
+.sl-heading-meta b{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:10px;letter-spacing:.08em;color:#087e72}
+.sl-heading-meta i{width:6px;height:6px;border-radius:50%;background:#15b8a8}
+.sl-profile-strip{display:flex;align-items:center;gap:17px;padding:21px 24px;border-radius:17px;background:linear-gradient(110deg,#073c3a,#087f78 70%,#11aa9d);color:#f3fffd;box-shadow:0 13px 30px #087f781c;margin-bottom:30px}
+.sl-profile-avatar{flex:0 0 64px;width:64px;height:64px;overflow:hidden;border:2px solid #b9f3eb;border-radius:17px;background:#e3f7f3;color:#087f76;display:grid;place-items:center}
+.sl-profile-copy{min-width:0}.sl-profile-copy>span{font-size:8px;letter-spacing:.2em;font-weight:850;color:#8ce9df}
+.sl-profile-copy h2{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:5px 0;font-size:24px;letter-spacing:-.04em}
+.sl-profile-copy h2 em{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:20px;background:#dffff8;color:#087b72;font-size:9px;font-style:normal;letter-spacing:.08em}
+.sl-profile-copy p{margin:0;color:#b9e6e0;font-size:12px}
+.sl-profile-actions{margin-left:auto}.sl-profile-actions button{display:flex;align-items:center;gap:7px;padding:10px 13px;border:1px solid #7ddbd1;border-radius:9px;background:#ffffff12;color:white;font-size:10px;font-weight:750;cursor:pointer}
+.sl-section-bar{display:flex;align-items:flex-end;justify-content:space-between;margin:0 0 13px;padding:0 2px}
+.sl-section-bar>div>span{font-size:8px;letter-spacing:.2em;font-weight:850;color:#9aaea9}
+.sl-section-bar h2{margin:4px 0 0;font-size:20px;letter-spacing:-.03em}
+.sl-section-index{font-size:9px;letter-spacing:.15em;color:#9aacaa;font-weight:800}
+.sl-panel{min-height:330px;padding:24px;background:#fff;border:1px solid #e5eeeb;border-radius:16px;box-shadow:0 8px 28px #123b3210}
+.sl-panel .artist-overview,.sl-panel .artist-release-workspace{width:100%}
+.sl-panel .artist-workspace-heading,.sl-panel .artist-overview-heading{margin-top:0}
+.sl-footer{display:flex;justify-content:space-between;gap:12px;padding:22px 3px 5px;color:#9aaba7;font-size:8px;font-weight:800;letter-spacing:.14em}
+.sl-panel .artist-overview-welcome{border-radius:13px}
+.sl-panel .artist-overview-metrics{gap:12px}
+.sl-panel .artist-overview-metrics article{border-radius:12px}
+.sl-panel .release-submit-form{border:1px solid #e3eeeb;border-radius:14px;overflow:hidden}
+.sl-panel .release-form-top{background:#073c3a}
+.sl-panel .artist-section-title{margin-top:0}
+.sl-studio .artist-success,.sl-studio .admin-error{margin:0 0 16px}
+@media(max-width:900px){.sl-studio{grid-template-columns:1fr}.sl-rail{position:relative;height:auto;max-height:none;padding:12px 14px;overflow:visible}.sl-brand{padding:0 5px 12px}.sl-rail-label,.sl-rail-bottom{display:none}.sl-nav{display:flex;flex-direction:row;gap:8px;overflow-x:auto;padding:0 0 3px}.sl-nav-group{display:contents}.sl-nav-caption{display:none}.sl-nav-item{flex:0 0 auto;width:auto;padding:10px 12px;border:1px solid #1b4844;border-radius:9px;font-size:11px}.sl-nav-item i{display:none}.sl-topbar{height:54px;padding:0 17px}.sl-content{padding:25px 16px 18px}.sl-page-heading{align-items:flex-start}.sl-heading-meta{display:none}.sl-profile-strip{padding:16px;gap:12px}.sl-profile-avatar{width:52px;height:52px;flex-basis:52px}.sl-profile-copy h2{font-size:19px}.sl-profile-actions{display:none}.sl-panel{padding:16px 12px;border-radius:13px}.sl-footer{font-size:7px}}
+@media(max-width:520px){.sl-topbar{font-size:8px}.sl-user-chip>span:nth-child(2){display:none}.sl-page-heading h1{font-size:32px}.sl-page-heading p{font-size:11px}.sl-profile-copy h2{font-size:17px}.sl-section-bar h2{font-size:17px}.sl-panel .artist-overview-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.sl-footer{flex-direction:column}}
