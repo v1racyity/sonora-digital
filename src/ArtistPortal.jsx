@@ -150,97 +150,71 @@ export default function ArtistPortal({ onHome, onAdmin }) {
   };
 
   if (user && user.app_metadata?.role !== 'admin') {
-    return <main className="inner-page artist-dashboard sonora-artist-dashboard">
-      <div className="artist-dashboard-head sonora-artist-topbar">
-        <div>
-          <div className="eyebrow"><span className="eyebrow-line"/> SonoraLab / ARTIST PORTAL</div>
-          <h1>ТВОЙ <em>КАБИНЕТ.</em></h1>
-          <p>{user.email}</p>
+    const navGroups = [
+      { title: 'WORKSPACE', items: [
+        ['overview','Главная',Sparkles],['releases','Мои релизы',Disc3],['albums','Альбомы',Album],['calendar','Календарь',CalendarDays]
+      ]},
+      { title: 'ARTIST TOOLS', items: [
+        ['stats','Аналитика',BarChart3],['finance','Финансы',Wallet],['distribution','Дистрибуция',Radio],['smartlinks','Smart Links',Link2],['playlists','Плейлисты',Library],['karaoke','Караоке',AudioLines]
+      ]},
+      { title: 'MY SONORA', items: [
+        ['profile','Профиль',UserRoundPen],['sonoraid','SONORA ID',Music2],['verification','Верификация',Award],['lyrics','Тексты песен',FileText],['notifications','Уведомления',Bell],['achievements','Достижения',Award],['support','Поддержка',MessageCircle],['news','Новости',Newspaper]
+      ]}
+    ];
+    const titles = {overview:'Рабочий стол',releases:'Мои релизы',albums:'Альбомы',calendar:'Календарь релизов',stats:'Аналитика',finance:'Финансы',distribution:'Дистрибуция',smartlinks:'Smart Links',playlists:'Плейлисты',karaoke:'Караоке-студия',profile:'Мой профиль',sonoraid:'SONORA ID',verification:'Верификация',lyrics:'Тексты песен',notifications:'Уведомления',achievements:'Достижения',support:'Поддержка',news:'Новости'};
+    return <main className="sl-studio">
+      <aside className="sl-rail">
+        <button className="sl-brand" onClick={onHome} aria-label="SonoraLab"><span className="sl-brand-mark"><AudioLines size={21}/></span><span>SONORA<small>ARTIST STUDIO</small></span></button>
+        <div className="sl-rail-label">YOUR SPACE</div>
+        <nav className="sl-nav">
+          {navGroups.map(group=><div className="sl-nav-group" key={group.title}>
+            <span className="sl-nav-caption">{group.title}</span>
+            {group.items.map(([key,label,Icon])=><button key={key} className={activeTab===key?'sl-nav-item active':'sl-nav-item'} onClick={()=>setActiveTab(key)}><Icon size={18}/><span>{label}</span>{activeTab===key&&<i/>}</button>)}
+          </div>)}
+        </nav>
+        <div className="sl-rail-bottom"><div className="sl-help"><span className="sl-help-icon"><MessageCircle size={17}/></span><b>Нужна помощь?</b><small>Команда SonoraLab на связи</small><button onClick={()=>setActiveTab('support')}>Открыть поддержку <ArrowUpRight size={14}/></button></div>
+          <button className="sl-logout" onClick={logout}><LogOut size={17}/> Выйти из аккаунта</button>
         </div>
-        <button className="admin-logout" onClick={logout}><LogOut size={15}/> Выйти</button>
-      </div>
-      <div className="artist-welcome sonora-artist-hero">
-        <div className="artist-avatar">{profile.avatar_url ? <img src={profile.avatar_url} alt="Аватар артиста"/> : <UserRound size={27}/>}</div>
-        <div><span>WELCOME TO SONORA</span><h2 className="artist-welcome-name">{profile.artist_name || 'АРТИСТ SONORA'}{profile.is_verified && <span className="sonora-verified" title="Официально подтверждённый артист SonoraLab"><Music2 size={18}/> НОТКА</span>}</h2><p>Твой профиль в SonoraLab</p></div>
-      </div>
-      {message && <p className="artist-success"><Check size={16}/>{message}</p>}
-      {error && <p className="admin-error" role="alert">{error}</p>}
-      <div className="artist-workspace-layout sonora-artist-workspace">
-        <aside className="artist-side-nav sonora-artist-sidebar">
-          <button className={activeTab === 'releases' ? 'active' : ''} onClick={() => {setActiveTab('releases');setMoreOpen(false);}}><Disc3 size={17}/><span>Релизы</span></button>
-          <button className={activeTab === 'albums' ? 'active' : ''} onClick={() => {setActiveTab('albums');setMoreOpen(false);}}><Album size={17}/><span>Альбомы</span></button>
-          <button className={activeTab === 'profile' ? 'active' : ''} onClick={() => {setActiveTab('profile');setMoreOpen(false);}}><UserRoundPen size={17}/><span>Профиль</span></button>
-          <div className="artist-more-wrap">
-            <button className={'artist-more-button ' + (['overview','support','news','lyrics','stats','finance','notifications','discography','achievements','verification','smartlinks','playlists','calendar','distribution','karaoke'].includes(activeTab) ? 'active' : '')} onClick={() => setMoreOpen(v=>!v)} aria-label="Дополнительные разделы" aria-expanded={moreOpen}><MoreVertical size={19}/><span>Ещё</span></button>
-            {moreOpen && <div className="artist-more-menu">
-              <button className={activeTab === 'overview' ? 'active' : ''} onClick={() => {setActiveTab('overview');setMoreOpen(false);}}><Sparkles size={16}/> Обзор кабинета</button>
-              <button className={activeTab === 'smartlinks' ? 'active' : ''} onClick={() => {setActiveTab('smartlinks');setMoreOpen(false);}}><Link2 size={16}/> Смарт-ссылки</button>
-              <button className={activeTab === 'playlists' ? 'active' : ''} onClick={() => {setActiveTab('playlists');setMoreOpen(false);}}><Library size={16}/> Плейлисты</button>
-              <button className={activeTab === 'karaoke' ? 'active' : ''} onClick={() => {setActiveTab('karaoke');setMoreOpen(false);}}><AudioLines size={16}/> Караоке-студия</button>
-              <button className={activeTab === 'calendar' ? 'active' : ''} onClick={() => {setActiveTab('calendar');setMoreOpen(false);}}><CalendarDays size={16}/> Календарь релизов</button>
-              <button className={activeTab === 'lyrics' ? 'active' : ''} onClick={() => {setActiveTab('lyrics');setMoreOpen(false);}}><FileText size={16}/> Тексты песен</button>
-              <button className={activeTab === 'stats' ? 'active' : ''} onClick={() => {setActiveTab('stats');setMoreOpen(false);}}><BarChart3 size={16}/> Статистика</button>
-              <button className={activeTab === 'finance' ? 'active' : ''} onClick={() => {setActiveTab('finance');setMoreOpen(false);}}><Wallet size={16}/> Финансы</button>
-              <button className={activeTab === 'distribution' ? 'active' : ''} onClick={() => {setActiveTab('distribution');setMoreOpen(false);}}><Radio size={16}/> Дистрибуция</button>
-              <button className={activeTab === 'notifications' ? 'active' : ''} onClick={() => {setActiveTab('notifications');setMoreOpen(false);}}><Bell size={16}/> Уведомления</button>
-              <button className={activeTab === 'discography' ? 'active' : ''} onClick={() => {setActiveTab('discography');setMoreOpen(false);}}><Library size={16}/> Дискография</button>
-              <button className={activeTab === 'achievements' ? 'active' : ''} onClick={() => {setActiveTab('achievements');setMoreOpen(false);}}><Award size={16}/> Достижения</button>
-              <button className={activeTab === 'sonoraid' ? 'active' : ''} onClick={() => {setActiveTab('sonoraid');setMoreOpen(false);}}><Music2 size={16}/> SONORA ID</button>
-              <button className={activeTab === 'verification' ? 'active' : ''} onClick={() => {setActiveTab('verification');setMoreOpen(false);}}><Music2 size={16}/> Верификация</button>
-              <button className={activeTab === 'support' ? 'active' : ''} onClick={() => {setActiveTab('support');setMoreOpen(false);}}><MessageCircle size={16}/> Поддержка</button>
-              <button className={activeTab === 'news' ? 'active' : ''} onClick={() => {setActiveTab('news');setMoreOpen(false);}}><Newspaper size={16}/> Новости</button>
-            </div>}
+      </aside>
+      <section className="sl-main">
+        <header className="sl-topbar"><div><span className="sl-live-dot"/> ARTIST WORKSPACE <span className="sl-top-divider">/</span> SONORALAB</div><div className="sl-top-actions"><button onClick={()=>setActiveTab('notifications')} aria-label="Уведомления"><Bell size={18}/></button><button className="sl-user-chip" onClick={()=>setActiveTab('profile')}><span className="sl-mini-avatar">{profile.avatar_url?<img src={profile.avatar_url} alt=""/>:<UserRound size={16}/>}</span><span>{profile.artist_name||'Артист'}</span><ArrowUpRight size={14}/></button></div></header>
+        <div className="sl-content">
+          <div className="sl-page-heading"><div><span className="sl-overline">SONORALAB / ARTIST PORTAL</span><h1>{titles[activeTab]||'Кабинет артиста'}</h1><p>{activeTab==='overview'?'Управляй музыкой, релизами и своим присутствием в SonoraLab.':user.email}</p></div><div className="sl-heading-meta"><span>ACCOUNT STATUS</span><b><i/> ACTIVE ARTIST</b></div></div>
+          <section className="sl-profile-strip"><div className="sl-profile-avatar">{profile.avatar_url?<img src={profile.avatar_url} alt="Аватар артиста"/>:<UserRound size={31}/>}</div><div className="sl-profile-copy"><span>WELCOME TO YOUR ARTIST SPACE</span><h2>{profile.artist_name||'АРТИСТ SONORA'} {profile.is_verified&&<em><Music2 size={14}/> НОТКА</em>}</h2><p>{profile.genre||'Independent artist'}{profile.country?' · '+profile.country:''}</p></div><div className="sl-profile-actions"><button onClick={()=>setActiveTab('profile')}>Настроить профиль <ArrowUpRight size={15}/></button></div></section>
+          {message&&<p className="artist-success"><Check size={16}/>{message}</p>}
+          {error&&<p className="admin-error" role="alert">{error}</p>}
+          <div className="sl-section-bar"><div><span>YOUR WORKSPACE</span><h2>{titles[activeTab]||'Раздел'}</h2></div><span className="sl-section-index">SL / {String(Object.keys(titles).indexOf(activeTab)+1).padStart(2,'0')}</span></div>
+          <div className="sl-panel">
+            {activeTab==='overview'&&<ArtistOverview user={user} profile={profile} onNavigate={setActiveTab}/>}
+            {activeTab==='releases'&&<ArtistReleases user={user} profile={profile}/>}
+            {activeTab==='albums'&&<ArtistAlbums user={user} profile={profile}/>}
+            {activeTab==='stats'&&<ArtistAnalytics user={user} section="stats"/>}
+            {activeTab==='finance'&&<ArtistAnalytics user={user} section="finance"/>}
+            {activeTab==='distribution'&&<ArtistDistribution user={user}/>}
+            {['lyrics','notifications','discography','achievements'].includes(activeTab)&&<ArtistExperience user={user} section={activeTab}/>}
+            {activeTab==='verification'&&<ArtistVerification user={user} profile={profile} onRefreshProfile={()=>loadProfile(user)}/>}
+            {activeTab==='profile'&&<div className="artist-profile-panel"><div className="artist-section-title"><h2>МОЙ ПРОФИЛЬ</h2><span>01 / PROFILE</span></div><form className="artist-profile-form" onSubmit={saveProfile}><div className="artist-profile-fields">
+              <label>Сценическое имя<input required value={profile.artist_name} onChange={e=>setProfile(p=>({...p,artist_name:e.target.value}))}/></label>
+              <label>Ссылка на аватар<input type="url" value={profile.avatar_url||''} onChange={e=>setProfile(p=>({...p,avatar_url:e.target.value}))} placeholder="https://..."/></label>
+              <label>Страна<input value={profile.country||''} onChange={e=>setProfile(p=>({...p,country:e.target.value}))} placeholder="Страна"/></label>
+              <label>Жанр<input value={profile.genre||''} onChange={e=>setProfile(p=>({...p,genre:e.target.value}))} placeholder="Твой жанр"/></label>
+              <label>Ссылки на музыку<input value={profile.music_links||''} onChange={e=>setProfile(p=>({...p,music_links:e.target.value}))} placeholder="Spotify, YouTube, SoundCloud"/></label>
+              <label>Instagram<input type="url" value={profile.instagram_url||''} onChange={e=>setProfile(p=>({...p,instagram_url:e.target.value}))} placeholder="https://instagram.com/..."/></label>
+              <label>Spotify<input type="url" value={profile.spotify_url||''} onChange={e=>setProfile(p=>({...p,spotify_url:e.target.value}))} placeholder="https://open.spotify.com/artist/..."/></label>
+              <label>YouTube<input type="url" value={profile.youtube_url||''} onChange={e=>setProfile(p=>({...p,youtube_url:e.target.value}))} placeholder="https://youtube.com/@..."/></label>
+              <label className="profile-about">О себе<textarea rows="3" value={profile.about||''} onChange={e=>setProfile(p=>({...p,about:e.target.value}))} placeholder="Расскажи о своём творчестве"/></label>
+            </div><button className="button button-dark submit-button" disabled={saving}>{saving?'Сохраняем...':'Сохранить профиль'} <ArrowUpRight size={16}/></button></form></div>}
+            {activeTab==='sonoraid'&&<section className="sonora-id-panel"><div className="artist-section-title"><h2>SONORA ID</h2><span>OFFICIAL ARTIST PASS</span></div><p className="sonora-id-intro">Твоя цифровая идентификация в SonoraLab. Данные карточки обновляются вместе с профилем артиста.</p><article className="sonora-id-card"><div className="sonora-id-card-top"><span>SonoraLab</span><span>ARTIST IDENTITY</span></div><div className="sonora-id-card-main"><div className="sonora-id-avatar">{profile.avatar_url?<img src={profile.avatar_url} alt="Аватар артиста"/>:<UserRound size={34}/>}</div><div className="sonora-id-identity"><span>OFFICIAL ARTIST</span><h3>{profile.artist_name||'ARTIST NAME'}</h3>{profile.is_verified?<b className="sonora-id-verified"><Music2 size={14}/> АРТИСТ С «НОТКОЙ»</b>:<b className="sonora-id-member">SONORA MEMBER</b>}</div></div><div className="sonora-id-meta"><div><span>COUNTRY</span><b>{profile.country||'NOT SET'}</b></div><div><span>GENRE</span><b>{profile.genre||'NOT SET'}</b></div><div><span>LABEL</span><b>SonoraLab</b></div></div><div className="sonora-id-card-bottom"><span>YOUR SOUND. YOUR STORY.</span><span>SD / ARTIST</span></div></article><button className="button button-dark submit-button" onClick={()=>setActiveTab('profile')}>Редактировать данные профиля <ArrowUpRight size={16}/></button></section>}
+            {activeTab==='smartlinks'&&<ArtistSmartLinks user={user} profile={profile}/>}
+            {activeTab==='playlists'&&<ArtistPlaylists/>}
+            {activeTab==='karaoke'&&<ArtistKaraoke user={user} profile={profile}/>}
+            {activeTab==='calendar'&&<ArtistCalendar user={user}/>}
+            {activeTab==='support'&&<ArtistCommunity user={user} initialSection="support" key="support"/>}
+            {activeTab==='news'&&<ArtistCommunity user={user} initialSection="news" key="news"/>}
           </div>
-        </aside>
-        <div className="artist-tab-content sonora-artist-content">
-          {activeTab === 'overview' && <ArtistOverview user={user} profile={profile} onNavigate={setActiveTab}/>}
-          {activeTab === 'releases' && <ArtistReleases user={user} profile={profile}/>}
-          {activeTab === 'albums' && <ArtistAlbums user={user} profile={profile}/>}
-          {activeTab === 'stats' && <ArtistAnalytics user={user} section="stats"/>}
-          {activeTab === 'finance' && <ArtistAnalytics user={user} section="finance"/>}
-          {activeTab === 'distribution' && <ArtistDistribution user={user}/>}
-          {['lyrics','notifications','discography','achievements'].includes(activeTab) && <ArtistExperience user={user} section={activeTab}/>}
-          {activeTab === 'verification' && <ArtistVerification user={user} profile={profile} onRefreshProfile={() => loadProfile(user)}/>}
-          {activeTab === 'profile' && <div className="artist-profile-panel">
-        <div className="artist-section-title"><h2>МОЙ ПРОФИЛЬ</h2><span>01 / PROFILE</span></div>
-        <form className="artist-profile-form" onSubmit={saveProfile}>
-          <div className="artist-profile-fields">
-            <label>Сценическое имя<input required value={profile.artist_name} onChange={e=>setProfile(p=>({...p,artist_name:e.target.value}))}/></label>
-            <label>Ссылка на аватар<input type="url" value={profile.avatar_url || ''} onChange={e=>setProfile(p=>({...p,avatar_url:e.target.value}))} placeholder="https://..."/></label>
-            <label>Страна<input value={profile.country || ''} onChange={e=>setProfile(p=>({...p,country:e.target.value}))} placeholder="Страна"/></label>
-            <label>Жанр<input value={profile.genre || ''} onChange={e=>setProfile(p=>({...p,genre:e.target.value}))} placeholder="Твой жанр"/></label>
-            <label>Ссылки на музыку<input value={profile.music_links || ''} onChange={e=>setProfile(p=>({...p,music_links:e.target.value}))} placeholder="Spotify, YouTube, SoundCloud"/></label>
-            <label>Instagram<input type="url" value={profile.instagram_url || ''} onChange={e=>setProfile(p=>({...p,instagram_url:e.target.value}))} placeholder="https://instagram.com/..."/></label>
-            <label>Spotify<input type="url" value={profile.spotify_url || ''} onChange={e=>setProfile(p=>({...p,spotify_url:e.target.value}))} placeholder="https://open.spotify.com/artist/..."/></label>
-            <label>YouTube<input type="url" value={profile.youtube_url || ''} onChange={e=>setProfile(p=>({...p,youtube_url:e.target.value}))} placeholder="https://youtube.com/@..."/></label>
-            <label className="profile-about">О себе<textarea rows="3" value={profile.about || ''} onChange={e=>setProfile(p=>({...p,about:e.target.value}))} placeholder="Расскажи о своём творчестве"/></label>
-          </div>
-          <button className="button button-dark submit-button" disabled={saving}>{saving ? 'Сохраняем...' : 'Сохранить профиль'} <ArrowUpRight size={16}/></button>
-        </form>
-          </div>}
-          {activeTab === 'sonoraid' && <section className="sonora-id-panel">
-            <div className="artist-section-title"><h2>SONORA ID</h2><span>OFFICIAL ARTIST PASS</span></div>
-            <p className="sonora-id-intro">Твоя цифровая идентификация в SonoraLab. Данные карточки обновляются вместе с профилем артиста.</p>
-            <article className="sonora-id-card">
-              <div className="sonora-id-card-top"><span>SonoraLab</span><span>ARTIST IDENTITY</span></div>
-              <div className="sonora-id-card-main">
-                <div className="sonora-id-avatar">{profile.avatar_url ? <img src={profile.avatar_url} alt="Аватар артиста"/> : <UserRound size={34}/>}</div>
-                <div className="sonora-id-identity"><span>OFFICIAL ARTIST</span><h3>{profile.artist_name || 'ARTIST NAME'}</h3>{profile.is_verified ? <b className="sonora-id-verified"><Music2 size={14}/> АРТИСТ С «НОТКОЙ»</b> : <b className="sonora-id-member">SONORA MEMBER</b>}</div>
-              </div>
-              <div className="sonora-id-meta"><div><span>COUNTRY</span><b>{profile.country || 'NOT SET'}</b></div><div><span>GENRE</span><b>{profile.genre || 'NOT SET'}</b></div><div><span>LABEL</span><b>SonoraLab</b></div></div>
-              <div className="sonora-id-card-bottom"><span>YOUR SOUND. YOUR STORY.</span><span>SD / ARTIST</span></div>
-            </article>
-            <button className="button button-dark submit-button" onClick={() => setActiveTab('profile')}>Редактировать данные профиля <ArrowUpRight size={16}/></button>
-          </section>}
-          {activeTab === 'smartlinks' && <ArtistSmartLinks user={user} profile={profile}/>}
-          {activeTab === 'playlists' && <ArtistPlaylists/>}
-          {activeTab === 'karaoke' && <ArtistKaraoke user={user} profile={profile}/>}
-          {activeTab === 'calendar' && <ArtistCalendar user={user}/>}
-          {activeTab === 'support' && <ArtistCommunity user={user} initialSection="support" key="support"/>}
-          {activeTab === 'news' && <ArtistCommunity user={user} initialSection="news" key="news"/>}
+          <footer className="sl-footer"><span>SONORALAB ARTIST STUDIO</span><span>YOUR SOUND. YOUR STORY. © 2026</span></footer>
         </div>
-      </div>
-      <button className="back-link" onClick={onHome}><ArrowLeft size={15}/> На главную</button>
+      </section>
     </main>;
   }
 
