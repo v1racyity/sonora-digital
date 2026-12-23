@@ -18,6 +18,7 @@ import './sonora-complete-redesign.css';
 import './sonora-artist-v2.css';
 import './sonora-artist-studio.css';
 import './homepage-v3.css';
+import './apply-page.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
