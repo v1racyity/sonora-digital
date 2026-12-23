@@ -3,6 +3,7 @@ import AdminPanel from './AdminPanel.jsx';
 import ArtistPortal from './ArtistPortal.jsx';
 import { PublicSmartLink } from './SmartLinks.jsx';
 import HomePage from './HomePage.jsx';
+import ApplyPage from './ApplyPage.jsx';
 import { supabase } from './supabase.js';
 import {
   ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, AudioLines,
@@ -10,7 +11,7 @@ import {
   Menu, Music2, Radio, Send, ShieldCheck, Sparkles, X
 } from 'lucide-react';
 
-const initialForm = { artist: '', email: '', country: '', city: '', links: '', about: '', genre: '', music_experience: '', audience_and_platforms: '', collaboration_goals: '' };
+const initialForm = { artist: '', email: '', country: '', city: '', links: '', about: '', genre: '', music_experience: '', audience_and_platforms: '', collaboration_goals: '', rights_confirmation: '' };
 
 function Brand({ onClick }) {
   return <button className="brand" onClick={onClick} aria-label="SonoraLab — главная">
@@ -53,7 +54,7 @@ function App() {
       about: form.about.trim(),
       music_experience: form.music_experience.trim(),
       audience_and_platforms: form.audience_and_platforms.trim(),
-      collaboration_goals: form.collaboration_goals.trim()
+      collaboration_goals: [form.collaboration_goals.trim(), form.rights_confirmation].filter(Boolean).join('\\n\\n')
     });
     setSubmitting(false);
     if (error) {
@@ -90,28 +91,7 @@ function App() {
 
     {page === 'home' && <HomePage go={go} />}
 
-    {page === 'apply' && <main className="inner-page">
-      <div className="page-heading"><div className="eyebrow"><span className="eyebrow-line"/> SonoraLab / ARTIST APPLICATION</div><h1>ДАВАЙ<br/><em>ЗНАКОМИТЬСЯ.</em></h1><p>Заполни небольшую анкету — мы внимательно изучим твою музыку и свяжемся с тобой.</p></div>
-      <div className="form-layout"><aside className="form-aside"><span className="aside-number">SONORALAB / ARTIST INTAKE</span><h3>ТВОЯ МУЗЫКА<br/>МОЖЕТ ЗВУЧАТЬ<br/>ШИРЕ.</h3><p>Мы ищем артистов с собственным звучанием, ясным творческим направлением и желанием развиваться. Расскажи нам, над чем ты работаешь.</p><div className="application-checklist"><span>01 <b>Твой артистический профиль</b></span><span>02 <b>Ссылки на музыку</b></span><span>03 <b>Твои планы и цели</b></span></div><div className="form-aside-note"><LockKeyhole size={16}/> Твои данные используются только для рассмотрения заявки.</div></aside>
-      {sent ? <div className="success-panel"><div className="success-icon"><Check size={30}/></div><span className="eyebrow">APPLICATION RECEIVED</span><h2>СПАСИБО<br/><em>ЗА ДОВЕРИЕ.</em></h2><p>Твоя заявка успешно отправлена и сохранена. Команда SonoraLab рассмотрит её и свяжется с тобой по указанной почте.</p><button className="button button-dark" onClick={() => go('home')}>На главную <ArrowRight size={17}/></button></div> :
-      <form className="application-form" onSubmit={submit}>
-        <div className="form-title"><span>ЗАЯВКА В SONORALAB</span><span>ОБЫЧНО 3–5 МИНУТ</span></div>
-        <p className="application-intro">Расскажи о своём проекте и покажи музыку. Чем полнее анкета, тем точнее мы сможем оценить потенциал сотрудничества.</p>
-        <label>Сценическое имя<input required value={form.artist} onChange={e=>update('artist',e.target.value)} placeholder="Например, draxity"/></label>
-        <div className="form-row"><label>Email для связи<input required type="email" value={form.email} onChange={e=>update('email',e.target.value)} placeholder="you@email.com"/></label><label>Страна<input required value={form.country} onChange={e=>update('country',e.target.value)} placeholder="Например, Россия"/></label></div>
-        <label>Город<input required value={form.city} onChange={e=>update('city',e.target.value)} placeholder="В каком городе ты находишься?"/></label>
-        <label>Основной жанр<select required value={form.genre} onChange={e=>update('genre',e.target.value)}><option value="">Выбери направление</option><option>Pop</option><option>Hip-Hop / Rap</option><option>Electronic</option><option>Indie / Alternative</option><option>Rock</option><option>R&B / Soul</option><option>Другое</option></select></label>
-        <label>Ссылки на музыку<input required value={form.links} onChange={e=>update('links',e.target.value)} placeholder="Ссылки на 1–3 лучших трека или релиза"/></label>
-        <label>Расскажи о себе<textarea required rows="4" value={form.about} onChange={e=>update('about',e.target.value)} placeholder="Кто ты как артист? Как звучит твой проект?"/></label>
-        <label>Музыкальный опыт<textarea required rows="3" value={form.music_experience} onChange={e=>update('music_experience',e.target.value)} placeholder="Как давно занимаешься музыкой? Выпускал(а) ли официальные релизы? Был ли опыт сотрудничества с лейблами?"/></label>
-        <label>Аудитория и музыкальные площадки<textarea required rows="3" value={form.audience_and_platforms} onChange={e=>update('audience_and_platforms',e.target.value)} placeholder="Укажи ссылки на соцсети и профили на Spotify, Apple Music, YouTube и других площадках. По возможности добавь количество подписчиков и слушателей."/></label>
-        <label>Цели сотрудничества<textarea required rows="3" value={form.collaboration_goals} onChange={e=>update('collaboration_goals',e.target.value)} placeholder="Почему хочешь работать с SonoraLab? Какие цели ставишь на ближайшие 6–12 месяцев?"/></label>
-        <label className="consent"><input required type="checkbox"/> <span>Я согласен(на) на обработку данных для рассмотрения заявки.</span></label>
-        <button className="button button-dark submit-button" type="submit" disabled={submitting}>{submitting ? "Отправляем..." : "Отправить заявку"} <ArrowUpRight size={17}/></button>
-        {submitError && <p className="form-disclaimer" role="alert">{submitError}</p>}
-      </form>}
-      </div>
-    </main>}
+    {page === 'apply' && <ApplyPage form={form} update={update} sent={sent} submit={submit} submitting={submitting} submitError={submitError} go={go} />}
 
     {page === 'admin' && <AdminPanel onHome={() => go('home')} />}
 
