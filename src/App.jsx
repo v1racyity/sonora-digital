@@ -54,7 +54,7 @@ function App() {
       about: form.about.trim(),
       music_experience: form.music_experience.trim(),
       audience_and_platforms: form.audience_and_platforms.trim(),
-      collaboration_goals: [form.collaboration_goals.trim(), form.rights_confirmation].filter(Boolean).join('\\n\\n')
+      collaboration_goals: [form.collaboration_goals.trim(), form.rights_confirmation].filter(Boolean).join('\n\n')
     });
     setSubmitting(false);
     if (error) {
