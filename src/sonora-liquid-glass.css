@@ -510,3 +510,20 @@ button,a{-webkit-tap-highlight-color:transparent}
 .app-shell .contact-action strong{font-size:14px;line-height:1.45}
 .app-shell .contact-action>svg{align-self:center;color:#c19aff}
 @media(max-width:700px){.app-shell .sonora-contact-card{grid-template-columns:1fr;gap:26px}.app-shell .contact-action{padding:17px}}
+
+
+/* Temporary artist application pause */
+.app-shell .announcement{letter-spacing:.08em}
+.sl-apply-closed-wrap{max-width:980px;margin:0 auto;padding:0 24px 70px}
+.sl-apply-closed-card{position:relative;overflow:hidden;padding:clamp(28px,5vw,58px);border:1px solid rgba(220,201,255,.22);border-radius:26px;background:radial-gradient(ellipse at 90% 0%,rgba(167,122,255,.2),transparent 42%),linear-gradient(145deg,rgba(37,26,54,.9),rgba(18,13,29,.96));box-shadow:0 24px 70px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.1);color:#f8f4ff}
+.sl-apply-closed-icon{width:54px;height:54px;display:grid;place-items:center;margin-bottom:24px;border:1px solid rgba(193,154,255,.35);border-radius:17px;background:rgba(167,122,255,.13);color:#d6baff}
+.sl-apply-closed-card h2{margin:12px 0 16px;font-size:clamp(28px,5vw,48px);line-height:1.05;letter-spacing:-.04em;color:#fff}
+.sl-apply-closed-card h2 em{font-style:normal;color:#c19aff}
+.sl-apply-closed-card>p{max-width:620px;color:#c0b2d0;line-height:1.75}
+.sl-apply-closed-card>p strong{color:#fff}
+.sl-apply-closed-date{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:28px 0;padding:19px 21px;border:1px solid rgba(193,154,255,.25);border-radius:16px;background:rgba(167,122,255,.09)}
+.sl-apply-closed-date span{font-size:10px;font-weight:800;letter-spacing:.14em;color:#bda6df}
+.sl-apply-closed-date b{font-size:22px;letter-spacing:.04em;color:#fff}
+.sl-apply-closed-card .sl-apply-closed-note{font-size:13px}
+.sl-apply-closed-card>button{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:13px 18px;border:1px solid rgba(226,205,255,.3);border-radius:13px;background:linear-gradient(135deg,#a77aff,#7545c7);color:#fff;font-weight:750;cursor:pointer}
+@media(max-width:600px){.sl-apply-closed-wrap{padding:0 16px 48px}.sl-apply-closed-card{padding:25px 21px}.sl-apply-closed-date{align-items:flex-start;flex-direction:column}}
