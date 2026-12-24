@@ -1,0 +1,61 @@
+/* SONORALAB CONTROL DECK — navigation architecture */
+.sl-control-deck{width:292px!important;min-width:292px!important;padding:20px 15px 16px!important;gap:0!important;background:linear-gradient(165deg,#1b1230 0%,#130d20 52%,#100a19 100%)!important;border:1px solid rgba(193,157,255,.16)!important;border-radius:0 25px 25px 0!important}
+.sl-deck-head{padding:0 5px 17px!important;border-bottom:1px solid rgba(195,163,240,.12)!important}
+.sl-control-deck .sl-brand{width:100%!important;display:flex!important;justify-content:flex-start!important;gap:12px!important;padding:4px 5px 12px!important;border:0!important;margin:0!important;text-align:left!important}
+.sl-control-deck .sl-brand>span:last-child{font-size:17px!important;font-weight:850!important;letter-spacing:.11em!important}
+.sl-control-deck .sl-brand small{font-size:9px!important;letter-spacing:.2em!important}
+.sl-control-deck .sl-brand-mark{width:39px!important;height:39px!important;border-radius:13px!important}
+.sl-deck-version{display:flex!important;align-items:center!important;gap:8px!important;color:#9e87bc!important;font-size:8px!important;font-weight:850!important;letter-spacing:.2em!important;padding:0 8px!important}
+.sl-deck-version i{width:6px;height:6px;border-radius:50%;background:#c18aff;box-shadow:0 0 10px #a76bff}
+.sl-deck-identity{display:flex!important;align-items:center!important;gap:10px!important;margin:16px 1px 11px!important;padding:11px!important;background:linear-gradient(110deg,rgba(156,104,235,.14),rgba(92,58,136,.08))!important;border:1px solid rgba(193,157,255,.15)!important;border-radius:15px!important}
+.sl-deck-avatar{width:38px!important;height:38px!important;flex:0 0 38px!important;border-radius:12px!important;overflow:hidden!important;display:grid!important;place-items:center!important;background:linear-gradient(145deg,#bd91ff,#7042ce)!important;color:#fff!important}
+.sl-deck-avatar img{width:100%;height:100%;object-fit:cover}
+.sl-deck-identity-copy{display:flex!important;flex:1!important;min-width:0!important;flex-direction:column!important;gap:4px!important}
+.sl-deck-identity-copy b{font-size:12px!important;color:#f8f1ff!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.sl-deck-identity-copy span{font-size:8px!important;letter-spacing:.12em!important;color:#b89bdc!important;font-weight:800!important}
+.sl-deck-settings{width:30px!important;height:30px!important;display:grid!important;place-items:center!important;border:1px solid rgba(193,157,255,.15)!important;border-radius:9px!important;background:rgba(15,9,25,.45)!important;color:#c9b0e8!important}
+.sl-deck-create{width:100%!important;display:flex!important;align-items:center!important;gap:10px!important;padding:12px!important;margin:0 0 20px!important;text-align:left!important;border:1px solid rgba(221,196,255,.26)!important;border-radius:14px!important;background:linear-gradient(105deg,#8958df,#6840b8 72%,#53338e)!important;color:white!important;box-shadow:0 9px 23px rgba(110,64,185,.22)!important}
+.sl-deck-create-icon{display:grid!important;place-items:center!important;width:32px!important;height:32px!important;flex:0 0 32px!important;border-radius:10px!important;background:rgba(255,255,255,.16)!important}
+.sl-deck-create>span:nth-child(2){display:flex!important;flex:1!important;flex-direction:column!important;gap:3px!important}
+.sl-deck-create b{font-size:12px!important;color:#fff!important}
+.sl-deck-create small{font-size:9px!important;color:#e0d0f7!important}
+.sl-deck-nav-head{display:flex!important;justify-content:space-between!important;padding:0 8px 9px!important;color:#8f78ab!important;font-size:8px!important;font-weight:850!important;letter-spacing:.18em!important}
+.sl-deck-nav-head span:last-child{color:#705c88!important}
+.sl-control-deck .sl-deck-nav{display:flex!important;flex-direction:column!important;gap:9px!important;overflow:visible!important}
+.sl-deck-group{border:1px solid rgba(189,153,237,.11)!important;border-radius:14px!important;background:rgba(255,255,255,.018)!important;overflow:hidden!important}
+.sl-deck-group-toggle{width:100%!important;display:flex!important;align-items:center!important;gap:9px!important;padding:11px 12px!important;border:0!important;background:transparent!important;color:#bba5d4!important;text-align:left!important;font-size:9px!important;font-weight:850!important;letter-spacing:.13em!important}
+.sl-deck-group-toggle svg{margin-left:auto!important;color:#806a9d!important;transition:transform .2s!important}
+.sl-deck-group.expanded .sl-deck-group-toggle svg{transform:rotate(180deg)!important}
+.sl-deck-group-number{display:grid!important;place-items:center!important;width:22px!important;height:22px!important;border-radius:7px!important;background:rgba(164,115,235,.13)!important;color:#c9a8ff!important;font-size:8px!important;letter-spacing:0!important}
+.sl-deck-tiles{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;padding:0 8px 9px!important}
+.sl-deck-tile{position:relative!important;display:flex!important;align-items:center!important;gap:7px!important;min-width:0!important;min-height:39px!important;padding:7px 8px!important;border:1px solid transparent!important;border-radius:10px!important;background:rgba(7,4,14,.2)!important;color:#b9a9cc!important;text-align:left!important;font-size:10px!important;font-weight:650!important}
+.sl-deck-tile-icon{display:grid!important;place-items:center!important;flex:0 0 25px!important;width:25px!important;height:25px!important;border-radius:8px!important;background:rgba(163,119,227,.1)!important;color:#b99bdf!important}
+.sl-deck-tile>span:last-of-type{overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.sl-deck-tile.active{background:linear-gradient(110deg,rgba(151,99,237,.25),rgba(113,71,169,.13))!important;border-color:rgba(196,157,255,.3)!important;color:#fff!important}
+.sl-deck-tile.active .sl-deck-tile-icon{background:linear-gradient(145deg,#b78aff,#8151d0)!important;color:#fff!important}
+.sl-deck-tile.active i{width:5px!important;height:5px!important;flex:0 0 5px!important;border-radius:50%!important;background:#d1aaff!important;box-shadow:0 0 8px #bc8cff!important;margin-left:auto!important}
+.sl-deck-bottom{margin-top:auto!important;padding-top:14px!important}
+.sl-deck-support{width:100%!important;display:flex!important;align-items:center!important;gap:9px!important;padding:11px!important;border:1px solid rgba(193,157,255,.13)!important;border-radius:13px!important;background:rgba(154,105,225,.07)!important;color:#c7b1e2!important;text-align:left!important}
+.sl-deck-support>span:first-child{width:31px!important;height:31px!important;display:grid!important;place-items:center!important;border-radius:9px!important;background:rgba(174,126,244,.14)!important;color:#d0adff!important}
+.sl-deck-support>span:nth-child(2){display:flex!important;flex:1!important;flex-direction:column!important;gap:3px!important}
+.sl-deck-support b{font-size:10px!important;color:#f2eaff!important}
+.sl-deck-support small{font-size:8px!important;color:#a38bbd!important}
+.sl-deck-support>svg{color:#a98bcf!important}
+.sl-control-deck .sl-logout{width:100%!important;justify-content:center!important;margin-top:8px!important;padding:10px!important;border-radius:11px!important;background:rgba(255,255,255,.018)!important;font-size:10px!important}
+@media(max-width:900px){
+ .sl-control-deck{width:min(330px,88vw)!important;min-width:0!important;padding:16px 13px 13px!important;border-radius:0 22px 22px 0!important}
+ .sl-deck-head{padding-bottom:12px!important}
+ .sl-control-deck .sl-brand{padding-bottom:8px!important}
+ .sl-deck-identity{margin-top:12px!important}
+ .sl-deck-create{margin-bottom:13px!important}
+ .sl-deck-nav-head{padding-bottom:7px!important}
+ .sl-control-deck .sl-deck-nav{gap:7px!important}
+ .sl-deck-group-toggle{padding:9px 10px!important}
+ .sl-deck-tiles{gap:5px!important;padding:0 7px 7px!important}
+ .sl-deck-tile{min-height:36px!important;font-size:10px!important}
+ .sl-deck-bottom{padding-top:10px!important}
+}
+@media(max-width:600px){
+ .sl-control-deck{width:min(340px,89vw)!important}
+ .sl-deck-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
