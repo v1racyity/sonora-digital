@@ -489,3 +489,24 @@ button,a{-webkit-tap-highlight-color:transparent}
 @keyframes sonoraIntroEnter{0%{opacity:0;transform:translateY(14px) scale(.92);filter:blur(10px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes sonoraIntroExit{0%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.sonora-intro{animation:none;opacity:0;visibility:hidden}.sonora-intro-lockup{animation:none}}
+
+
+/* SonoraLab contact page */
+.app-shell .sonora-contact-card{
+ display:grid;grid-template-columns:1.05fr .95fr;gap:28px;padding:clamp(24px,4vw,48px)!important;
+}
+.app-shell .contact-card-copy>span,.app-shell .contact-action>span{
+ display:block;color:#bda6df;font-size:10px;font-weight:800;letter-spacing:.16em;margin-bottom:16px
+}
+.app-shell .contact-card-copy h2{font-size:clamp(25px,4vw,42px);line-height:1.08;letter-spacing:-.045em;margin:0 0 16px}
+.app-shell .contact-card-copy h2 em{color:#c19aff;font-style:normal}
+.app-shell .contact-card-copy p{max-width:470px;color:#b9abc9;line-height:1.7;margin:0 0 24px}
+.app-shell .contact-email{display:inline-flex;align-items:center;gap:10px;color:#fff!important;font-size:clamp(16px,2.2vw,21px);font-weight:750;text-decoration:none;border-bottom:1px solid rgba(193,154,255,.55);padding-bottom:8px}
+.app-shell .contact-email svg{color:#c19aff}
+.app-shell .contact-actions{display:grid;align-content:center;gap:12px}
+.app-shell .contact-action{position:relative;display:grid;grid-template-columns:1fr auto;gap:8px 14px;padding:20px 22px;border:1px solid rgba(220,201,255,.16);border-radius:18px;background:rgba(255,255,255,.045);color:#fff!important;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.app-shell .contact-action:hover{background:rgba(167,122,255,.12);border-color:rgba(193,154,255,.48);transform:translateY(-2px)}
+.app-shell .contact-action>span{grid-column:1/-1;margin:0;font-size:9px}
+.app-shell .contact-action strong{font-size:14px;line-height:1.45}
+.app-shell .contact-action>svg{align-self:center;color:#c19aff}
+@media(max-width:700px){.app-shell .sonora-contact-card{grid-template-columns:1fr;gap:26px}.app-shell .contact-action{padding:17px}}
