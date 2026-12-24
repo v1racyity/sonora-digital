@@ -468,3 +468,24 @@ button,a{-webkit-tap-highlight-color:transparent}
  .sl-apply .sl-apply-workspace{grid-template-columns:1fr!important}
  .sl-apply .sl-apply-form,.sl-apply .sl-apply-aside{padding:18px!important}
 }
+
+
+/* SonoraLab homepage opening identity animation */
+.sonora-intro{
+ position:fixed;inset:0;z-index:9999;display:grid;place-items:center;
+ background:radial-gradient(ellipse at 50% 46%,rgba(116,73,170,.2),transparent 38%),#090811;
+ animation:sonoraIntroExit .85s cubic-bezier(.65,0,.35,1) 1.35s forwards;
+ pointer-events:none;will-change:opacity,visibility;
+}
+.sonora-intro-lockup{display:flex;align-items:center;gap:15px;animation:sonoraIntroEnter .9s cubic-bezier(.2,.8,.2,1) both}
+.sonora-intro-mark{
+ width:66px;height:66px;display:grid;place-items:center;border-radius:22px;color:#eadcff;
+ background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(167,122,255,.13));
+ border:1px solid rgba(230,211,255,.35);box-shadow:0 0 55px rgba(167,122,255,.28),inset 0 1px rgba(255,255,255,.28);
+ backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)
+}
+.sonora-intro-word{font:800 clamp(30px,6vw,43px)/1 Manrope, sans-serif;letter-spacing:-2px;color:#fff}
+.sonora-intro-word span{color:#c29aff}
+@keyframes sonoraIntroEnter{0%{opacity:0;transform:translateY(14px) scale(.92);filter:blur(10px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes sonoraIntroExit{0%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.sonora-intro{animation:none;opacity:0;visibility:hidden}.sonora-intro-lockup{animation:none}}
