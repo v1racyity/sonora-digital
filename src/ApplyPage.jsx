@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, AudioLines, Check, ChevronRight, CircleCheck, FileAudio, FileCheck2, LockKeyhole, ShieldCheck, Sparkles } from 'lucide-react';
 
 const genres = ['Pop','Hip-Hop / Rap','Electronic','Indie / Alternative','Rock','R&B / Soul','Dance / Club','Experimental','Другое'];
@@ -6,6 +6,20 @@ const genres = ['Pop','Hip-Hop / Rap','Electronic','Indie / Alternative','Rock',
 export default function ApplyPage({ form, update, sent, submit, submitting, submitError, go, applicationsClosed = false }) {
   const [rights, setRights] = useState(false);
   const [step, setStep] = useState(0);
+  const [countdownNow, setCountdownNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!applicationsClosed) return undefined;
+    const timer = window.setInterval(() => setCountdownNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, [applicationsClosed]);
+  const reopeningAt = new Date(2026, 11, 28, 0, 0, 0).getTime();
+  const remaining = Math.max(0, reopeningAt - countdownNow);
+  const countdownParts = [
+    { value: Math.floor(remaining / 86400000), label: 'ДНЕЙ' },
+    { value: Math.floor((remaining % 86400000) / 3600000), label: 'ЧАСОВ' },
+    { value: Math.floor((remaining % 3600000) / 60000), label: 'МИНУТ' },
+    { value: Math.floor((remaining % 60000) / 1000), label: 'СЕКУНД' }
+  ];
   const sections = [
     { number:'01', name:'О тебе', hint:'Артистический профиль' },
     { number:'02', name:'Твоя музыка', hint:'Звучание и опыт' },
@@ -16,7 +30,7 @@ export default function ApplyPage({ form, update, sent, submit, submitting, subm
   const field = (key,label,placeholder,opts={}) => <label className="sl-apply-field"><span>{label}{opts.optional && <small>НЕОБЯЗАТЕЛЬНО</small>}</span>{opts.select ? <select required={!opts.optional} value={form[key]} onChange={e=>update(key,e.target.value)}><option value="">Выбери направление</option>{genres.map(g=><option key={g}>{g}</option>)}</select> : opts.area ? <textarea required={!opts.optional} rows={opts.rows||4} value={form[key]} onChange={e=>update(key,e.target.value)} placeholder={placeholder}/> : <input required={!opts.optional} type={opts.email?'email':'text'} value={form[key]} onChange={e=>update(key,e.target.value)} placeholder={placeholder}/>}</label>;
   if (applicationsClosed) return <main className="sl-apply">
     <section className="sl-apply-hero"><div className="sl-apply-hero-inner"><div className="sl-apply-overline"><span/> SONORALAB / ARTIST APPLICATION</div><div className="sl-apply-hero-row"><div><h1>МЫ СКОРО<br/><em>ВЕРНЁМСЯ.</em></h1><p>Спасибо за интерес к SonoraLab. Сейчас приём новых заявок временно приостановлен.</p></div><div className="sl-apply-hero-symbol"><AudioLines size={52}/><span>MAKE<br/>YOUR<br/>SOUND.</span></div></div></div></section>
-    <div className="sl-apply-closed-wrap"><div className="sl-apply-closed-card"><div className="sl-apply-closed-icon"><LockKeyhole size={25}/></div><span className="sl-apply-overline">APPLICATIONS TEMPORARILY CLOSED</span><h2>ПРИЁМ ЗАЯВОК<br/><em>ПРИОСТАНОВЛЕН.</em></h2><p>Мы временно не принимаем новые анкеты артистов. Приём заявок возобновится <strong>28 декабря 2026 года</strong>.</p><div className="sl-apply-closed-date"><span>ВОЗОБНОВЛЕНИЕ ПРИЁМА</span><b>28.12.2026</b></div><p className="sl-apply-closed-note">Если ты уже отправил заявку, повторно подавать её не нужно — она остаётся на рассмотрении.</p><button type="button" onClick={()=>go('home')}>Вернуться на главную <ArrowRight size={17}/></button></div></div>
+    <div className="sl-apply-closed-wrap"><div className="sl-apply-closed-card"><div className="sl-apply-closed-icon"><LockKeyhole size={25}/></div><span className="sl-apply-overline">APPLICATIONS TEMPORARILY CLOSED</span><h2>ПРИЁМ ЗАЯВОК<br/><em>ПРИОСТАНОВЛЕН.</em></h2><p>Мы временно не принимаем новые анкеты артистов. Приём заявок возобновится <strong>28 декабря 2026 года</strong>.</p><div className="sl-apply-closed-date"><span>ВОЗОБНОВЛЕНИЕ ПРИЁМА</span><b>28.12.2026</b></div><div className="sl-apply-countdown" aria-live="polite"><span className="sl-apply-countdown-title">{remaining > 0 ? 'ДО ОТКРЫТИЯ ПРИЁМА ОСТАЛОСЬ' : 'ПРИЁМ ЗАЯВОК ВОЗОБНОВЛЯЕТСЯ СЕГОДНЯ'}</span><div className="sl-apply-countdown-grid">{countdownParts.map((part) => <div className="sl-apply-countdown-unit" key={part.label}><b>{String(part.value).padStart(2,'0')}</b><span>{part.label}</span></div>)}</div></div><p className="sl-apply-closed-note">Если ты уже отправил заявку, повторно подавать её не нужно — она остаётся на рассмотрении.</p><button type="button" onClick={()=>go('home')}>Вернуться на главную <ArrowRight size={17}/></button></div></div>
     <div className="sl-apply-bottom"><span>SONORALAB — INDEPENDENT MUSIC ECOSYSTEM</span><span>THANK YOU FOR SHARING YOUR SOUND.</span></div>
   </main>;
   if (sent) return <main className="sl-apply"><section className="sl-apply-success"><div className="sl-apply-success-icon"><CircleCheck size={34}/></div><span className="sl-apply-overline">SONORALAB / APPLICATION RECEIVED</span><h1>ТВОЯ ИСТОРИЯ<br/><em>НАЧИНАЕТСЯ.</em></h1><p>Заявка успешно отправлена. Команда SonoraLab изучит информацию и свяжется с тобой по указанной электронной почте.</p><div className="sl-apply-success-note"><ShieldCheck size={18}/> Спасибо, что доверяешь нам свою музыку.</div><button onClick={()=>go('home')}>Вернуться на главную <ArrowRight size={17}/></button></section></main>;
