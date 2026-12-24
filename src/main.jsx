@@ -20,6 +20,7 @@ import './sonora-artist-studio.css';
 import './sonora-artist-pro.css';
 import './homepage-v3.css';
 import './apply-page.css';
+import './sonora-artist-signature.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
