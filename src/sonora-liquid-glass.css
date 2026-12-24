@@ -1,0 +1,238 @@
+/* SONORALAB — LIQUID GLASS VISUAL SYSTEM
+   Inspired by the visual language of liquid glass; original SonoraLab identity.
+   Scoped to existing app surfaces; application logic and Supabase flows remain untouched. */
+:root{
+  color-scheme:dark;
+  --sonora-bg:#090811;
+  --sonora-bg-2:#100c19;
+  --sonora-panel:rgba(25,18,38,.68);
+  --sonora-panel-strong:rgba(30,21,45,.88);
+  --sonora-stroke:rgba(220,201,255,.16);
+  --sonora-stroke-hi:rgba(239,226,255,.28);
+  --sonora-text:#f8f4ff;
+  --sonora-muted:#a99bbd;
+  --sonora-accent:#a77aff;
+  --sonora-accent-2:#d0adff;
+  --sonora-glow:rgba(155,103,255,.24);
+}
+html{background:var(--sonora-bg);scroll-behavior:smooth}
+body{background:var(--sonora-bg);color:var(--sonora-text)}
+button,input,textarea,select{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+.app-shell{
+ color:var(--sonora-text);
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(119,74,185,.22),transparent 35%),
+  radial-gradient(ellipse at 92% 18%,rgba(78,53,131,.2),transparent 32%),
+  radial-gradient(ellipse at 50% 100%,rgba(76,45,119,.12),transparent 42%),
+  #090811!important;
+ min-height:100vh;
+}
+.app-shell .announcement{
+ background:rgba(16,12,25,.72)!important;color:#c7b5df!important;
+ border-bottom:1px solid var(--sonora-stroke)!important;
+ backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);
+}
+.app-shell .announcement-dot{background:#bd91ff!important;box-shadow:0 0 12px #a46aff,0 0 0 4px rgba(167,122,255,.12)!important}
+.app-shell .announcement-line{background:linear-gradient(90deg,transparent,#a77aff,transparent)!important}
+.app-shell .header{
+ position:sticky;top:0;z-index:50;
+ background:rgba(12,9,19,.68)!important;
+ border-bottom:1px solid var(--sonora-stroke)!important;
+ box-shadow:0 12px 40px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.06)!important;
+ backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);
+}
+.app-shell .brand{color:#fff!important}
+.app-shell .brand-mark,.app-shell .note-icon,.app-shell .round-link{
+ color:#d5baff!important;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035))!important;
+ border:1px solid var(--sonora-stroke-hi)!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.22),0 8px 24px rgba(0,0,0,.18)!important;
+ backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);
+}
+.app-shell .brand-word{color:#fff!important}
+.app-shell .brand-word span{color:#c3a2f5!important}
+.app-shell .nav-link,.app-shell .login-link{color:#b7a9c8!important}
+.app-shell .nav-link:hover,.app-shell .nav-link.active,.app-shell .login-link:hover{color:#fff!important}
+.app-shell .header-cta,.app-shell .button-dark,.app-shell .button:not(.button-light){
+ color:#fff!important;background:linear-gradient(135deg,#a77aff,#7545c7)!important;
+ border:1px solid rgba(226,205,255,.34)!important;border-radius:999px!important;
+ box-shadow:0 9px 28px rgba(115,66,190,.32),inset 0 1px rgba(255,255,255,.28)!important;
+ transition:transform .35s cubic-bezier(.2,.9,.25,1.12),box-shadow .3s ease!important;
+}
+.app-shell .header-cta:hover,.app-shell .button-dark:hover,.app-shell .button:not(.button-light):hover{
+ transform:translateY(-2px) scale(1.015)!important;box-shadow:0 14px 36px rgba(130,79,213,.42),inset 0 1px rgba(255,255,255,.34)!important
+}
+.app-shell .hero{color:var(--sonora-text)}
+.app-shell .hero h1,.app-shell .page-heading h1,.app-shell .intro-content h2,.app-shell .apply-banner h2,
+.app-shell .statement>p{color:#fbf8ff!important}
+.app-shell .hero h1 em,.app-shell .page-heading h1 em,.app-shell .intro-content h2 span,
+.app-shell .apply-banner h2 em,.app-shell .success-panel h2 em,
+.app-shell .partner-content h2 em,.app-shell .news-heading h2 em,.app-shell .faq-heading h2 em{
+ color:#c29aff!important;text-shadow:0 0 32px rgba(173,125,255,.22)
+}
+.app-shell .eyebrow,.app-shell .section-kicker,.app-shell .form-title{color:#c4a2f6!important}
+.app-shell .eyebrow-line{background:#a77aff!important;box-shadow:0 0 12px rgba(167,122,255,.65)}
+.app-shell .hero-text,.app-shell .hero-note,.app-shell .intro-aside p,.app-shell .principles p,
+.app-shell .page-heading p,.app-shell .application-intro{color:#b0a3bf!important}
+.app-shell .hero-art{
+ border:1px solid var(--sonora-stroke-hi)!important;border-radius:34px!important;
+ background:
+  radial-gradient(circle at 50% 42%,rgba(173,129,255,.3),transparent 35%),
+  linear-gradient(145deg,rgba(49,31,73,.92),rgba(14,11,23,.94))!important;
+ box-shadow:0 35px 90px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.18)!important;
+}
+.app-shell .art-top,.app-shell .art-bottom,.app-shell .art-vertical{color:#d2c0e8!important}
+.app-shell .art-orbit{border-color:rgba(212,185,255,.22)!important;box-shadow:0 0 55px rgba(167,122,255,.08)}
+.app-shell .art-disc{
+ background:repeating-radial-gradient(circle at center,#171020 0,#171020 2px,#49346a 3px,#21172e 5px)!important;
+ border:1px solid rgba(229,211,255,.22);box-shadow:0 28px 80px rgba(0,0,0,.6),inset 0 1px rgba(255,255,255,.18)!important
+}
+.app-shell .disc-center{background:linear-gradient(145deg,#d9c0ff,#8e5be0)!important;color:#21132f!important;box-shadow:0 0 45px rgba(170,117,255,.38)}
+.app-shell .ticker{background:rgba(255,255,255,.045)!important;border-block:1px solid var(--sonora-stroke)!important;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.app-shell .ticker-track{color:#d2c5e1!important}.app-shell .ticker-track i{color:#bd91ff!important}
+.app-shell .intro-section,.app-shell .partner-section,.app-shell .news-section,.app-shell .faq-section,
+.app-shell .apply-banner,.app-shell .inner-page{background:transparent!important;color:var(--sonora-text)!important}
+.app-shell .principles{border-color:var(--sonora-stroke)!important}
+.app-shell .principles article>svg{color:#c19aff!important}
+.app-shell .statement{
+ color:#fff!important;background:linear-gradient(130deg,rgba(36,23,54,.9),rgba(14,10,22,.95))!important;
+ border-block:1px solid var(--sonora-stroke)!important;
+}
+.app-shell .statement>p em,.app-shell .statement-bottom svg{color:#c19aff!important}
+.app-shell .statement-top,.app-shell .statement-bottom{color:#b8a7cb!important}
+.app-shell .round-link:hover{background:rgba(167,122,255,.2)!important;color:#fff!important}
+.app-shell .application-form,.app-shell .form-aside,.app-shell .success-panel,.app-shell .login-card,
+.app-shell .admin-login,.app-shell .contact-card,.app-shell .news-feature,.app-shell .year-recap-stat,
+.app-shell .sonora-award-card,.app-shell .sonora-plan-card,.app-shell .sonora-hall-grid article,
+.app-shell .faq-item,.app-shell .partner-card,.app-shell .admin-detail,.app-shell .admin-application{
+ background:linear-gradient(145deg,rgba(36,26,52,.78),rgba(18,13,28,.84))!important;
+ color:#f8f3ff!important;border:1px solid var(--sonora-stroke-hi)!important;border-radius:24px!important;
+ box-shadow:0 22px 55px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.12)!important;
+ backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);
+}
+.app-shell input,.app-shell textarea,.app-shell select{
+ color:#fff!important;background:rgba(255,255,255,.055)!important;border:1px solid rgba(220,201,255,.2)!important;
+}
+.app-shell input::placeholder,.app-shell textarea::placeholder{color:#8f829f!important}
+.app-shell input:focus,.app-shell textarea:focus,.app-shell select:focus{
+ border-color:rgba(190,151,255,.72)!important;box-shadow:0 0 0 3px rgba(167,122,255,.14)!important;outline:0
+}
+.app-shell .footer{background:rgba(12,9,19,.8)!important;color:#b9a9ca!important;border-top:1px solid var(--sonora-stroke)!important;backdrop-filter:blur(24px)}
+.app-shell .footer a,.app-shell .footer .brand-word{color:#e9ddfa!important}
+.app-shell .mobile-menu{color:#fff!important;background:rgba(255,255,255,.08)!important;border:1px solid var(--sonora-stroke-hi)!important;border-radius:14px!important}
+.app-shell .nav.nav-open{background:rgba(15,10,24,.96)!important;border:1px solid var(--sonora-stroke)!important;box-shadow:0 22px 60px rgba(0,0,0,.45)!important;backdrop-filter:blur(28px)}
+/* Artist workspace: existing navigation and features, new glass skin */
+.sl-studio{
+ --sl-bg:#090811;--sl-surface:#191226;--sl-surface-2:#241833;--sl-surface-3:#302044;
+ --sl-border:rgba(220,201,255,.16);--sl-accent:#a77aff;--sl-accent-2:#d0adff;
+ --sl-ink:#f8f4ff;--sl-muted:#a99bbd;--sl-soft:#8f80a2;
+ color:#f8f4ff!important;color-scheme:dark;
+ background:
+  radial-gradient(ellipse at 80% 0%,rgba(128,78,200,.22),transparent 36%),
+  radial-gradient(ellipse at 8% 85%,rgba(77,47,122,.15),transparent 38%),#090811!important;
+}
+.sl-studio .sl-rail,.sl-studio .sl-control-deck{
+ background:linear-gradient(165deg,rgba(32,22,47,.94),rgba(13,10,21,.96))!important;
+ border:1px solid var(--sl-border)!important;box-shadow:18px 0 60px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.09)!important;
+ backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%);
+}
+.sl-studio .sl-main,.sl-studio .sl-content{background:transparent!important;color:#f8f4ff!important}
+.sl-studio .sl-topbar{
+ background:rgba(13,10,21,.66)!important;border-bottom:1px solid var(--sl-border)!important;color:#bcaed0!important;
+ backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);
+}
+.sl-studio .sl-panel,.sl-studio .artist-overview-metrics article,.sl-studio .artist-overview-card,
+.sl-studio .artist-overview-recent,.sl-studio .artist-calendar-month,.sl-studio .artist-calendar-side,
+.sl-studio .artist-calendar-upcoming,.sl-studio .artist-album-form,.sl-studio .artist-album-history article,
+.sl-studio .artist-profile-panel,.sl-studio .artist-community,.sl-studio .sonora-id-panel,
+.sl-studio .artist-analytics-card,.sl-studio .artist-distribution-card,.sl-studio .artist-experience-card,
+.sl-studio .artist-smartlinks-card,.sl-studio .artist-release-card,.sl-studio .artist-section,
+.sl-studio .release-submit-form,.sl-studio .release-form-section,.sl-studio .artist-feature-panel{
+ background:linear-gradient(145deg,rgba(37,26,54,.78),rgba(18,13,29,.88))!important;
+ border:1px solid var(--sl-border)!important;border-radius:24px!important;color:#f8f4ff!important;
+ box-shadow:0 20px 55px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.1)!important;
+ backdrop-filter:blur(20px) saturate(145%);-webkit-backdrop-filter:blur(20px) saturate(145%);
+}
+.sl-studio .sl-profile-strip,.sl-studio .artist-overview-welcome,.sl-studio .sonora-artist-hero{
+ background:radial-gradient(circle at 85% 0%,rgba(203,166,255,.22),transparent 38%),linear-gradient(120deg,rgba(69,43,99,.95),rgba(31,19,49,.96))!important;
+ border:1px solid rgba(218,194,255,.25)!important;border-radius:28px!important;color:#fff!important;
+ box-shadow:0 24px 70px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.15)!important;
+}
+.sl-studio .sl-nav-item,.sl-studio .sl-deck-tile,.sl-studio .artist-tab,.sl-studio .artist-tabs button{
+ color:#c4b5d7!important;border-color:transparent!important;
+}
+.sl-studio .sl-nav-item:hover,.sl-studio .sl-deck-tile:hover,.sl-studio .artist-tab:hover,.sl-studio .artist-tabs button:hover{
+ background:rgba(177,130,255,.12)!important;color:#fff!important
+}
+.sl-studio .sl-nav-item.active,.sl-studio .artist-tab.active,.sl-studio .artist-tabs button.active{
+ background:linear-gradient(100deg,rgba(160,111,241,.24),rgba(193,149,255,.09))!important;
+ border-color:rgba(210,179,255,.24)!important;color:#fff!important;box-shadow:inset 3px 0 #bd91ff!important
+}
+.sl-studio h1,.sl-studio h2,.sl-studio h3,.sl-studio h4,.sl-studio strong{color:#faf7ff}
+.sl-studio p,.sl-studio small,.sl-studio label,.sl-studio .dim{color:#b5a6c8}
+.sl-studio input,.sl-studio textarea,.sl-studio select{
+ color:#fff!important;background:rgba(255,255,255,.055)!important;border:1px solid rgba(220,201,255,.2)!important;border-radius:13px!important
+}
+.sl-studio input::placeholder,.sl-studio textarea::placeholder{color:#887b99!important}
+.sl-studio input:focus,.sl-studio textarea:focus,.sl-studio select:focus{border-color:#b991ff!important;box-shadow:0 0 0 3px rgba(167,122,255,.14)!important;outline:0}
+.sl-studio button:not(.sl-nav-item):not(.sl-deck-tile){
+ transition:transform .28s cubic-bezier(.2,.9,.25,1.12),box-shadow .28s ease,border-color .28s ease
+}
+.sl-studio .button-dark,.sl-studio .submit-button,.sl-studio .release-form-submit .button,
+.sl-studio .artist-workspace-heading .button,.sl-studio .sl-profile-actions button{
+ background:linear-gradient(135deg,#a77aff,#7545c7)!important;color:#fff!important;border:1px solid rgba(226,205,255,.3)!important;
+ border-radius:14px!important;box-shadow:0 9px 26px rgba(115,66,190,.3),inset 0 1px rgba(255,255,255,.2)!important
+}
+.sl-studio .sl-footer{border-color:var(--sl-border)!important;color:#897a9c!important}
+.sl-studio .sl-live-dot{background:#c59cff!important;box-shadow:0 0 14px #a77aff!important}
+.sl-studio .artist-success{background:rgba(81,205,158,.1)!important;border-color:rgba(81,205,158,.23)!important;color:#8ce5bd!important}
+.sl-studio .admin-error{background:rgba(246,91,145,.1)!important;border-color:rgba(246,91,145,.24)!important;color:#ff9fbe!important}
+/* Admin area */
+.admin-page,.admin-dashboard-shell,.sonora-admin-dashboard{
+ color:#f8f4ff!important;background:
+ radial-gradient(ellipse at 80% 0%,rgba(128,78,200,.18),transparent 38%),#090811!important;
+}
+.admin-page .admin-heading,.admin-page .admin-dashboard-body,.admin-page .admin-content{color:#f8f4ff!important}
+.admin-page .admin-heading h1,.admin-page h2,.admin-page h3,.admin-page h4{color:#faf7ff!important}
+.admin-page p,.admin-page small,.admin-page label{color:#b5a6c8}
+.admin-page .admin-stats>div,.admin-page .admin-detail,.admin-page .admin-application,
+.admin-page .verification-row,.admin-page .admin-list-head,.admin-page .admin-empty,
+.admin-page .admin-login,.admin-page .admin-create-artist{
+ background:linear-gradient(145deg,rgba(37,26,54,.8),rgba(18,13,29,.9))!important;
+ border:1px solid var(--sonora-stroke)!important;border-radius:22px!important;color:#f8f4ff!important;
+ box-shadow:0 18px 48px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.1)!important;
+ backdrop-filter:blur(20px) saturate(145%);
+}
+.admin-page .admin-section-tabs{background:rgba(255,255,255,.045)!important;border:1px solid var(--sonora-stroke)!important;border-radius:22px!important}
+.admin-page .admin-section-tabs button{color:#bcaed0!important;border-radius:14px!important}
+.admin-page .admin-section-tabs button.active,.admin-page .admin-section-tabs button[aria-selected=true]{
+ color:#fff!important;background:rgba(167,122,255,.17)!important;box-shadow:inset 3px 0 #bd91ff!important
+}
+.admin-page input,.admin-page textarea,.admin-page select{
+ color:#fff!important;background:rgba(255,255,255,.055)!important;border:1px solid rgba(220,201,255,.2)!important;border-radius:12px!important
+}
+.admin-page .button-dark,.admin-page .submit-button,.admin-page .admin-approve,.admin-page .verification-grant{
+ color:#fff!important;background:linear-gradient(135deg,#a77aff,#7545c7)!important;border:1px solid rgba(226,205,255,.3)!important;border-radius:13px!important
+}
+.admin-page .admin-logout,.admin-page .back-link,.admin-page .admin-reject,.admin-page .verification-remove{
+ color:#e4d7f5!important;background:rgba(255,255,255,.055)!important;border:1px solid var(--sonora-stroke)!important;border-radius:12px!important
+}
+@media(max-width:900px){
+ .app-shell .header-inner{padding-inline:20px}
+ .app-shell .nav{background:rgba(15,10,24,.96)!important;border:1px solid var(--sonora-stroke)!important;border-radius:0 0 22px 22px!important;box-shadow:0 22px 60px rgba(0,0,0,.45)!important;backdrop-filter:blur(28px)}
+ .sl-studio .sl-control-deck{box-shadow:0 25px 70px rgba(0,0,0,.48)!important}
+}
+@media(max-width:650px){
+ .app-shell .hero{padding-top:36px}
+ .app-shell .hero h1,.app-shell .page-heading h1{letter-spacing:-2px}
+ .app-shell .hero-art{min-height:340px;border-radius:25px!important}
+ .app-shell .application-form,.app-shell .form-aside,.app-shell .success-panel,.app-shell .login-card,.app-shell .admin-login{padding:21px!important}
+ .app-shell .header{background:rgba(12,9,19,.82)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media(prefers-reduced-transparency:reduce){
+ .app-shell .header,.app-shell .announcement,.app-shell .ticker,.app-shell .footer,
+ .sl-studio .sl-rail,.sl-studio .sl-topbar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#151020!important}
+}
