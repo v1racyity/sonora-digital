@@ -12,7 +12,7 @@ import ArtistAnalytics from './ArtistAnalytics.jsx';
 import ArtistDistribution from './ArtistDistribution.jsx';
 import ArtistSmartLinks from './SmartLinks.jsx';
 import { ArtistVerification } from './VerificationCenter.jsx';
-import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, UserRound, MoreVertical, Disc3, Album, UserRoundPen, MessageCircle, Newspaper, Music2, FileText, BarChart3, Bell, Award, Library, Link2, Wallet, CalendarDays, Radio, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, UserRound, MoreVertical, Disc3, Album, UserRoundPen, MessageCircle, Newspaper, Music2, FileText, BarChart3, Bell, Award, Library, Link2, Wallet, CalendarDays, Radio, Sparkles, Menu, X } from 'lucide-react';
 
 const emptyProfile = { artist_name: '', country: '', genre: '', music_links: '', about: '', avatar_url: '', instagram_url: '', spotify_url: '', youtube_url: '', is_verified: false };
 
@@ -27,6 +27,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
   const [error, setError] = useState('');
   const [activeTab, setActiveTab] = useState('overview');
   const [moreOpen, setMoreOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const loadProfile = async (currentUser) => {
     const { data, error: profileError } = await supabase
@@ -162,14 +163,15 @@ export default function ArtistPortal({ onHome, onAdmin }) {
       ]}
     ];
     const titles = {overview:'Рабочий стол',releases:'Мои релизы',albums:'Альбомы',calendar:'Календарь релизов',stats:'Аналитика',finance:'Финансы',distribution:'Дистрибуция',smartlinks:'Smart Links',playlists:'Плейлисты',karaoke:'Караоке-студия',profile:'Мой профиль',sonoraid:'SONORA ID',verification:'Верификация',lyrics:'Тексты песен',notifications:'Уведомления',achievements:'Достижения',support:'Поддержка',news:'Новости'};
-    return <main className="sl-studio">
+    return <main className={mobileMenuOpen ? 'sl-studio sl-menu-open' : 'sl-studio'}>
+      <button className="sl-mobile-backdrop" aria-label="Закрыть меню" onClick={()=>setMobileMenuOpen(false)}/>
       <aside className="sl-rail">
         <button className="sl-brand" onClick={onHome} aria-label="SonoraLab"><span className="sl-brand-mark"><AudioLines size={21}/></span><span>SONORA<small>ARTIST STUDIO</small></span></button>
         <div className="sl-rail-label">YOUR SPACE</div>
         <nav className="sl-nav">
           {navGroups.map(group=><div className="sl-nav-group" key={group.title}>
             <span className="sl-nav-caption">{group.title}</span>
-            {group.items.map(([key,label,Icon])=><button key={key} className={activeTab===key?'sl-nav-item active':'sl-nav-item'} onClick={()=>setActiveTab(key)}><Icon size={18}/><span>{label}</span>{activeTab===key&&<i/>}</button>)}
+            {group.items.map(([key,label,Icon])=><button key={key} className={activeTab===key?'sl-nav-item active':'sl-nav-item'} onClick={()=>{setActiveTab(key);setMobileMenuOpen(false);}}><Icon size={18}/><span>{label}</span>{activeTab===key&&<i/>}</button>)}
           </div>)}
         </nav>
         <div className="sl-rail-bottom"><div className="sl-help"><span className="sl-help-icon"><MessageCircle size={17}/></span><b>Нужна помощь?</b><small>Команда SonoraLab на связи</small><button onClick={()=>setActiveTab('support')}>Открыть поддержку <ArrowUpRight size={14}/></button></div>
@@ -177,7 +179,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
         </div>
       </aside>
       <section className="sl-main">
-        <header className="sl-topbar"><div><span className="sl-live-dot"/> ARTIST WORKSPACE <span className="sl-top-divider">/</span> SONORALAB</div><div className="sl-top-actions"><button onClick={()=>setActiveTab('notifications')} aria-label="Уведомления"><Bell size={18}/></button><button className="sl-user-chip" onClick={()=>setActiveTab('profile')}><span className="sl-mini-avatar">{profile.avatar_url?<img src={profile.avatar_url} alt=""/>:<UserRound size={16}/>}</span><span>{profile.artist_name||'Артист'}</span><ArrowUpRight size={14}/></button><button className="sl-top-logout" onClick={logout} title="Выйти из аккаунта" aria-label="Выйти из аккаунта"><LogOut size={17}/><span>Выйти</span></button></div></header>
+        <header className="sl-topbar"><button className="sl-mobile-menu-toggle" onClick={()=>setMobileMenuOpen(v=>!v)} aria-label={mobileMenuOpen?'Закрыть меню':'Открыть меню'}>{mobileMenuOpen?<X size={20}/>:<Menu size={20}/>}</button><div><span className="sl-live-dot"/> ARTIST WORKSPACE <span className="sl-top-divider">/</span> SONORALAB</div><div className="sl-top-actions"><button onClick={()=>setActiveTab('notifications')} aria-label="Уведомления"><Bell size={18}/></button><button className="sl-user-chip" onClick={()=>setActiveTab('profile')}><span className="sl-mini-avatar">{profile.avatar_url?<img src={profile.avatar_url} alt=""/>:<UserRound size={16}/>}</span><span>{profile.artist_name||'Артист'}</span><ArrowUpRight size={14}/></button><button className="sl-top-logout" onClick={logout} title="Выйти из аккаунта" aria-label="Выйти из аккаунта"><LogOut size={17}/><span>Выйти</span></button></div></header>
         <div className="sl-content">
           <div className="sl-page-heading"><div><span className="sl-overline">SONORALAB / ARTIST PORTAL</span><h1>{titles[activeTab]||'Кабинет артиста'}</h1><p>{activeTab==='overview'?'Управляй музыкой, релизами и своим присутствием в SonoraLab.':user.email}</p></div><div className="sl-heading-meta"><span>ACCOUNT STATUS</span><b><i/> ACTIVE ARTIST</b></div></div>
           <section className="sl-profile-strip"><div className="sl-profile-avatar">{profile.avatar_url?<img src={profile.avatar_url} alt="Аватар артиста"/>:<UserRound size={31}/>}</div><div className="sl-profile-copy"><span>WELCOME TO YOUR ARTIST SPACE</span><h2>{profile.artist_name||'АРТИСТ SONORA'} {profile.is_verified&&<em><Music2 size={14}/> НОТКА</em>}</h2><p>{profile.genre||'Independent artist'}{profile.country?' · '+profile.country:''}</p></div><div className="sl-profile-actions"><button onClick={()=>setActiveTab('profile')}>Настроить профиль <ArrowUpRight size={15}/></button></div></section>
