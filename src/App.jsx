@@ -11,7 +11,7 @@ import {
   Menu, Music2, Radio, Send, ShieldCheck, Sparkles, X
 } from 'lucide-react';
 
-const APPLICATIONS_CLOSED = true;
+const APPLICATIONS_CLOSED = new Date() < new Date('2026-12-28T00:00:00');
 
 const initialForm = { artist: '', email: '', country: '', city: '', links: '', about: '', genre: '', music_experience: '', audience_and_platforms: '', collaboration_goals: '', rights_confirmation: '' };
 
