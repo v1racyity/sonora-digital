@@ -12,7 +12,7 @@ import ArtistAnalytics from './ArtistAnalytics.jsx';
 import ArtistDistribution from './ArtistDistribution.jsx';
 import ArtistSmartLinks from './SmartLinks.jsx';
 import { ArtistVerification } from './VerificationCenter.jsx';
-import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, UserRound, MoreVertical, Disc3, Album, UserRoundPen, MessageCircle, Newspaper, Music2, FileText, BarChart3, Bell, Award, Library, Link2, Wallet, CalendarDays, Radio, Sparkles, Menu, X } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, UserRound, MoreVertical, Disc3, Album, UserRoundPen, MessageCircle, Newspaper, Music2, FileText, BarChart3, Bell, Award, Library, Link2, Wallet, CalendarDays, Radio, Sparkles, Menu, X, Plus, ChevronDown, Settings2 } from 'lucide-react';
 
 const emptyProfile = { artist_name: '', country: '', genre: '', music_links: '', about: '', avatar_url: '', instagram_url: '', spotify_url: '', youtube_url: '', is_verified: false };
 
@@ -28,6 +28,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
   const [activeTab, setActiveTab] = useState('overview');
   const [moreOpen, setMoreOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openNavGroups, setOpenNavGroups] = useState({WORKSPACE:true,'ARTIST TOOLS':true,'MY SONORA':false});
 
   const loadProfile = async (currentUser) => {
     const { data, error: profileError } = await supabase
@@ -165,16 +166,30 @@ export default function ArtistPortal({ onHome, onAdmin }) {
     const titles = {overview:'Рабочий стол',releases:'Мои релизы',albums:'Альбомы',calendar:'Календарь релизов',stats:'Аналитика',finance:'Финансы',distribution:'Дистрибуция',smartlinks:'Smart Links',playlists:'Плейлисты',karaoke:'Караоке-студия',profile:'Мой профиль',sonoraid:'SONORA ID',verification:'Верификация',lyrics:'Тексты песен',notifications:'Уведомления',achievements:'Достижения',support:'Поддержка',news:'Новости'};
     return <main className={mobileMenuOpen ? 'sl-studio sl-menu-open' : 'sl-studio'}>
       <button className="sl-mobile-backdrop" aria-label="Закрыть меню" onClick={()=>setMobileMenuOpen(false)}/>
-      <aside className="sl-rail">
-        <button className="sl-brand" onClick={onHome} aria-label="SonoraLab"><span className="sl-brand-mark"><AudioLines size={21}/></span><span>SONORA<small>ARTIST STUDIO</small></span></button>
-        <div className="sl-rail-label">YOUR SPACE</div>
-        <nav className="sl-nav">
-          {navGroups.map(group=><div className="sl-nav-group" key={group.title}>
-            <span className="sl-nav-caption">{group.title}</span>
-            {group.items.map(([key,label,Icon])=><button key={key} className={activeTab===key?'sl-nav-item active':'sl-nav-item'} onClick={()=>{setActiveTab(key);setMobileMenuOpen(false);}}><Icon size={18}/><span>{label}</span>{activeTab===key&&<i/>}</button>)}
-          </div>)}
+      <aside className="sl-rail sl-control-deck">
+        <div className="sl-deck-head">
+          <button className="sl-brand" onClick={onHome} aria-label="SonoraLab"><span className="sl-brand-mark"><AudioLines size={21}/></span><span>SONORA<small>CONTROL DECK</small></span></button>
+          <span className="sl-deck-version">ARTIST SPACE <i/></span>
+        </div>
+        <div className="sl-deck-identity">
+          <div className="sl-deck-avatar">{profile.avatar_url?<img src={profile.avatar_url} alt=""/>:<UserRound size={23}/>}</div>
+          <div className="sl-deck-identity-copy"><b>{profile.artist_name||'Твой профиль'}</b><span>{profile.is_verified?'АРТИСТ С НОТКОЙ':'АРТИСТ SONORALAB'}</span></div>
+          <button className="sl-deck-settings" onClick={()=>{setActiveTab('profile');setMobileMenuOpen(false)}} aria-label="Настройки профиля"><Settings2 size={17}/></button>
+        </div>
+        <button className="sl-deck-create" onClick={()=>{setActiveTab('releases');setMobileMenuOpen(false)}}><span className="sl-deck-create-icon"><Plus size={19}/></span><span><b>Создать релиз</b><small>Отправить новую музыку</small></span><ArrowUpRight size={17}/></button>
+        <div className="sl-deck-nav-head"><span>НАВИГАЦИЯ</span><span>SL / 01</span></div>
+        <nav className="sl-nav sl-deck-nav">
+          {navGroups.map((group,index)=><section className={openNavGroups[group.title]?'sl-deck-group expanded':'sl-deck-group'} key={group.title}>
+            <button className="sl-deck-group-toggle" onClick={()=>setOpenNavGroups(s=>({...s,[group.title]:!s[group.title]}))}>
+              <span className="sl-deck-group-number">0{index+1}</span><span>{group.title==='WORKSPACE'?'МОЯ МУЗЫКА':group.title==='ARTIST TOOLS'?'ИНСТРУМЕНТЫ':'АККАУНТ'}</span><ChevronDown size={15}/>
+            </button>
+            {openNavGroups[group.title]&&<div className="sl-deck-tiles">
+              {group.items.map(([key,label,Icon])=><button key={key} className={activeTab===key?'sl-deck-tile active':'sl-deck-tile'} onClick={()=>{setActiveTab(key);setMobileMenuOpen(false)}}><span className="sl-deck-tile-icon"><Icon size={18}/></span><span>{label}</span>{activeTab===key&&<i/>}</button>)}
+            </div>}
+          </section>)}
         </nav>
-        <div className="sl-rail-bottom"><div className="sl-help"><span className="sl-help-icon"><MessageCircle size={17}/></span><b>Нужна помощь?</b><small>Команда SonoraLab на связи</small><button onClick={()=>setActiveTab('support')}>Открыть поддержку <ArrowUpRight size={14}/></button></div>
+        <div className="sl-deck-bottom">
+          <button className="sl-deck-support" onClick={()=>{setActiveTab('support');setMobileMenuOpen(false)}}><span><MessageCircle size={17}/></span><span><b>Центр поддержки</b><small>Мы готовы помочь</small></span><ArrowUpRight size={15}/></button>
           <button className="sl-logout" onClick={logout}><LogOut size={17}/> Выйти из аккаунта</button>
         </div>
       </aside>
