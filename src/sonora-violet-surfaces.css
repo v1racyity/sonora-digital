@@ -1,0 +1,146 @@
+/* SONORALAB — unified violet surface system.
+   Scoped to the artist portal and artist sign-in; public landing page remains untouched. */
+.sl-studio{
+ --sl-bg:#0b0813;--sl-surface:#171020;--sl-surface-2:#20152e;--sl-surface-3:#281a3a;
+ --sl-border:rgba(193,157,255,.17);--sl-accent:#a879f5;--sl-accent-2:#c49aff;
+ --sl-ink:#f7f1ff;--sl-muted:#b1a1c5;--sl-soft:#8f7ca5;
+ background:radial-gradient(ellipse at 82% 0%,rgba(130,77,202,.16),transparent 36%),#0b0813!important;
+ color:var(--sl-ink)!important;color-scheme:dark;
+}
+.sl-studio .sl-main,.sl-studio .sl-content,.sl-studio .sl-panel{background:transparent!important;color:var(--sl-ink)!important}
+.sl-studio .sl-panel{background:linear-gradient(145deg,#171020,#110c1b)!important;border:1px solid var(--sl-border)!important;box-shadow:0 20px 55px rgba(0,0,0,.24)!important}
+.sl-studio .sl-topbar{background:rgba(14,9,22,.94)!important;border-color:var(--sl-border)!important;color:#bba9d1!important}
+.sl-studio .sl-live-dot{background:#bd8cff!important;box-shadow:0 0 12px #a76bff!important}
+.sl-studio .sl-top-divider{color:#79658f!important}
+.sl-studio .sl-top-actions>button{color:#d8c8ed!important}
+.sl-studio .sl-top-actions>button:not(.sl-user-chip):not(.sl-top-logout){background:#21162f!important;border:1px solid var(--sl-border)!important}
+.sl-studio .sl-user-chip{background:#21162f!important;border-color:var(--sl-border)!important;color:#f4eaff!important}
+.sl-studio .sl-mini-avatar{background:linear-gradient(145deg,#bd91ff,#7042ce)!important;color:#fff!important}
+.sl-studio .sl-top-logout{background:rgba(203,112,166,.08)!important;border-color:rgba(224,139,189,.22)!important;color:#e5a8d0!important}
+.sl-studio .sl-page-heading h1,.sl-studio .sl-section-bar h2,.sl-studio .sl-profile-copy h2{color:#fbf8ff!important}
+.sl-studio .sl-page-heading p,.sl-studio .sl-profile-copy p{color:#b4a4c6!important}
+.sl-studio .sl-overline,.sl-studio .sl-section-bar>div>span,.sl-studio .sl-profile-copy>span{color:#bd99f1!important}
+.sl-studio .sl-heading-meta{background:#1b1329!important;border-color:var(--sl-border)!important}
+.sl-studio .sl-heading-meta span{color:#9e8ab6!important}
+.sl-studio .sl-heading-meta b{color:#d0adff!important}
+.sl-studio .sl-heading-meta i{background:#bd8cff!important}
+.sl-studio .sl-profile-strip{background:radial-gradient(circle at 90% 0%,rgba(197,151,255,.18),transparent 36%),linear-gradient(110deg,#291840,#211332 58%,#32194b)!important;border:1px solid rgba(193,151,255,.28)!important;color:#fff!important}
+.sl-studio .sl-profile-avatar{background:linear-gradient(145deg,#c59cff,#7848d4)!important;border-color:rgba(236,218,255,.6)!important;color:#fff!important}
+.sl-studio .sl-profile-copy h2 em{background:rgba(201,162,255,.17)!important;color:#e3c9ff!important;border:1px solid rgba(201,162,255,.3)!important}
+.sl-studio .sl-profile-actions button{background:rgba(178,132,244,.17)!important;border-color:rgba(210,179,255,.34)!important;color:#f8f1ff!important}
+.sl-studio .sl-section-index{color:#aa91c7!important}
+.sl-studio .sl-footer{border-color:var(--sl-border)!important;color:#8f7ca5!important}
+.sl-studio .artist-overview,.sl-studio .artist-albums-page,.sl-studio .artist-calendar-layout{color:#f5edff!important}
+.sl-studio .artist-overview-heading h2,.sl-studio .artist-overview-section-head h3,.sl-studio .artist-overview-card h3,.sl-studio .artist-calendar-toolbar h3,.sl-studio .artist-calendar-side h3,.sl-studio .artist-album-form-head h3,.sl-studio .artist-album-track-head h4{color:#f8f2ff!important}
+.sl-studio .artist-overview-heading p,.sl-studio .artist-overview-card p,.sl-studio .artist-overview-release span,.sl-studio .artist-overview-release small,.sl-studio .artist-calendar-release small,.sl-studio .artist-calendar-release em,.sl-studio .artist-calendar-empty,.sl-studio .artist-calendar-upcoming-row span,.sl-studio .artist-calendar-upcoming-row time,.sl-studio .artist-album-track-head p,.sl-studio .artist-album-history article>div span{color:#ae9dbf!important}
+.sl-studio .workspace-kicker{color:#bd98f1!important}
+.sl-studio .artist-overview-welcome{background:radial-gradient(circle at 90% 0%,rgba(206,165,255,.2),transparent 42%),linear-gradient(115deg,#38204f,#261637 65%,#301947)!important;border:1px solid rgba(198,158,255,.25)!important;color:#fff!important}
+.sl-studio .artist-overview-welcome>div>span,.sl-studio .artist-overview-welcome>svg{color:#d4b5ff!important}
+.sl-studio .artist-overview-welcome p{color:#c6b3d9!important}
+.sl-studio .artist-overview-metrics article,.sl-studio .artist-overview-card,.sl-studio .artist-overview-recent,
+.sl-studio .artist-calendar-month,.sl-studio .artist-calendar-side,.sl-studio .artist-calendar-upcoming,
+.sl-studio .artist-album-form,.sl-studio .artist-album-history article,
+.sl-studio .artist-profile-panel,.sl-studio .artist-community,.sl-studio .sonora-id-panel,
+.sl-studio .artist-analytics-card,.sl-studio .artist-distribution-card,
+.sl-studio .artist-experience-card,.sl-studio .artist-smartlinks-card{
+ background:linear-gradient(145deg,#1b1328,#15101f)!important;
+ border:1px solid var(--sl-border)!important;color:#f5edff!important;
+ box-shadow:0 12px 35px rgba(0,0,0,.16)!important;
+}
+.sl-studio .artist-overview-metrics article span,.sl-studio .artist-overview-metrics article b,
+.sl-studio .artist-overview-metrics article svg{color:#e7d8f8!important}
+.sl-studio .artist-overview-metrics article svg,.sl-studio .artist-overview-card-icon,
+.sl-studio .artist-overview-release-icon,.sl-studio .artist-calendar-release-icon{
+ background:rgba(171,123,244,.15)!important;color:#c9a6ff!important
+}
+.sl-studio .artist-overview-card>button:not(.text-link){background:#21162f!important;border-color:rgba(193,157,255,.16)!important;color:#e9def7!important}
+.sl-studio .artist-overview-card .text-link,.sl-studio .artist-overview-section-head>button{color:#c9a6ff!important}
+.sl-studio .artist-overview-release,.sl-studio .artist-calendar-release,.sl-studio .artist-calendar-upcoming-row{border-color:rgba(193,157,255,.13)!important}
+.sl-studio .artist-calendar-toolbar>div:first-child>span,.sl-studio .artist-calendar-legend i{color:#c19aff!important}
+.sl-studio .artist-calendar-toolbar button,.sl-studio .artist-calendar-day{background:#21172f!important;border-color:rgba(193,157,255,.15)!important;color:#e9ddf7!important}
+.sl-studio .artist-calendar-day.today,.sl-studio .artist-calendar-day.selected{background:#583987!important;border-color:#b78aff!important;color:#fff!important}
+.sl-studio .artist-calendar-day i{background:#c59cff!important}
+.sl-studio .artist-calendar-weekday,.sl-studio .artist-calendar-legend{color:#a893bd!important}
+.sl-studio .artist-album-minimum{background:rgba(173,125,244,.1)!important;border-color:rgba(193,157,255,.25)!important;color:#d0b1ff!important}
+.sl-studio .artist-album-form-head,.sl-studio .artist-album-form-head span,.sl-studio .artist-album-track-head>b{color:#c8a4ff!important}
+.sl-studio .artist-album-cover,.sl-studio .artist-album-audio{background:rgba(166,112,236,.08)!important;border-color:rgba(193,157,255,.35)!important;color:#d0b1ff!important}
+.sl-studio .artist-album-cover span,.sl-studio .artist-album-track label{color:#b9a7ce!important}
+.sl-studio .artist-album-track{background:#21172f!important;border-color:var(--sl-border)!important}
+.sl-studio .artist-album-track-number{color:#c8a4ff!important}
+.sl-studio .artist-album-track input:not([type=file]){background:#100b19!important;border-color:rgba(193,157,255,.2)!important;color:#f7f1ff!important}
+.sl-studio .artist-album-add{background:rgba(164,112,235,.12)!important;border-color:rgba(193,157,255,.27)!important;color:#d1b2ff!important}
+.sl-studio .artist-album-remove{color:#e69ab9!important}
+.sl-studio .release-submit-form{
+ --release-ink:#f6efff;--release-muted:#b2a1c7;--release-line:rgba(193,157,255,.18);--release-accent:#c49aff;
+ background:radial-gradient(ellipse at 90% 0%,rgba(149,94,224,.19),transparent 38%),linear-gradient(145deg,#21152f,#15101f 65%,#1d132b)!important;
+ border-color:rgba(193,157,255,.25)!important;color:#f6efff!important
+}
+.sl-studio .release-form-top,.sl-studio .release-form-section,.sl-studio .release-form-submit{border-color:rgba(193,157,255,.16)!important}
+.sl-studio .release-form-top>div>span,.sl-studio .release-form-brand,.sl-studio .release-form-section-title>span{color:#d1adff!important}
+.sl-studio .release-form-top>div>p,.sl-studio .release-form-top>span{color:#b8a6ce!important}
+.sl-studio .release-form-top h3,.sl-studio .release-form-section-title b{color:#f7f0ff!important}
+.sl-studio .release-form-section-title>span{background:rgba(166,112,235,.14)!important;border-color:rgba(193,157,255,.3)!important}
+.sl-studio .release-form-section-title small{color:#aa98bf!important}
+.sl-studio .release-submit-form label{color:#d8c9e8!important}
+.sl-studio .release-submit-form input,.sl-studio .release-submit-form select,.sl-studio .release-submit-form textarea,
+.sl-studio .artist-profile-fields input,.sl-studio .artist-profile-fields textarea{
+ background:#100b19!important;border-color:rgba(193,157,255,.2)!important;color:#f7f0ff!important
+}
+.sl-studio .release-submit-form input::placeholder,.sl-studio .release-submit-form textarea::placeholder{color:#88779d!important}
+.sl-studio .release-submit-form input:focus,.sl-studio .release-submit-form select:focus,.sl-studio .release-submit-form textarea:focus,
+.sl-studio .artist-profile-fields input:focus,.sl-studio .artist-profile-fields textarea:focus{border-color:#b98aff!important;box-shadow:0 0 0 3px rgba(169,119,242,.14)!important}
+.sl-studio .release-submit-form select{background-color:#171020!important}
+.sl-studio .release-submit-form select option{background:#171020!important;color:#f7f0ff!important}
+.sl-studio .release-submit-form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23c49aff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E")!important}
+.sl-studio .release-submit-form .release-file-input,.sl-studio .release-track-add{background:linear-gradient(145deg,rgba(168,115,239,.13),rgba(255,255,255,.02))!important;border-color:rgba(193,157,255,.4)!important;color:#d1adff!important}
+.sl-studio .release-file-input b,.sl-studio .release-track-editor-head>b,.sl-studio .release-ai-check b,.sl-studio .release-ai-usage>b{color:#f4eaff!important}
+.sl-studio .release-file-input span,.sl-studio .release-file-hint,.sl-studio .release-track-add small,.sl-studio .release-ai-check small{color:#b09ec5!important}
+.sl-studio .release-ai-check,.sl-studio .release-ai-usage,.sl-studio .release-track-editor{background:#1c1429!important;border-color:rgba(193,157,255,.18)!important;color:#e9def7!important}
+.sl-studio .release-ai-check input,.sl-studio .release-ai-usage input{accent-color:#b88aff!important}
+.sl-studio .release-track-editor-head{border-color:rgba(193,157,255,.13)!important}
+.sl-studio .release-track-editor-head>span{color:#b5a2cb!important}
+.sl-studio .release-track-editor-head>button{border-color:rgba(239,135,174,.22)!important;background:rgba(239,135,174,.08)!important;color:#f0a9c5!important}
+.sl-studio .release-submit-form .submit-button,.sl-studio .submit-button,.sl-studio .button-dark{
+ background:linear-gradient(105deg,#9865ec,#b17af5)!important;border:1px solid rgba(220,194,255,.35)!important;color:#fff!important;
+ box-shadow:0 10px 28px rgba(130,78,209,.25)!important
+}
+.sl-studio .release-submit-form .submit-button:hover:not(:disabled),.sl-studio .submit-button:hover:not(:disabled){background:linear-gradient(105deg,#aa7af7,#c194ff)!important}
+.sl-studio .artist-profile-form label{color:#d7c8e8!important}
+.sl-studio .artist-profile-fields input,.sl-studio .artist-profile-fields textarea{border-radius:11px!important}
+.sl-studio .sonora-id-card{background:radial-gradient(circle at 90% 0%,rgba(192,148,255,.2),transparent 42%),linear-gradient(140deg,#38204f,#211431)!important;border:1px solid rgba(193,157,255,.27)!important;color:#fff!important}
+.sl-studio .sonora-id-card *{color:#f3eaff}
+.sl-studio .sonora-id-card .sonora-id-verified,.sl-studio .sonora-id-card .sonora-id-member{color:#d6b7ff!important}
+.sl-studio .admin-empty,.sl-studio .admin-error{color:#c6b5d8!important}
+.sl-studio .community-icon-button{background:#21172f!important;border:1px solid var(--sl-border)!important;color:#d0b0ff!important}
+.sl-studio .release-status{border-color:rgba(193,157,255,.18)!important}
+.sl-studio .artist-success{background:rgba(88,194,151,.1)!important;color:#9ce7c5!important;border-color:rgba(88,194,151,.2)!important}
+
+/* Artist sign-in uses the same palette without changing the public website. */
+.login-page{
+ min-height:calc(100vh - 110px)!important;display:grid!important;place-items:center!important;padding:34px 18px!important;
+ background:radial-gradient(ellipse at 15% 15%,rgba(145,91,220,.2),transparent 38%),radial-gradient(ellipse at 90% 85%,rgba(98,58,150,.17),transparent 40%),#0b0813!important;color:#f7f1ff!important
+}
+.login-page .login-card{
+ width:min(100%,560px)!important;padding:clamp(25px,5vw,48px)!important;border:1px solid rgba(193,157,255,.2)!important;border-radius:25px!important;
+ background:linear-gradient(145deg,#1c1329,#130d1e)!important;color:#f7f1ff!important;box-shadow:0 25px 80px rgba(0,0,0,.38),0 0 55px rgba(133,83,199,.08)!important
+}
+.login-page .login-symbol{background:linear-gradient(145deg,#c39aff,#8552df)!important;color:#21102f!important;border:1px solid rgba(239,220,255,.45)!important}
+.login-page .eyebrow,.login-page .eyebrow-line{color:#c7a2ff!important;border-color:#b58af4!important}
+.login-page .login-card h1{color:#fff!important}
+.login-page .login-card>p{color:#b9a8cd!important}
+.login-page .login-card form label{color:#e1d4ef!important}
+.login-page .login-card input{width:100%!important;background:#100b19!important;border:1px solid rgba(193,157,255,.2)!important;color:#fff!important;border-radius:12px!important}
+.login-page .login-card input::placeholder{color:#89799c!important}
+.login-page .login-card input:focus{border-color:#b98aff!important;box-shadow:0 0 0 3px rgba(169,119,242,.14)!important;outline:0!important}
+.login-page .login-card .button-dark,.login-page .login-card .submit-button{background:linear-gradient(105deg,#9865ec,#b17af5)!important;border-color:rgba(220,194,255,.35)!important;color:#fff!important;box-shadow:0 10px 28px rgba(130,78,209,.25)!important}
+.login-page .back-link{color:#c2a8e3!important}
+.login-page .back-link:hover{color:#e4ccff!important}
+.login-page .artist-success{color:#9ce7c5!important}
+.login-page .admin-error{color:#ffabc1!important}
+@media(max-width:700px){
+ .sl-studio .sl-content{padding:18px 12px 24px!important}
+ .sl-studio .sl-panel{padding:13px!important}
+ .sl-studio .artist-overview-card,.sl-studio .artist-overview-recent{padding:15px!important}
+ .login-page{padding:20px 14px!important}
+ .login-page .login-card{padding:25px 20px!important;border-radius:20px!important}
+}
