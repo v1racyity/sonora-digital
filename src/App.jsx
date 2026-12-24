@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import AdminPanel from './AdminPanel.jsx';
 import ArtistPortal from './ArtistPortal.jsx';
 import { PublicSmartLink } from './SmartLinks.jsx';
@@ -22,6 +22,12 @@ function Brand({ onClick }) {
 
 function App() {
   const [page, setPage] = useState(() => new URLSearchParams(window.location.search).get('page') || 'home');
+  const [showIntro, setShowIntro] = useState(() => (new URLSearchParams(window.location.search).get('page') || 'home') === 'home');
+  useEffect(() => {
+    if (!showIntro) return undefined;
+    const timer = window.setTimeout(() => setShowIntro(false), 2300);
+    return () => window.clearTimeout(timer);
+  }, [showIntro]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
   const [form, setForm] = useState(initialForm);
@@ -67,6 +73,12 @@ function App() {
   if (smartSlug) return <PublicSmartLink slug={smartSlug}/>;
 
   return <div className="app-shell">
+    {showIntro && page === 'home' && <div className="sonora-intro" role="status" aria-label="SonoraLab">
+      <div className="sonora-intro-lockup">
+        <span className="sonora-intro-mark"><AudioLines size={34} strokeWidth={1.8}/></span>
+        <span className="sonora-intro-word">Sonora<span>LAB</span></span>
+      </div>
+    </div>}
     <div className="announcement"><span className="announcement-dot"/> ОТКРЫТ ПРИЁМ ЗАЯВОК <span className="announcement-line"/></div>
     <header className="header">
       <div className="header-inner">
