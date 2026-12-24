@@ -527,3 +527,13 @@ button,a{-webkit-tap-highlight-color:transparent}
 .sl-apply-closed-card .sl-apply-closed-note{font-size:13px}
 .sl-apply-closed-card>button{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:13px 18px;border:1px solid rgba(226,205,255,.3);border-radius:13px;background:linear-gradient(135deg,#a77aff,#7545c7);color:#fff;font-weight:750;cursor:pointer}
 @media(max-width:600px){.sl-apply-closed-wrap{padding:0 16px 48px}.sl-apply-closed-card{padding:25px 21px}.sl-apply-closed-date{align-items:flex-start;flex-direction:column}}
+
+
+/* Live countdown until artist applications reopen */
+.sl-apply-countdown{margin:22px 0 18px;padding:20px;border:1px solid rgba(193,154,255,.25);border-radius:17px;background:linear-gradient(120deg,rgba(167,122,255,.12),rgba(255,255,255,.035))}
+.sl-apply-countdown-title{display:block;margin-bottom:15px;color:#cbb4ed;font-size:10px;font-weight:850;letter-spacing:.15em}
+.sl-apply-countdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sl-apply-countdown-unit{display:grid;gap:6px;justify-items:center;padding:13px 6px;border:1px solid rgba(220,201,255,.13);border-radius:12px;background:rgba(8,6,15,.28)}
+.sl-apply-countdown-unit b{font-size:clamp(23px,4vw,34px);line-height:1;font-variant-numeric:tabular-nums;color:#fff;letter-spacing:-.04em}
+.sl-apply-countdown-unit span{font-size:9px;font-weight:800;letter-spacing:.1em;color:#a995bf}
+@media(max-width:480px){.sl-apply-countdown{padding:15px}.sl-apply-countdown-grid{gap:6px}.sl-apply-countdown-unit{padding:12px 3px}.sl-apply-countdown-unit span{font-size:8px;letter-spacing:.04em}}
