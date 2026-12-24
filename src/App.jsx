@@ -11,6 +11,8 @@ import {
   Menu, Music2, Radio, Send, ShieldCheck, Sparkles, X
 } from 'lucide-react';
 
+const APPLICATIONS_CLOSED = true;
+
 const initialForm = { artist: '', email: '', country: '', city: '', links: '', about: '', genre: '', music_experience: '', audience_and_platforms: '', collaboration_goals: '', rights_confirmation: '' };
 
 function Brand({ onClick }) {
@@ -48,6 +50,7 @@ function App() {
   const update = (key, value) => setForm((old) => ({ ...old, [key]: value }));
   const submit = async (e) => {
     e.preventDefault();
+    if (APPLICATIONS_CLOSED) return;
     setSubmitting(true);
     setSubmitError('');
     const { error } = await supabase.from('artist_applications').insert({
@@ -79,7 +82,7 @@ function App() {
         <span className="sonora-intro-word">Sonora<span>LAB</span></span>
       </div>
     </div>}
-    <div className="announcement"><span className="announcement-dot"/> ОТКРЫТ ПРИЁМ ЗАЯВОК <span className="announcement-line"/></div>
+    <div className="announcement"><span className="announcement-dot"/> ПРИЁМ ЗАЯВОК ПРИОСТАНОВЛЕН ДО 28.12 <span className="announcement-line"/></div>
     <header className="header">
       <div className="header-inner">
         <Brand onClick={() => go('home')} />
@@ -103,7 +106,7 @@ function App() {
 
     {page === 'home' && <HomePage go={go} />}
 
-    {page === 'apply' && <ApplyPage form={form} update={update} sent={sent} submit={submit} submitting={submitting} submitError={submitError} go={go} />}
+    {page === 'apply' && <ApplyPage form={form} update={update} sent={sent} submit={submit} submitting={submitting} submitError={submitError} go={go} applicationsClosed={APPLICATIONS_CLOSED} />}
 
     {page === 'admin' && <AdminPanel onHome={() => go('home')} />}
 
