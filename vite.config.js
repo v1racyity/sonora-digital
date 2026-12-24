@@ -3,5 +3,6 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  base: process.env.GITHUB_ACTIONS ? '/sonora-digital/' : '/'
+  // Relative asset paths work on both the custom domain and the GitHub Pages project URL.
+  base: './'
 });
