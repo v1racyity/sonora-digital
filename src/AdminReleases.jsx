@@ -2,6 +2,27 @@ import { useCallback, useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
 import { Check, Clock3, X, RefreshCw, Music2, Barcode, Download } from 'lucide-react';
 
+function encodePcmWav(audioBuffer) {
+  const channels = 2, sampleRate = audioBuffer.sampleRate, frames = audioBuffer.length, bytesPerSample = 2;
+  const dataSize = frames * channels * bytesPerSample;
+  const buffer = new ArrayBuffer(44 + dataSize), view = new DataView(buffer);
+  const writeText = (offset, value) => { for (let i = 0; i < value.length; i++) view.setUint8(offset + i, value.charCodeAt(i)); };
+  writeText(0, 'RIFF'); view.setUint32(4, 36 + dataSize, true); writeText(8, 'WAVE');
+  writeText(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+  view.setUint16(22, channels, true); view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * channels * bytesPerSample, true);
+  view.setUint16(32, channels * bytesPerSample, true); view.setUint16(34, 16, true);
+  writeText(36, 'data'); view.setUint32(40, dataSize, true);
+  const left = audioBuffer.getChannelData(0), right = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : left;
+  let offset = 44;
+  for (let i = 0; i < frames; i++) {
+    const l = Math.max(-1, Math.min(1, left[i])), r = Math.max(-1, Math.min(1, right[i]));
+    view.setInt16(offset, l < 0 ? l * 0x8000 : l * 0x7fff, true); offset += 2;
+    view.setInt16(offset, r < 0 ? r * 0x8000 : r * 0x7fff, true); offset += 2;
+  }
+  return buffer;
+}
+
 function isValidGTIN(value) {
   const digits = String(value || '').replace(/\s|-/g, '');
   if (!/^\d+$/.test(digits) || ![12, 13, 14].includes(digits.length)) return false;
@@ -43,26 +64,38 @@ export default function AdminReleases() {
   const downloadTrack = async (row, track, index = 0) => {
     const path = track?.audio_path || (index === 0 ? row.audio_path : '');
     if (!path) { setError('У этого трека не найден аудиофайл.'); return; }
-    const filename = (track?.filename || track?.title || (row.track_title + (index ? ' — трек ' + (index + 1) : '')) || 'SONORA-track')
-      .replace(/[\\/:*?"<>|]+/g, '-').trim() + '.wav';
+    const baseName = (track?.filename || track?.title || (row.track_title + (index ? ' — трек ' + (index + 1) : '')) || 'SONORA-track')
+      .replace(/\\.[^.]+$/, '').replace(/[\\\\/:*?"<>|]+/g, '-').trim() || 'SONORA-track';
     const key = row.id + ':' + index;
     setDownloading(key); setError('');
-    const { data, error: signedError } = await supabase.storage
-      .from('sonora-releases')
-      .createSignedUrl(path, 120, { download: filename });
-    if (signedError || !data?.signedUrl) {
-      setError('Не удалось подготовить скачивание: ' + (signedError?.message || 'файл недоступен'));
+    let audioContext;
+    try {
+      const { data, error: signedError } = await supabase.storage.from('sonora-releases').createSignedUrl(path, 300);
+      if (signedError || !data?.signedUrl) throw new Error(signedError?.message || 'файл недоступен');
+      const response = await fetch(data.signedUrl);
+      if (!response.ok) throw new Error('Не удалось загрузить исходное аудио (' + response.status + ')');
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) throw new Error('Браузер не поддерживает обработку аудио.');
+      audioContext = new AudioContextClass();
+      const decoded = await audioContext.decodeAudioData(await response.arrayBuffer());
+      const targetRate = 44100, frameCount = Math.ceil(decoded.duration * targetRate);
+      const OfflineContextClass = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      if (!OfflineContextClass) throw new Error('Браузер не поддерживает конвертацию WAV.');
+      const offline = new OfflineContextClass(2, frameCount, targetRate);
+      const source = offline.createBufferSource();
+      source.buffer = decoded; source.connect(offline.destination); source.start(0);
+      const rendered = await offline.startRendering();
+      const blobUrl = URL.createObjectURL(new Blob([encodePcmWav(rendered)], { type: 'audio/wav' }));
+      const link = document.createElement('a');
+      link.href = blobUrl; link.download = baseName + '.wav'; link.rel = 'noopener';
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 30000);
+    } catch (conversionError) {
+      setError('Не удалось преобразовать аудио в WAV PCM 16-bit / 44,1 kHz: ' + (conversionError?.message || 'неизвестная ошибка'));
+    } finally {
+      if (audioContext && audioContext.state !== 'closed') await audioContext.close();
       setDownloading('');
-      return;
     }
-    const link = document.createElement('a');
-    link.href = data.signedUrl;
-    link.download = filename;
-    link.rel = 'noopener';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setDownloading('');
   };
 
   const changeStatus = async (row, status) => {
@@ -137,10 +170,10 @@ export default function AdminReleases() {
           </div>
           <div className="release-admin-audio">
             {assets[row.id]?.audio ? <audio controls preload="none" src={assets[row.id].audio}/> : <span>Аудиофайл недоступен</span>}
-            {row.audio_path && <button type="button" className="admin-approve" disabled={downloading === row.id + ':0'} onClick={() => downloadTrack(row, { audio_path: row.audio_path, title: row.track_title }, 0)}><Download size={15}/>{downloading === row.id + ':0' ? 'Готовим файл…' : 'Скачать WAV'}</button>}
+            {row.audio_path && <button type="button" className="admin-approve" disabled={downloading === row.id + ':0'} onClick={() => downloadTrack(row, { audio_path: row.audio_path, title: row.track_title }, 0)}><Download size={15}/>{downloading === row.id + ':0' ? 'Готовим файл…' : 'Скачать WAV PCM'}</button>}
           </div>
           {Array.isArray(row.tracklist) && row.tracklist.length > 1 && <div className="release-admin-track-downloads">
-            <small>СКАЧАТЬ ТРЕКИ РЕЛИЗА</small>
+            <small>СКАЧАТЬ ТРЕКИ В WAV PCM</small>
             {row.tracklist.map((track, index) => <button type="button" key={track.audio_path || index} className="admin-review" disabled={!track.audio_path || downloading === row.id + ':' + (index + 1)} onClick={() => downloadTrack(row, track, index + 1)}>
               <Download size={14}/>{track.title || 'Трек ' + (index + 1)}{downloading === row.id + ':' + (index + 1) ? ' · готовим…' : ''}
             </button>)}
