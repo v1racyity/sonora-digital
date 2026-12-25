@@ -10,9 +10,12 @@ import ArtistKaraoke from './ArtistKaraoke.jsx';
 import ArtistExperience from './ArtistExperience.jsx';
 import ArtistAnalytics from './ArtistAnalytics.jsx';
 import ArtistDistribution from './ArtistDistribution.jsx';
+import ArtistGuide from './ArtistGuide.jsx';
+import ArtistRules from './ArtistRules.jsx';
+import './artist-knowledge.css';
 import ArtistSmartLinks from './SmartLinks.jsx';
 import { ArtistVerification } from './VerificationCenter.jsx';
-import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, UserRound, MoreVertical, Disc3, Album, UserRoundPen, MessageCircle, Newspaper, Music2, FileText, BarChart3, Bell, Award, Library, Link2, Wallet, CalendarDays, Radio, Sparkles, Menu, X, Plus, ChevronDown, Settings2 } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, AudioLines, Check, LogOut, UserRound, MoreVertical, Disc3, Album, UserRoundPen, MessageCircle, Newspaper, Music2, FileText, BarChart3, Bell, Award, Library, Link2, Wallet, CalendarDays, Radio, Sparkles, Menu, X, Plus, ChevronDown, Settings2, BookOpen, ShieldCheck } from 'lucide-react';
 
 const emptyProfile = { artist_name: '', country: '', genre: '', music_links: '', about: '', avatar_url: '', instagram_url: '', spotify_url: '', youtube_url: '', is_verified: false };
 
@@ -160,10 +163,10 @@ export default function ArtistPortal({ onHome, onAdmin }) {
         ['stats','Аналитика',BarChart3],['finance','Финансы',Wallet],['distribution','Дистрибуция',Radio],['smartlinks','Smart Links',Link2],['playlists','Плейлисты',Library],['karaoke','Караоке',AudioLines]
       ]},
       { title: 'MY SONORA', items: [
-        ['profile','Профиль',UserRoundPen],['sonoraid','SONORA ID',Music2],['verification','Верификация',Award],['lyrics','Тексты песен',FileText],['notifications','Уведомления',Bell],['achievements','Достижения',Award],['support','Поддержка',MessageCircle],['news','Новости',Newspaper]
+        ['profile','Профиль',UserRoundPen],['sonoraid','SONORA ID',Music2],['verification','Верификация',Award],['lyrics','Тексты песен',FileText],['notifications','Уведомления',Bell],['achievements','Достижения',Award],['support','Поддержка',MessageCircle],['guide','Инструкция по пользованию лейблом',BookOpen],['rules','Правила лейбла',ShieldCheck]
       ]}
     ];
-    const titles = {overview:'Рабочий стол',releases:'Мои релизы',albums:'Альбомы',calendar:'Календарь релизов',stats:'Аналитика',finance:'Финансы',distribution:'Дистрибуция',smartlinks:'Smart Links',playlists:'Плейлисты',karaoke:'Караоке-студия',profile:'Мой профиль',sonoraid:'SONORA ID',verification:'Верификация',lyrics:'Тексты песен',notifications:'Уведомления',achievements:'Достижения',support:'Поддержка',news:'Новости'};
+    const titles = {overview:'Рабочий стол',releases:'Мои релизы',albums:'Альбомы',calendar:'Календарь релизов',stats:'Аналитика',finance:'Финансы',distribution:'Дистрибуция',smartlinks:'Smart Links',playlists:'Плейлисты',karaoke:'Караоке-студия',profile:'Мой профиль',sonoraid:'SONORA ID',verification:'Верификация',lyrics:'Тексты песен',notifications:'Уведомления',achievements:'Достижения',support:'Поддержка',guide:'Инструкция по пользованию лейблом',rules:'Правила лейбла'};
     return <main className={mobileMenuOpen ? 'sl-studio sl-menu-open' : 'sl-studio'}>
       <button className="sl-mobile-backdrop" aria-label="Закрыть меню" onClick={()=>setMobileMenuOpen(false)}/>
       <aside className="sl-rail sl-control-deck">
@@ -227,7 +230,8 @@ export default function ArtistPortal({ onHome, onAdmin }) {
             {activeTab==='karaoke'&&<ArtistKaraoke user={user} profile={profile}/>}
             {activeTab==='calendar'&&<ArtistCalendar user={user}/>}
             {activeTab==='support'&&<ArtistCommunity user={user} initialSection="support" key="support"/>}
-            {activeTab==='news'&&<ArtistCommunity user={user} initialSection="news" key="news"/>}
+            {activeTab==='guide'&&<ArtistGuide/>}
+            {activeTab==='rules'&&<ArtistRules/>}
           </div>
           <footer className="sl-footer"><span>SONORALAB ARTIST STUDIO</span><span>YOUR SOUND. YOUR STORY. © 2026</span></footer>
         </div>
