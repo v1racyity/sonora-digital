@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
-import { Check, Clock3, X, RefreshCw, Music2, Barcode } from 'lucide-react';
+import { Check, Clock3, X, RefreshCw, Music2, Barcode, Download } from 'lucide-react';
 
 function isValidGTIN(value) {
   const digits = String(value || '').replace(/\s|-/g, '');
@@ -23,6 +23,7 @@ export default function AdminReleases() {
   const [catalogSearch, setCatalogSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [downloading, setDownloading] = useState('');
   const [error, setError] = useState('');
   const load = useCallback(async () => {
     setLoading(true); setError('');
@@ -39,6 +40,31 @@ export default function AdminReleases() {
     setAssets(Object.fromEntries(signed)); setLoading(false);
   }, []);
   useEffect(() => { load(); }, [load]);
+  const downloadTrack = async (row, track, index = 0) => {
+    const path = track?.audio_path || (index === 0 ? row.audio_path : '');
+    if (!path) { setError('У этого трека не найден аудиофайл.'); return; }
+    const filename = (track?.filename || track?.title || (row.track_title + (index ? ' — трек ' + (index + 1) : '')) || 'SONORA-track')
+      .replace(/[\\/:*?"<>|]+/g, '-').trim() + '.wav';
+    const key = row.id + ':' + index;
+    setDownloading(key); setError('');
+    const { data, error: signedError } = await supabase.storage
+      .from('sonora-releases')
+      .createSignedUrl(path, 120, { download: filename });
+    if (signedError || !data?.signedUrl) {
+      setError('Не удалось подготовить скачивание: ' + (signedError?.message || 'файл недоступен'));
+      setDownloading('');
+      return;
+    }
+    const link = document.createElement('a');
+    link.href = data.signedUrl;
+    link.download = filename;
+    link.rel = 'noopener';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setDownloading('');
+  };
+
   const changeStatus = async (row, status) => {
     setBusy(true); setError('');
     const { error: updateError } = await supabase.from('release_submissions').update({ status, admin_comment:comments[row.id]?.trim() || null, updated_at:new Date().toISOString() }).eq('id', row.id);
@@ -109,7 +135,16 @@ export default function AdminReleases() {
             <div><small>ISRC</small><p>{row.isrc || '—'}</p></div><div><small>UPC / GTIN</small><p>{row.upc || 'Ещё не присвоен'}{row.upc_verified ? ' · формат проверен' : ''}</p></div><div><small>ОТПРАВЛЕН</small><p>{new Date(row.created_at).toLocaleString('ru-RU')}</p></div>
             <div className="release-admin-notes"><small>КОММЕНТАРИЙ АРТИСТА</small><p>{row.notes || 'Нет комментария'}</p></div>
           </div>
-          <div className="release-admin-audio">{assets[row.id]?.audio ? <audio controls preload="none" src={assets[row.id].audio}/> : <span>Аудиофайл недоступен</span>}</div>
+          <div className="release-admin-audio">
+            {assets[row.id]?.audio ? <audio controls preload="none" src={assets[row.id].audio}/> : <span>Аудиофайл недоступен</span>}
+            {row.audio_path && <button type="button" className="admin-approve" disabled={downloading === row.id + ':0'} onClick={() => downloadTrack(row, { audio_path: row.audio_path, title: row.track_title }, 0)}><Download size={15}/>{downloading === row.id + ':0' ? 'Готовим файл…' : 'Скачать WAV'}</button>}
+          </div>
+          {Array.isArray(row.tracklist) && row.tracklist.length > 1 && <div className="release-admin-track-downloads">
+            <small>СКАЧАТЬ ТРЕКИ РЕЛИЗА</small>
+            {row.tracklist.map((track, index) => <button type="button" key={track.audio_path || index} className="admin-review" disabled={!track.audio_path || downloading === row.id + ':' + (index + 1)} onClick={() => downloadTrack(row, track, index + 1)}>
+              <Download size={14}/>{track.title || 'Трек ' + (index + 1)}{downloading === row.id + ':' + (index + 1) ? ' · готовим…' : ''}
+            </button>)}
+          </div>}
           <label className="release-admin-comment">ДАТА ВЫХОДА / ПРЕДСТОЯЩИЙ РЕЛИЗ<input type="date" value={releaseDates[row.id] ?? row.release_date ?? ''} onChange={e => setReleaseDates(old => ({...old, [row.id]:e.target.value}))}/></label>
           <button className="admin-approve" disabled={busy} onClick={() => saveReleaseDate(row)}>Сохранить дату релиза</button>
           <label className="release-admin-comment">UPC / GTIN ПОСЛЕ ВЫХОДА РЕЛИЗА<input className="release-upc-input" inputMode="numeric" value={upcs[row.id] ?? row.upc ?? ''} onChange={e => setUpcs(old => ({...old, [row.id]:e.target.value}))} placeholder="12, 13 или 14 цифр"/><span>Проверяется длина и контрольная цифра. Это не проверка в базе GS1.</span></label>
