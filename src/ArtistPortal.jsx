@@ -239,21 +239,27 @@ export default function ArtistPortal({ onHome, onAdmin }) {
     </main>;
   }
 
-  return <main className="inner-page login-page">
-    <div className="login-card">
-      <div className="login-symbol"><AudioLines size={28}/></div>
-      <div className="eyebrow"><span className="eyebrow-line"/> SonoraLab / ARTIST PORTAL</div>
-      <h1>С ВОЗВРАЩЕНИЕМ.</h1>
-      <p>Войди в кабинет с email из одобренной заявки и паролем, который выдал администратор SonoraLab.</p>
-      <form onSubmit={submit}>
-        <label>Email<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="artist@email.com"/></label>
-        <label>Пароль<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Твой пароль" autoComplete="current-password"/></label>
-        <button className="button button-dark submit-button" disabled={loading}>{loading ? 'Входим...' : 'Войти в кабинет'} <ArrowUpRight size={17}/></button>
+  return <main className="inner-page login-page sonora-auth-page">
+    <section className="sonora-auth-card">
+      <div className="sonora-auth-brand">
+        <span className="sonora-auth-mark"><AudioLines size={27}/></span>
+        <span>SONORA<span>LAB</span></span>
+      </div>
+      <div className="sonora-auth-eyebrow"><i/> ARTIST PORTAL <b>·</b> YOUR MUSIC SPACE</div>
+      <h1>ТВОЙ ЗВУК.<br/><em>ТВОЁ ПРОСТРАНСТВО.</em></h1>
+      <p className="sonora-auth-description">Войди в личный кабинет SonoraLab, чтобы управлять релизами и быть на связи с командой.</p>
+      <form className="sonora-auth-form" onSubmit={submit}>
+        <label><span>EMAIL / ЛОГИН</span><input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="artist@email.com" autoComplete="username"/></label>
+        <label><span>ПАРОЛЬ</span><input type="password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Твой пароль" autoComplete="current-password"/></label>
+        <button className="sonora-auth-submit" disabled={loading}>{loading ? 'Входим…' : 'Войти в кабинет'} <ArrowUpRight size={18}/></button>
       </form>
       {message && <p className="artist-success">{message}</p>}
       {error && <p className="admin-error" role="alert">{error}</p>}
-      <button className="back-link" onClick={onAdmin}><ArrowLeft size={15}/> Вход администратора</button>
-      <button className="back-link" onClick={onHome}><ArrowLeft size={15}/> Вернуться на сайт</button>
-    </div>
+      <div className="sonora-auth-divider"><span>ЕЩЁ НЕ С НАМИ?</span></div>
+      <button className="sonora-auth-apply" onClick={()=>{window.location.href='?page=apply';}}>Подать заявку на вступление в лейбл <ArrowUpRight size={17}/></button>
+      <a className="sonora-auth-check" href="mailto:labsonoradigital@gmail.com?subject=Проверка%20статуса%20заявки"><MessageCircle size={18}/> Проверить заявку</a>
+      <div className="sonora-auth-bottom"><button onClick={onAdmin}>Вход администратора</button><button onClick={onHome}>На главную</button></div>
+      <span className="sonora-auth-foot">SONORALAB — INDEPENDENT MUSIC ECOSYSTEM</span>
+    </section>
   </main>;
 }
