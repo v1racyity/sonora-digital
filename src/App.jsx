@@ -74,7 +74,7 @@ function App() {
 
   if (smartSlug) return <PublicSmartLink slug={smartSlug}/>;
 
-  return <div className="app-shell">
+  return <div className={page === "login" ? "app-shell auth-shell" : "app-shell"}>
     {showIntro && page === 'home' && <div className="sonora-intro" role="status" aria-label="SonoraLab">
       <div className="sonora-intro-lockup">
         <span className="sonora-intro-mark"><AudioLines size={34} strokeWidth={1.8}/></span>
