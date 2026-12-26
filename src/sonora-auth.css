@@ -1,0 +1,29 @@
+.auth-shell>.announcement,.auth-shell>.header,.auth-shell>.footer{display:none!important}
+.auth-shell{min-height:100dvh;background:#08090d!important}
+.sonora-auth-page{min-height:100dvh!important;width:100%!important;max-width:none!important;margin:0!important;padding:clamp(28px,7vh,76px) 20px!important;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 5%,rgba(104,126,255,.16),transparent 42%),#08090d!important;color:#f7f8ff!important}
+.sonora-auth-card{width:min(100%,560px);padding:clamp(25px,5vw,48px);border:1px solid rgba(255,255,255,.09);border-radius:30px;background:linear-gradient(150deg,rgba(26,28,37,.92),rgba(12,13,18,.97));box-shadow:0 30px 90px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.06);color:#f7f8ff}
+.sonora-auth-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:28px;font-size:clamp(27px,6vw,36px);font-weight:850;letter-spacing:-1.7px}
+.sonora-auth-brand>span:last-child>span{color:#8198ff}
+.sonora-auth-mark{width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(143,163,255,.35);border-radius:16px;background:linear-gradient(145deg,rgba(104,133,255,.25),rgba(255,255,255,.045));color:#aabaff;box-shadow:0 0 28px rgba(82,111,255,.15)}
+.sonora-auth-eyebrow{display:flex;justify-content:center;align-items:center;gap:9px;margin:0 0 14px;color:#9298aa;font-size:9px;font-weight:850;letter-spacing:.17em}
+.sonora-auth-eyebrow i{width:7px;height:7px;border-radius:50%;background:#7892ff;box-shadow:0 0 12px #7892ff}
+.sonora-auth-card h1{text-align:center;margin:0;color:#fff;font-size:clamp(27px,5.5vw,39px);line-height:1.08;letter-spacing:-.045em;font-weight:850}
+.sonora-auth-card h1 em{font-style:normal;color:#91a5ff}
+.sonora-auth-description{max-width:410px;margin:16px auto 27px;text-align:center;color:#a6aaba;font-size:14px;line-height:1.65}
+.sonora-auth-form{display:grid;gap:14px}
+.sonora-auth-form label{display:grid;gap:8px;color:#aeb4c5;font-size:10px;font-weight:800;letter-spacing:.12em}
+.sonora-auth-form input{width:100%;min-height:59px;padding:0 18px;border:1px solid rgba(255,255,255,.12);border-radius:17px;background:rgba(255,255,255,.055);color:#fff;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s}
+.sonora-auth-form input:focus{border-color:rgba(116,145,255,.75);box-shadow:0 0 0 4px rgba(100,127,255,.12)}
+.sonora-auth-form input::placeholder{color:#73798a}
+.sonora-auth-submit{min-height:62px;margin-top:8px;padding:0 22px;display:flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:999px;background:linear-gradient(110deg,#496df0,#6687ff);box-shadow:0 13px 32px rgba(66,99,235,.22),inset 0 1px rgba(255,255,255,.28);color:white;font-size:17px;font-weight:800;cursor:pointer}
+.sonora-auth-submit:disabled{opacity:.65;cursor:wait}
+.sonora-auth-divider{display:flex;align-items:center;gap:13px;margin:25px 0 15px;color:#777f92;font-size:9px;font-weight:850;letter-spacing:.16em}
+.sonora-auth-divider:before,.sonora-auth-divider:after{content:"";height:1px;flex:1;background:rgba(255,255,255,.1)}
+.sonora-auth-apply,.sonora-auth-check{width:100%;min-height:58px;padding:13px 17px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid rgba(255,255,255,.13);border-radius:17px;background:rgba(255,255,255,.045);color:#f4f5fb!important;text-align:center;text-decoration:none;font-size:14px;font-weight:750;cursor:pointer}
+.sonora-auth-apply{background:rgba(100,125,255,.09);border-color:rgba(111,139,255,.36);color:#cbd5ff!important}
+.sonora-auth-check{margin-top:11px;color:#dce2f4!important}
+.sonora-auth-bottom{display:flex;justify-content:center;gap:22px;margin-top:22px}
+.sonora-auth-bottom button{padding:5px;border:0;background:none;color:#858da1;font-size:12px;cursor:pointer}
+.sonora-auth-foot{display:block;margin-top:28px;text-align:center;color:#606779;font-size:8px;font-weight:800;letter-spacing:.15em}
+.sonora-auth-card .artist-success,.sonora-auth-card .admin-error{margin:14px 0 0}
+@media(max-width:520px){.sonora-auth-page{padding:20px 15px!important}.sonora-auth-card{padding:26px 20px;border-radius:25px}.sonora-auth-brand{margin-bottom:24px}.sonora-auth-form input{min-height:58px}.sonora-auth-submit{min-height:60px}.sonora-auth-apply,.sonora-auth-check{font-size:13px}}
