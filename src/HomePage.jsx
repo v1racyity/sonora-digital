@@ -1,58 +1,28 @@
-import { ArrowDownRight, ArrowRight, ArrowUpRight, AudioLines, Globe2, Layers3, Music2, Radio, Sparkles, Users } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, AudioLines, Globe2, Music2, Radio, Sparkles, ShieldCheck, Wallet, Megaphone, ChartNoAxesCombined, Headphones } from 'lucide-react';
 
 export default function HomePage({ go }) {
   const jump = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-  return <main className="sl-home">
-    <section className="sl-hero">
-      <div className="sl-hero-grid">
-        <div className="sl-hero-copy">
-          <div className="sl-kicker"><span/> INDEPENDENT MUSIC COMPANY <b>·</b> EST. 2026</div>
-          <h1>МУЗЫКА<br/>БЕЗ <i>РАМОК.</i></h1>
-          <p>SonoraLab — пространство для артистов с собственным звучанием. От первой идеи до релиза, который услышит мир.</p>
-          <div className="sl-hero-actions"><button onClick={() => go('apply')}>Стать артистом <ArrowUpRight size={18}/></button><button className="sl-quiet-button" onClick={() => jump('sl-about')}>Исследовать SonoraLab <ArrowDownRight size={17}/></button></div>
-          <div className="sl-hero-foot"><span>NEW SOUND. NEW PERSPECTIVE.</span><span>SCROLL TO EXPLORE ↓</span></div>
-        </div>
-        <div className="sl-hero-visual" aria-label="Абстрактная композиция SonoraLab">
-          <div className="sl-visual-orbit sl-orbit-a"/><div className="sl-visual-orbit sl-orbit-b"/>
-          <div className="sl-visual-core"><AudioLines size={56}/><span>SONORA<br/><b>LAB</b></span></div>
-          <div className="sl-visual-tag sl-tag-top">S / LAB <span>001</span></div><div className="sl-visual-tag sl-tag-bottom">SOUND IS<br/>A LANGUAGE.</div>
-          <div className="sl-visual-side">INDEPENDENT BY NATURE · 2026</div>
-        </div>
-      </div>
-      <div className="sl-hero-strip"><span>ARTIST DEVELOPMENT</span><i>✳</i><span>DIGITAL DISTRIBUTION</span><i>✳</i><span>CREATIVE COMMUNITY</span><i>✳</i><span>ARTIST DEVELOPMENT</span></div>
-    </section>
-
-    <section className="sl-intro" id="sl-about">
-      <div className="sl-section-label">01 / WHO WE ARE <span>SONORALAB — 2026</span></div>
-      <div className="sl-intro-layout"><h2>НЕ ПРОСТО<br/><em>ЛЕЙБЛ.</em></h2><div><p className="sl-intro-lead">Мы создаём среду, в которой артист может оставаться собой и двигаться дальше.</p><p className="sl-muted">Нам важны индивидуальность, честное творчество и долгосрочное развитие. Мы соединяем музыку, людей и цифровые инструменты в одной экосистеме.</p><button className="sl-inline-link" onClick={() => go('apply')}>Познакомиться с нами <ArrowUpRight size={17}/></button></div></div>
-      <div className="sl-values"><article><span>01</span><Music2/><h3>СВОЙ ГОЛОС</h3><p>Поддерживаем артистов и их уникальное звучание.</p></article><article><span>02</span><Globe2/><h3>ШИРЕ ГРАНИЦ</h3><p>Помогаем музыке находить слушателей на площадках.</p></article><article><span>03</span><Users/><h3>ОДНА КОМАНДА</h3><p>Строим отношения, в которых можно расти вместе.</p></article></div>
-    </section>
-
-    <section className="sl-platform">
-      <div className="sl-section-label">02 / ARTIST PLATFORM <span>TOOLS FOR YOUR NEXT STEP</span></div>
-      <div className="sl-platform-head"><h2>ТВОЯ МУЗЫКА.<br/><em>ТВОИ ИНСТРУМЕНТЫ.</em></h2><p>Всё важное для работы с лейблом — в одном личном пространстве.</p></div>
-      <div className="sl-tool-grid">
-        <article className="sl-tool sl-tool-main"><div className="sl-tool-top"><span>01 / PERSONAL SPACE</span><Layers3/></div><div className="sl-tool-symbol"><AudioLines size={48}/></div><h3>ЛИЧНЫЙ КАБИНЕТ</h3><p>Управляй своим профилем, следи за релизами и оставайся на связи с командой SonoraLab.</p><button onClick={() => go('login')}>Перейти в кабинет <ArrowUpRight size={16}/></button></article>
-        <article className="sl-tool"><div className="sl-tool-top"><span>02 / RELEASES</span><Radio/></div><div className="sl-tool-number">01—∞</div><h3>ТВОИ РЕЛИЗЫ</h3><p>Подача синглов, EP и альбомов, статусы модерации и предстоящие выходы.</p></article>
-        <article className="sl-tool"><div className="sl-tool-top"><span>03 / SMART LINKS</span><Sparkles/></div><div className="sl-tool-number">ONE LINK.</div><h3>СМАРТ-СCЫЛКИ</h3><p>Объединяй музыкальные площадки на одной странице и делись релизом.</p></article>
-      </div>
-    </section>
-
-    <section className="sl-partners">
-      <div className="sl-section-label">03 / OUR NETWORK <span>PARTNERS & REPRESENTATIVES</span></div>
-      <div className="sl-partners-head"><h2>СВЯЗИ,<br/><em>КОТОРЫЕ ДВИГАЮТ.</em></h2><div><p>SonoraLab развивает сотрудничество с музыкальными сервисами и платформами, чтобы открывать артистам новые возможности.</p><button className="sl-inline-link" onClick={() => go('partners')}>Все партнёры <ArrowUpRight size={17}/></button></div></div>
-      <div className="sl-partner-row"><div className="sl-partner-name">FreshTunes</div><div className="sl-partner-type">DIGITAL DISTRIBUTION</div><a href="https://freshtunes.com/" target="_blank" rel="noreferrer">Сайт <ArrowUpRight size={16}/></a></div>
-      <div className="sl-partner-row"><div className="sl-partner-name sl-reboot">РЕБУТ</div><div className="sl-partner-type">DIGITAL DISTRIBUTION</div><a href="https://rebootdistribution.ru/" target="_blank" rel="noreferrer">Сайт <ArrowUpRight size={16}/></a></div>
-      <div className="sl-partner-row"><div className="sl-partner-name sl-aether">AetherLab</div><div className="sl-partner-type">PLATFORM PARTNER</div><button onClick={() => go('partners')}>Подробнее <ArrowUpRight size={16}/></button></div>
-    </section>
-
-    <section className="sl-news">
-      <div className="sl-section-label">04 / WHAT'S HAPPENING <span>SONORALAB JOURNAL</span></div>
-      <div className="sl-news-layout"><div><div className="sl-news-date">23.12.2026 <span>· PLATFORM UPDATE</span></div><h2>НОВАЯ<br/><em>ГЛАВА SONORALAB.</em></h2></div><div className="sl-news-card"><span className="sl-news-pill">В РАЗРАБОТКЕ</span><h3>Большое обновление платформы</h3><p>Мы готовим новый визуальный стиль, полностью обновлённые кабинеты, улучшенную систему релизов и новые инструменты для артистов.</p><button onClick={() => jump('sl-roadmap')}>Что готовим <ArrowUpRight size={16}/></button></div></div>
-    </section>
-
-    <section className="sl-roadmap" id="sl-roadmap"><div className="sl-section-label">05 / NEXT CHAPTER <span>THE FUTURE IS IN MOTION</span></div><h2>ДАЛЬШЕ —<br/><em>БОЛЬШЕ.</em></h2><div className="sl-roadmap-grid"><article><span>01 / PLATFORM</span><h3>НОВЫЙ ИНТЕРФЕЙС</h3><p>Переосмысление главной страницы и кабинетов SonoraLab.</p><b>В РАБОТЕ</b></article><article><span>02 / TECHNOLOGY</span><h3>SONORA AI</h3><p>Собственный AI-проект и развитие цифровой экосистемы.</p><b>В РАЗРАБОТКЕ</b></article><article><span>03 / COMMUNITY</span><h3>НОВЫЕ ВОЗМОЖНОСТИ</h3><p>Больше инструментов, коммуникации и поддержки артистов.</p><b>В ПЛАНАХ</b></article></div></section>
-
-    <section className="sl-cta"><div className="sl-cta-mark"><AudioLines size={34}/></div><div><span>YOUR NEXT CHAPTER STARTS HERE</span><h2>ТВОЙ ЗВУК<br/>ЗАСЛУЖИВАЕТ <em>БОЛЬШЕГО.</em></h2><p>Расскажи нам о своём проекте. Давай создавать следующую историю вместе.</p></div><button onClick={() => go('apply')}>Подать заявку <ArrowRight size={18}/></button></section>
+  const services = [
+    { title: 'Цифровая дистрибуция музыки', short: 'Подготовка и доставка релизов на цифровые музыкальные площадки.', body: 'SonoraLab помогает артистам пройти путь от подготовки релиза до его цифрового размещения. Мы уделяем внимание корректности метаданных, качеству аудио, оформлению обложки и требованиям площадок. Доступность площадок и сроки публикации зависят от выбранной схемы доставки и правил конкретного сервиса.', points: ['Синглы, EP и альбомы', 'Проверка аудио, обложек и метаданных', 'Сопровождение релиза на этапах подготовки и доставки'] },
+    { title: 'Роялти и статистика', short: 'Работа с отчётами, данными о прослушиваниях и доходами от музыки.', body: 'Мы стремимся сделать финансовую информацию понятной артисту. В кабинете можно следить за доступными данными о релизах и получать информацию, которую предоставляет дистрибуционная инфраструктура. Периоды обновления и состав отчётов могут различаться.', points: ['Отслеживание релизов и их статусов', 'Информация о статистике и отчётности', 'Поддержка по вопросам начислений'] },
+    { title: 'Продвижение и маркетинговая поддержка', short: 'Инструменты и рекомендации, которые помогают представить релиз аудитории.', body: 'Помогаем артистам подготовить релиз к запуску и рассказать о нём слушателям. Возможности редакционного продвижения, плейлистинга и рекламных кампаний зависят от площадок, бюджета и отдельных договорённостей — мы не обещаем гарантированные размещения или количество прослушиваний.', points: ['Подготовка промоматериалов', 'Смарт-ссылки для релизов', 'Информационная поддержка и анонсы'] },
+    { title: 'Личный кабинет артиста', short: 'Единое пространство для релизов, профиля и общения с командой SonoraLab.', body: 'Личный кабинет объединяет основные процессы взаимодействия с лейблом. Артист может управлять информацией о себе, отправлять релизы на рассмотрение, смотреть изменения статусов и пользоваться доступными инструментами платформы.', points: ['Подача синглов, EP и альбомов', 'Статусы модерации и уведомления', 'Дискография, смарт-ссылки и инструменты артиста'] },
+    { title: 'Поддержка и сопровождение', short: 'Помощь с вопросами по релизам, кабинету и работе платформы.', body: 'Если возник вопрос по оформлению релиза, статусу заявки или возможностям кабинета, артист может обратиться к команде через доступные каналы поддержки. Мы стараемся разбирать обращения последовательно и по существу.' , points: ['Помощь с подготовкой релиза', 'Разбор замечаний модерации', 'Ответы по работе кабинета'] }
+  ];
+  const faqs = [
+    ['С чего начинается работа с SonoraLab?', 'Сначала ознакомься с информацией о лейбле и отправь заявку артиста. После рассмотрения команда сообщит о дальнейшем порядке действий. Отправка заявки сама по себе не означает автоматическое принятие.'],
+    ['Какие релизы можно отправить?', 'В кабинете предусмотрена подача синглов, EP и альбомов. Для каждого релиза нужно подготовить аудиофайлы, обложку и корректные метаданные согласно требованиям платформы.'],
+    ['Сколько занимает модерация?', 'Время рассмотрения зависит от полноты материалов и текущей нагрузки. Если потребуется исправить данные или заменить файл, команда сообщит об этом через доступные каналы связи.'],
+    ['На каких площадках появится моя музыка?', 'Список площадок зависит от используемого дистрибуционного маршрута и условий доставки. Доступность конкретного сервиса и территории подтверждается для каждого релиза отдельно.'],
+    ['Гарантирует ли SonoraLab попадание в редакционные плейлисты?', 'Нет. Решения о редакционных плейлистах и рекомендациях принимают сами платформы. Мы можем помогать с подготовкой релиза и доступными промоматериалами, но не гарантируем размещение.']
+  ];
+  return <main className="sl-home sl-reference-home">
+    <section className="sl-reference-hero"><div className="sl-ref-kicker">SONORALAB <span/> DIGITAL MUSIC DISTRIBUTION</div><h1>ТВОЯ МУЗЫКА.<br/><em>ТВОЙ ПУТЬ.</em></h1><p>Цифровая дистрибуция и инструменты для независимых артистов. От подготовки релиза до его выхода на музыкальные площадки.</p><div className="sl-ref-actions"><button onClick={() => go('apply')}>Стать артистом <ArrowUpRight size={17}/></button><button className="sl-ref-secondary" onClick={() => jump('sl-services')}>Наши услуги <ArrowRight size={16}/></button></div><div className="sl-ref-meta"><span>INDEPENDENT MUSIC · 2026</span><span>SCROLL TO EXPLORE ↓</span></div></section>
+    <section className="sl-ref-section" id="sl-services"><div className="sl-ref-label">01 / WHAT WE DO <span>SONORALAB SERVICES</span></div><h2>Наши услуги</h2><p className="sl-ref-lead">Основные направления работы SonoraLab — в одном месте. Нажми на карточку, чтобы узнать подробнее.</p><div className="sl-ref-accordion">{services.map((item,i)=><details className="sl-ref-card" key={item.title}><summary><div><h3>{item.title}</h3><p>{item.short}</p></div><span className="sl-ref-plus"/></summary><div className="sl-ref-card-body"><p>{item.body}</p><ul>{item.points.map(point=><li key={point}>{point}</li>)}</ul></div></details>)}</div></section>
+    <section className="sl-ref-trust"><div className="sl-ref-section sl-ref-trust-inner"><div className="sl-ref-label">02 / OUR APPROACH <span>BUILT AROUND ARTISTS</span></div><h2>Нам важно<br/><em>доверие.</em></h2><p className="sl-ref-lead">Мы строим работу вокруг прозрачных процессов, уважения к авторским правам и понятной коммуникации.</p><div className="sl-ref-trust-grid"><article><ShieldCheck/><h3>Внимание к деталям</h3><p>Проверяем материалы и помогаем подготовить релиз к отправке.</p></article><article><Globe2/><h3>Цифровая экосистема</h3><p>Развиваем инструменты для управления релизами и музыкальным профилем.</p></article><article><Headphones/><h3>Связь с командой</h3><p>Поддержка по вопросам релизов и работы с платформой.</p></article></div></div></section>
+    <section className="sl-ref-section"><div className="sl-ref-label">03 / ARTIST PLATFORM <span>TOOLS FOR YOUR MUSIC</span></div><h2>Больше, чем дистрибуция</h2><p className="sl-ref-lead">Личный кабинет объединяет инструменты, которые помогают артисту работать над своим музыкальным проектом.</p><div className="sl-ref-feature-grid"><article><Radio/><span>01 / RELEASES</span><h3>Релизы</h3><p>Подача синглов, EP и альбомов, статусы и история выпусков.</p></article><article><Sparkles/><span>02 / SMART LINKS</span><h3>Смарт-ссылки</h3><p>Одна страница со ссылками на музыкальные сервисы.</p></article><article><ChartNoAxesCombined/><span>03 / ARTIST TOOLS</span><h3>Инструменты артиста</h3><p>Статистика, дискография, уведомления и дополнительные возможности.</p></article><article><Wallet/><span>04 / ROYALTIES</span><h3>Отчётность</h3><p>Доступная информация о показателях и финансовых отчётах.</p></article></div><button className="sl-ref-textlink" onClick={()=>go('login')}>Открыть кабинет артиста <ArrowUpRight size={17}/></button></section>
+    <section className="sl-ref-partners"><div className="sl-ref-section"><div className="sl-ref-label">04 / NETWORK <span>PARTNERS & SERVICES</span></div><h2>Музыка объединяет</h2><p className="sl-ref-lead">SonoraLab развивает профессиональные связи и изучает возможности сотрудничества с участниками музыкальной индустрии.</p><div className="sl-ref-partner-row"><span>FreshTunes</span><small>DIGITAL DISTRIBUTION</small><a href="https://freshtunes.com/" target="_blank" rel="noreferrer">Сайт <ArrowUpRight size={15}/></a></div><div className="sl-ref-partner-row"><span>РЕБУТ</span><small>DIGITAL DISTRIBUTION</small><a href="https://rebootdistribution.ru/" target="_blank" rel="noreferrer">Сайт <ArrowUpRight size={15}/></a></div><button className="sl-ref-textlink" onClick={()=>go('partners')}>О партнёрской сети <ArrowUpRight size={17}/></button></div></section>
+    <section className="sl-ref-section" id="sl-faq"><div className="sl-ref-label">05 / FAQ <span>GOOD TO KNOW</span></div><h2>Остались вопросы?</h2><p className="sl-ref-lead">Ответы на основные вопросы о работе с SonoraLab и цифровой дистрибуции.</p><div className="sl-ref-accordion sl-ref-faq">{faqs.map(([q,a])=><details className="sl-ref-card" key={q}><summary><div><h3>{q}</h3></div><span className="sl-ref-plus"/></summary><div className="sl-ref-card-body"><p>{a}</p></div></details>)}</div></section>
+    <section className="sl-ref-cta"><div><span>YOUR MUSIC. YOUR NEXT CHAPTER.</span><h2>Готов начать?</h2><p>Расскажи о своём проекте — отправь заявку в SonoraLab.</p></div><button onClick={()=>go('apply')}>Подать заявку <ArrowRight size={17}/></button></section>
   </main>;
 }
