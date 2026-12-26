@@ -25,6 +25,7 @@ import './sonora-violet-identity.css';
 import './sonora-control-deck.css';
 import './sonora-violet-surfaces.css';
 import './sonora-liquid-glass.css';
+import './sonora-auth.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
