@@ -70,14 +70,28 @@ export default function AdminReleases() {
     setDownloading(key); setError('');
     let audioContext;
     try {
-      const { data, error: signedError } = await supabase.storage.from('sonora-releases').createSignedUrl(path, 300);
-      if (signedError || !data?.signedUrl) throw new Error(signedError?.message || 'файл недоступен');
-      const response = await fetch(data.signedUrl);
-      if (!response.ok) throw new Error('Не удалось загрузить исходное аудио (' + response.status + ')');
+      // Download through the Supabase SDK instead of fetching a signed URL.
+      // This avoids browser/CORS failures that can surface as the vague "Load failed".
+      const { data: sourceBlob, error: downloadError } = await supabase.storage.from('sonora-releases').download(path);
+      if (downloadError || !sourceBlob) throw new Error(downloadError?.message || 'Supabase не вернул аудиофайл.');
+      if (!sourceBlob.size) throw new Error('Исходный аудиофайл пустой.');
+      const sourceBytes = await sourceBlob.arrayBuffer();
+      if (sourceBytes.byteLength < 16) throw new Error('Файл слишком маленький или повреждён.');
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextClass) throw new Error('Браузер не поддерживает обработку аудио.');
       audioContext = new AudioContextClass();
-      const decoded = await audioContext.decodeAudioData(await response.arrayBuffer());
+      if (audioContext.state === 'suspended') await audioContext.resume();
+      let decoded;
+      try {
+        decoded = await audioContext.decodeAudioData(sourceBytes.slice(0));
+      } catch (decodeError) {
+        const ext = String(path).split('.').pop()?.toLowerCase();
+        const formatHint = ext === 'flac'
+          ? ' Этот браузер может не поддерживать FLAC — загрузите исходник в WAV, MP3 или M4A.'
+          : ' Проверьте, что исходник не повреждён и закодирован в поддерживаемом браузером формате.';
+        throw new Error('Браузер не смог декодировать исходное аудио.' + formatHint + ' Детали: ' + (decodeError?.message || 'ошибка декодирования'));
+      }
+      if (!decoded || !decoded.length || !Number.isFinite(decoded.duration)) throw new Error('Аудиофайл не содержит корректной звуковой дорожки.');
       const targetRate = 44100, frameCount = Math.ceil(decoded.duration * targetRate);
       const OfflineContextClass = window.OfflineAudioContext || window.webkitOfflineAudioContext;
       if (!OfflineContextClass) throw new Error('Браузер не поддерживает конвертацию WAV.');
