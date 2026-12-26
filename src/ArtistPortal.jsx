@@ -256,7 +256,7 @@ export default function ArtistPortal({ onHome, onAdmin }) {
       {message && <p className="artist-success">{message}</p>}
       {error && <p className="admin-error" role="alert">{error}</p>}
       <div className="sonora-auth-divider"><span>ЕЩЁ НЕ С НАМИ?</span></div>
-      <button className="sonora-auth-apply" onClick={()=>{window.location.href='?page=apply';}}>Подать заявку на вступление в лейбл <ArrowUpRight size={17}/></button>
+      <button className="sonora-auth-apply" onClick={()=>{window.location.href='?page=apply';}}>Стать артистом SonoraLab <ArrowUpRight size={17}/></button>
       <a className="sonora-auth-check" href="mailto:labsonoradigital@gmail.com?subject=Проверка%20статуса%20заявки"><MessageCircle size={18}/> Проверить заявку</a>
       <div className="sonora-auth-bottom"><button onClick={onAdmin}>Вход администратора</button><button onClick={onHome}>На главную</button></div>
       <span className="sonora-auth-foot">SONORALAB — INDEPENDENT MUSIC ECOSYSTEM</span>
