@@ -45,6 +45,7 @@ export default function AdminReleases() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [downloading, setDownloading] = useState('');
+  const [preparedWav, setPreparedWav] = useState(null);
   const [error, setError] = useState('');
   const load = useCallback(async () => {
     setLoading(true); setError('');
@@ -61,13 +62,17 @@ export default function AdminReleases() {
     setAssets(Object.fromEntries(signed)); setLoading(false);
   }, []);
   useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    if (!preparedWav?.url) return;
+    return () => URL.revokeObjectURL(preparedWav.url);
+  }, [preparedWav]);
   const downloadTrack = async (row, track, index = 0) => {
     const path = track?.audio_path || (index === 0 ? row.audio_path : '');
     if (!path) { setError('У этого трека не найден аудиофайл.'); return; }
     const baseName = (track?.filename || track?.title || (row.track_title + (index ? ' — трек ' + (index + 1) : '')) || 'SONORA-track')
       .replace(/\\.[^.]+$/, '').replace(/[\\\\/:*?"<>|]+/g, '-').trim() || 'SONORA-track';
     const key = row.id + ':' + index;
-    setDownloading(key); setError('');
+    setDownloading(key); setError(''); setPreparedWav(null);
     let audioContext;
     try {
       // Download through the Supabase SDK instead of fetching a signed URL.
@@ -99,11 +104,11 @@ export default function AdminReleases() {
       const source = offline.createBufferSource();
       source.buffer = decoded; source.connect(offline.destination); source.start(0);
       const rendered = await offline.startRendering();
-      const blobUrl = URL.createObjectURL(new Blob([encodePcmWav(rendered)], { type: 'audio/wav' }));
-      const link = document.createElement('a');
-      link.href = blobUrl; link.download = baseName + '.wav'; link.rel = 'noopener';
-      document.body.appendChild(link); link.click(); link.remove();
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 30000);
+      const wavBlob = new Blob([encodePcmWav(rendered)], { type: 'audio/wav' });
+      const blobUrl = URL.createObjectURL(wavBlob);
+      // iOS Safari may block a synthetic download after asynchronous audio rendering.
+      // Keep the Blob URL alive and expose a real user-tapped download link instead.
+      setPreparedWav({ url: blobUrl, filename: baseName + '.wav', size: wavBlob.size });
     } catch (conversionError) {
       setError('Не удалось преобразовать аудио в WAV PCM 16-bit / 44,1 kHz: ' + (conversionError?.message || 'неизвестная ошибка'));
     } finally {
@@ -184,7 +189,8 @@ export default function AdminReleases() {
           </div>
           <div className="release-admin-audio">
             {assets[row.id]?.audio ? <audio controls preload="none" src={assets[row.id].audio}/> : <span>Аудиофайл недоступен</span>}
-            {row.audio_path && <button type="button" className="admin-approve" disabled={downloading === row.id + ':0'} onClick={() => downloadTrack(row, { audio_path: row.audio_path, title: row.track_title }, 0)}><Download size={15}/>{downloading === row.id + ':0' ? 'Готовим файл…' : 'Скачать WAV PCM'}</button>}
+            {row.audio_path && <button type="button" className="admin-approve" disabled={downloading === row.id + ':0'} onClick={() => downloadTrack(row, { audio_path: row.audio_path, title: row.track_title }, 0)}><Download size={15}/>{downloading === row.id + ':0' ? 'Готовим файл…' : 'Подготовить WAV PCM'}</button>}
+            {preparedWav && <div className="release-wav-ready" role="status"><span>WAV готов · {(preparedWav.size / 1048576).toFixed(1)} МБ</span><a className="admin-approve" href={preparedWav.url} download={preparedWav.filename} style={{display:'inline-flex',alignItems:'center',gap:8,textDecoration:'none'}}><Download size={15}/> Скачать готовый WAV</a></div>}
           </div>
           {Array.isArray(row.tracklist) && row.tracklist.length > 1 && <div className="release-admin-track-downloads">
             <small>СКАЧАТЬ ТРЕКИ В WAV PCM</small>
