@@ -123,7 +123,7 @@ export default function ArtistReleases({ user, profile }) {
     if(form.release_type!=='single'&&tracks.length<2){setError('Для EP и альбома добавь минимум два трека.');return;}
     if(cover.size>10*1024*1024){setError('Обложка не должна превышать 10 МБ.');return;}
     if(!await validateCoverDimensions(cover)){setError('Обложка должна быть строго 3000 × 3000 пикселей.');return;}
-    for(const track of tracks){if(!/\.wav$/i.test(track.file?.name||'')||track.file.size>50*1024*1024){setError('Каждый аудиофайл должен быть WAV и не превышать 50 МБ.');return;}if(!track.title.trim()||!track.artist.trim()){setError('Укажи название трека и исполнителя для каждой дорожки.');return;if(!track.lyrics?.trim()){setError('Укажите текст');return;}}
+    for(const track of tracks){if(!/\.wav$/i.test(track.file?.name||'')||track.file.size>50*1024*1024){setError('Каждый аудиофайл должен быть WAV и не превышать 50 МБ.');return;}if(!track.title.trim()||!track.artist.trim()){setError('Укажи название трека и исполнителя для каждой дорожки.');return;}if(!track.lyrics?.trim()){setError('Укажите текст');return;}}
     if(!form.track_title.trim()||!form.genre.trim()||!form.release_date||!form.release_year){setError('Заполни название релиза, жанр, год и дату релиза.');return;}
     setSending(true);const uploaded=[];
     try{
