@@ -123,7 +123,7 @@ export default function ArtistReleases({ user, profile }) {
     if(form.release_type!=='single'&&tracks.length<2){setError('Для EP и альбома добавь минимум два трека.');return;}
     if(cover.size>10*1024*1024){setError('Обложка не должна превышать 10 МБ.');return;}
     if(!await validateCoverDimensions(cover)){setError('Обложка должна быть строго 3000 × 3000 пикселей.');return;}
-    for(const track of tracks){if(!/\.wav$/i.test(track.file?.name||'')||track.file.size>50*1024*1024){setError('Каждый аудиофайл должен быть WAV и не превышать 50 МБ.');return;}if(!track.title.trim()||!track.artist.trim()){setError('Укажи название трека и исполнителя для каждой дорожки.');return;}}
+    for(const track of tracks){if(!/\.wav$/i.test(track.file?.name||'')||track.file.size>50*1024*1024){setError('Каждый аудиофайл должен быть WAV и не превышать 50 МБ.');return;}if(!track.title.trim()||!track.artist.trim()){setError('Укажи название трека и исполнителя для каждой дорожки.');return;if(!track.lyrics?.trim()){setError('Укажите текст');return;}}
     if(!form.track_title.trim()||!form.genre.trim()||!form.release_date||!form.release_year){setError('Заполни название релиза, жанр, год и дату релиза.');return;}
     setSending(true);const uploaded=[];
     try{
@@ -192,7 +192,7 @@ export default function ArtistReleases({ user, profile }) {
             <label>ISRC<input value={track.isrc} onChange={e=>updateTrack(track.id,'isrc',e.target.value)} placeholder="Если уже присвоен"/></label>
             <label>Начало превью (сек.)<input type="number" min="0" value={track.preview_start} onChange={e=>updateTrack(track.id,'preview_start',e.target.value)}/></label>
           </div>
-          <label className="release-notes-label">Текст песни / Lyrics<textarea rows="3" value={track.lyrics} onChange={e=>updateTrack(track.id,'lyrics',e.target.value)} placeholder="Текст песни или оставь пустым для инструментала"/></label>
+          <label className="release-notes-label">Добавьте текст (обязательно)<textarea rows="4" required value={track.lyrics} onChange={e=>updateTrack(track.id,'lyrics',e.target.value)} placeholder="Вставьте полный текст песни..."/></label>
           <label className="release-ai-check"><input type="checkbox" checked={track.explicit} onChange={e=>updateTrack(track.id,'explicit',e.target.checked)}/> <span><b>Explicit content</b><small>В треке присутствует ненормативная лексика или взрослый контент.</small></span></label>
           <div className="release-ai-usage"><b>Использование ИИ в треке</b>{[['vocal','Вокал'],['music','Музыка / бит'],['lyrics','Текст'],['other','Другое']].map(([key,label])=><label key={key}><input type="checkbox" checked={track.ai_usage.includes(key)} onChange={e=>updateTrack(track.id,'ai_usage',e.target.checked?[...track.ai_usage,key]:track.ai_usage.filter(x=>x!==key))}/>{label}</label>)}</div>
         </article>)}</div>
