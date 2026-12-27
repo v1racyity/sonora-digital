@@ -145,3 +145,37 @@
  .sl-ref-cta{align-items:flex-start;flex-direction:column;margin:0 12px 35px;padding:25px 21px}
  .sl-ref-cta button{width:100%;justify-content:space-between}
 }
+
+
+/* SonoraLab original service index — editorial rows, not boxed accordions */
+.sl-reference-home .sl-ref-services{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--ref-line);margin-top:42px}
+.sl-reference-home .sl-ref-service{border-bottom:1px solid var(--ref-line);background:transparent;overflow:hidden}
+.sl-reference-home .sl-ref-service summary{list-style:none;display:grid;grid-template-columns:58px 54px minmax(0,1fr) auto;align-items:center;gap:22px;padding:27px 8px;cursor:pointer}
+.sl-reference-home .sl-ref-service summary::-webkit-details-marker{display:none}
+.sl-reference-home .sl-ref-service-number{align-self:start;padding-top:5px;color:var(--ref-accent);font:700 12px/1.2 Manrope,sans-serif;letter-spacing:1px}
+.sl-reference-home .sl-ref-service-icon{width:48px;height:48px;display:grid;place-items:center;color:var(--ref-accent);border:1px solid #43b9ae66;border-radius:14px;background:linear-gradient(145deg,#43b9ae18,#43b9ae05)}
+.sl-reference-home .sl-ref-service-copy h3{margin:0 0 8px;color:var(--ref-text);font-size:clamp(20px,2.4vw,27px);line-height:1.25;font-weight:650;letter-spacing:-.035em}
+.sl-reference-home .sl-ref-service-copy p{margin:0;max-width:760px;color:var(--ref-muted);font-size:15px;line-height:1.65}
+.sl-reference-home .sl-ref-service-toggle{display:flex;align-items:center;gap:14px;color:var(--ref-accent);font-size:9px;font-weight:800;letter-spacing:1.3px;white-space:nowrap}
+.sl-reference-home .sl-ref-service-toggle svg{width:36px;height:36px;padding:9px;border:1px solid #43b9ae66;border-radius:50%;transition:transform .25s,background .25s}
+.sl-reference-home .sl-ref-service[open] .sl-ref-service-toggle svg{transform:rotate(45deg);background:#43b9ae;color:#122522}
+.sl-reference-home .sl-ref-service-body{margin:0 0 26px 134px;max-width:850px;padding:0 20px 4px 0;color:var(--ref-muted);font-size:15px;line-height:1.8;animation:sl-service-reveal .25s ease both}
+.sl-reference-home .sl-ref-service-body p{margin:0 0 13px}
+.sl-reference-home .sl-ref-service-body ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 24px;margin:12px 0 0;padding:0;list-style:none}
+.sl-reference-home .sl-ref-service-body li{position:relative;padding-left:17px;color:var(--ref-text);font-size:13px}
+.sl-reference-home .sl-ref-service-body li:before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:2px;background:var(--ref-accent);transform:rotate(45deg)}
+@keyframes sl-service-reveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){
+ .sl-reference-home .sl-ref-services{margin-top:30px}
+ .sl-reference-home .sl-ref-service summary{grid-template-columns:28px 42px minmax(0,1fr) 34px;gap:10px;padding:22px 0}
+ .sl-reference-home .sl-ref-service-number{font-size:10px}
+ .sl-reference-home .sl-ref-service-icon{width:38px;height:38px;border-radius:11px}
+ .sl-reference-home .sl-ref-service-icon svg{width:18px;height:18px}
+ .sl-reference-home .sl-ref-service-copy h3{font-size:17px;line-height:1.3;margin-bottom:6px}
+ .sl-reference-home .sl-ref-service-copy p{font-size:12px;line-height:1.55}
+ .sl-reference-home .sl-ref-service-toggle{gap:0}
+ .sl-reference-home .sl-ref-service-open{display:none}
+ .sl-reference-home .sl-ref-service-toggle svg{width:31px;height:31px;padding:7px}
+ .sl-reference-home .sl-ref-service-body{margin:0 0 22px 80px;padding-right:2px;font-size:13px}
+ .sl-reference-home .sl-ref-service-body ul{grid-template-columns:1fr;gap:7px}
+}
